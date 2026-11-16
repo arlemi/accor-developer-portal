@@ -1,0 +1,94 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Travelpros LGO BFF for ME HUB",
+    "version": "1.0.0",
+    "description": "GraphQL BFF of the LGO (Leisure Online) front",
+    "contact": {
+      "name": "Oner ASLAN",
+      "email": "oner.aslan@accor.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.accor.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "GraphQL",
+      "description": "GraphQL endpoint of the LGO BFF"
+    }
+  ],
+  "paths": {
+    "/api/lgo/v1/graphql": {
+      "post": {
+        "operationId": "lgoGraphql",
+        "summary": "Execute a GraphQL operation",
+        "tags": [
+          "GraphQL"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "operationName": {
+                    "type": "string"
+                  },
+                  "variables": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "GraphQL response (application errors are returned with HTTP 200)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "apikey",
+        "in": "header"
+      }
+    }
+  }
+}

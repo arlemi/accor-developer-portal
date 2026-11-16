@@ -1,0 +1,239 @@
+openapi: 3.0.0
+x-project-id: content-catalog-taxes
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  title: Hotel taxes
+  description: Retrieve all the information you need about taxes for a given hotel .
+  version: 1.0.1
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+tags:
+  - name: Hotel's taxes
+paths:
+  '/catalog/v1/hotels/{hotel_id}/taxes':
+    get:
+      tags:
+        - Hotel's taxes
+      description: Get tax-related information by hotel code
+      parameters:
+        - in: path
+          name: hotel_id
+          required: true
+          description: Accor hotel identifier
+          schema:
+            type: string
+        - name: id
+          in: query
+          description: 'A comma-separated list of accommodation IDs ex: TAX1,TAX2'
+          required: false
+          schema:
+            type: string
+        - in: header
+          name: Accept-Language
+          description: List of languages (using Accor languages codes) in which to return label information, if not specified all languages are returned
+          schema:
+            type: array
+            items:
+              type: string
+              example: en
+        - name: clientId
+          in: header
+          description: clientId
+          required: false
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Returns events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Taxes'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: [ ]
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    Taxes:
+      type: object
+      properties:
+        taxes:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Internal Tax id
+
+                example: PIM_TX1
+              codes:
+                description: Codes of the rate in different Accor systems
+                type: array
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/Code'
+              name:
+                type: array
+                description: Translated tax name
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              description:
+                type: array
+                description: Translated Tax  description
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              longDescription:
+                type: array
+                description: Translated Tax long description
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              currencyCode:
+                type: string
+                description: Currency code of the tax
+                example: EUR
+              computation:
+                type: object
+                properties:
+                  mode:
+                    description: 'computation mode of the tax (ex: AmountWithTaxes)'
+                    $ref: '#/components/schemas/CodeWithTranslatedLabels'
+                  type:
+                    description: 'computation mode of the tax (ex: Flat)'
+                    $ref: '#/components/schemas/CodeWithTranslatedLabels'
+              frequency:
+                description: 'frequency of the tax (ex: Day)'
+                $ref: '#/components/schemas/CodeWithTranslatedLabels'
+              unit:
+                description: 'unit of the tax (ex: PerProduct)'
+                $ref: '#/components/schemas/CodeWithTranslatedLabels'
+              family:
+                description: 'family of the tax (ex: Fee)'
+                $ref: '#/components/schemas/CodeWithTranslatedLabels'
+
+            required:
+              - id
+      required:
+        - taxes
+    Code:
+      description : Code of the entity in a given system
+      properties:
+        id:
+          type: string
+          description: Id of the entity in a given system
+          example: '001'
+        source:
+          type: string
+          description: Source of which the entity is identified
+          example: ACRS
+      required:
+        - id
+        - source
+      type: object
+
+    TranslatedLabel:
+      description: A translated label in a given language
+      properties:
+        label:
+          description: Label translated in language given by language attribute
+          example: My translated label
+          type: string
+        language:
+          description: 'Language code supported by Accor websites
+
+            Reference : https://developer.accor.com/api-catalog/accor-referential'
+          example: en
+          type: string
+      required:
+        - language
+        - label
+      type: object
+    CodeWithTranslatedLabels:
+      type: object
+      properties:
+        code:
+          type: string
+        labels:
+          type: array
+          minItems: 0
+          items:
+            $ref: '#/components/schemas/TranslatedLabel'
+    Error:
+      type: object
+      properties:
+        title:
+          type: string
+          description: The title of the error
+        status:
+          type: string
+          description: The status of the error
+        detail:
+          type: string
+          description: The error message
+        requestId:
+          type: string
+          format: UUID
+          description: The requestId of the error
+

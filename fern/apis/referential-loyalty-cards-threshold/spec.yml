@@ -1,0 +1,198 @@
+# Find the full OpenAPI reference at:
+# https://github.com/OAI/OpenAPI-Specification
+openapi: 3.0.3
+
+# This is your document metadata.
+info:
+  version: "1.0.0"
+  title: Referential Loyalty Cards Threshold
+  description: Retrieve ALL Loyalty cards threshold referential.
+
+# Servers where this API is hosted
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://api.accor.com
+    description: Production environment
+
+# Security applied on all services
+security:
+  - ApiKeyAuth: []
+
+paths:
+  /loyalty/v1/referentials/loyalty-cards/thresholds:
+   get:
+      tags:
+      - Loyalty & Referrals API Reference
+      summary: Retrieve list of thresholds cards.
+      description: |
+        Retrieve list of thresholds cards on available compensation and benefits program for Accor Loyalty & Referrals API Reference Program.
+
+        __This service is secured with an IP Filtering__
+      operationId: RetrieveReferentialUsingGet
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ReferentialsResponseEntity'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        404:
+          $ref: '#/components/responses/404'
+        405:
+          $ref: '#/components/responses/405'
+        500:
+          $ref: '#/components/responses/500'
+
+
+  /loyalty/v1/referentials/loyalty-cards/thresholds/promotional-offers/{promotional-code}:
+    get:
+      tags:
+        - Loyalty & Referrals API Reference
+      summary: Retrieve list of thresholds cards by promotional code offer.
+      description: |
+        Retrieve list of thresholds cards on available compensation and benefits program for a new Partner Loyalty & Referrals API Reference Program.
+
+        __This service is secured with an IP Filtering__
+      operationId: RetrievePartnerReferentialUsingGet
+      parameters:
+        - name: promotional-code
+          in: path
+          description: Get cards thresholds referential by using a promotional code offer.
+          required: true
+          schema:
+            minimum: 1
+            type: string
+            example: "Boost2022"
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ReferentialsPartnerResponseEntity'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        403:
+          $ref: '#/components/responses/403'
+        404:
+          $ref: '#/components/responses/404'
+        405:
+          $ref: '#/components/responses/405'
+        500:
+          $ref: '#/components/responses/500'
+
+# Reusable components of your API belong here. Utilize
+# components with JSON references.
+components:
+  responses:
+    '400':
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+    '401':
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+    '403':
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+    '404':
+      description: Resource Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+    '405':
+      description: Method Not Allowed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+    '500':
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+
+  # Schemas is a map of names to Schema objects
+  schemas:
+    ReferentialsResponseEntity:
+      title: ReferentialsResponseEntity
+      type: object
+      properties:
+         name:
+          type: string
+          example: "ALL Silver"
+         code:
+          type: string
+          example: "3081032"
+         nights:
+          type: string
+          example: "10"
+         statusPoints:
+          type: string
+          example: "2000"
+    ReferentialsPartnerResponseEntity:
+      title: ReferentialsPartnerResponseEntity
+      type: object
+      properties:
+         promotionalOffer:
+          type: string
+          example: "Boost2022"
+         name:
+          type: string
+          example: "ALL Silver"
+         code:
+          type: string
+          example: "3081032"
+         nights:
+          type: string
+          example: "5"
+         beginDate:
+          type: string
+          example: "2022-03-30"
+         endDate:
+          type: string
+          example: "2023-12-31"
+    GenericError:
+      type: object
+      properties:
+        title:
+          description: Short description
+          type: string
+        status:
+          description: Technical code that can be used for logical processing
+          type: string
+        detail:
+          description: Human readable error message
+          type: string
+        requestId:
+          description: TraceId (correlationId of the request)
+          type: string
+
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+    OpenIdConnect:
+      type: openIdConnect
+      openIdConnectUrl: "https://rec-api.accor.com/authentication/v2.0/authorization?appId=all.accor"

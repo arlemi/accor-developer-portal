@@ -1,0 +1,442 @@
+{
+ "accommodations": {
+  "file": "catalog_accommodations_v2.01.yml",
+  "title": "Accommodations",
+  "version": "1.0.8",
+  "openapi": "3.0.0",
+  "slug": "accommodations",
+  "url": "https://developer.accor.com/system/files/2026-06/catalog_accommodations_v2.01.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "asset-contracts": {
+  "file": "ecom-asset-contracts-api.json",
+  "title": "Asset Contracts",
+  "version": "1.0.0",
+  "openapi": "3.0.1",
+  "slug": "asset-contracts",
+  "url": "https://developer.accor.com/system/files/2026-11/ecom-asset-contracts-api.json",
+  "paths": 3,
+  "ops": 4
+ },
+ "asset-contracts-2": {
+  "file": "mac-api-docs_3.json",
+  "title": "Asset Contracts",
+  "version": "1.0.0",
+  "openapi": "3.0.1",
+  "slug": "asset-contracts",
+  "url": "https://developer.accor.com/system/files/2026-02/mac-api-docs_3.json",
+  "paths": 3,
+  "ops": 4
+ },
+ "brand-corner": {
+  "file": "ecom-brand-corner-api_0.json",
+  "title": "Brand Corner",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "brand-corner",
+  "url": "https://developer.accor.com/system/files/2026-10/ecom-brand-corner-api_0.json",
+  "paths": 1,
+  "ops": 1
+ },
+ "business-offers": {
+  "file": "best-offers_0.json",
+  "title": "Business Offers",
+  "version": "1.39",
+  "openapi": "3.0.1",
+  "slug": "business-offers",
+  "url": "https://developer.accor.com/system/files/2026-11/best-offers_0.json",
+  "paths": 6,
+  "ops": 7
+ },
+ "contact-centers": {
+  "file": "contact-center.json",
+  "title": "Contact Centers",
+  "version": "1.2.2",
+  "openapi": "3.0.3",
+  "slug": "contact-centers",
+  "url": "https://developer.accor.com/system/files/2026-11/contact-center.json",
+  "paths": 1,
+  "ops": 1
+ },
+ "customer-information": {
+  "file": "wcc_get_contacts_LMA6_0_1.yaml",
+  "title": "Customer Information",
+  "version": "4.0.0",
+  "openapi": "3.0.1",
+  "slug": "customer-information",
+  "url": "https://developer.accor.com/system/files/2022-11/wcc_get_contacts_LMA6_0_1.yaml",
+  "paths": 3,
+  "ops": 3
+ },
+ "customer-marketing-subscriptions": {
+  "file": "marketing_subscription_accor_2.yaml",
+  "title": "Customer Marketing Subscriptions",
+  "version": "1.4",
+  "openapi": "3.0.0",
+  "slug": "customer-marketing-subscriptions",
+  "url": "https://developer.accor.com/system/files/2026-06/marketing_subscription_accor_2.yaml",
+  "paths": 2,
+  "ops": 2
+ },
+ "dam-asset-search": {
+  "file": "ecom_dam_search_api.json",
+  "title": "DAM Asset Search",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "dam-asset-search",
+  "url": "https://developer.accor.com/system/files/2026-11/ecom_dam_search_api.json",
+  "paths": 1,
+  "ops": 1
+ },
+ "dam-search-typology": {
+  "file": "ecom_dam_search_cat_api_0.json",
+  "title": "DAM Search Typology",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "dam-search-typology",
+  "url": "https://developer.accor.com/system/files/2026-10/ecom_dam_search_cat_api_0.json",
+  "paths": 1,
+  "ops": 1
+ },
+ "destination-breadcrumb": {
+  "file": "ecom-destination-breadcrumb-api_1.json",
+  "title": "Destination Breadcrumb",
+  "version": "2.0.0",
+  "openapi": "3.0.3",
+  "slug": "destination-breadcrumb",
+  "url": "https://developer.accor.com/system/files/2026-10/ecom-destination-breadcrumb-api_1.json",
+  "paths": 1,
+  "ops": 1
+ },
+ "ecommerce-attribution": {
+  "file": "Referential_Best_Visit_v1_1.json",
+  "title": "Ecommerce Attribution",
+  "version": "1.0.7",
+  "openapi": "3.0.3",
+  "slug": "ecommerce-attribution",
+  "url": "https://developer.accor.com/system/files/2026-10/Referential_Best_Visit_v1_1.json",
+  "paths": 1,
+  "ops": 1
+ },
+ "emailing": {
+  "file": "emailing.json",
+  "title": "Emailing",
+  "version": "2.0.0",
+  "openapi": "3.0.3",
+  "slug": "emailing",
+  "url": "https://developer.accor.com/system/files/2026-10/emailing.json",
+  "paths": 1,
+  "ops": 2
+ },
+ "facilities": {
+  "file": "Facilities_2.02.yaml",
+  "title": "Facilities",
+  "version": "1.0.5",
+  "openapi": "3.0.0",
+  "slug": "facilities",
+  "url": "https://developer.accor.com/system/files/2026-07/Facilities_2.02.yaml",
+  "paths": 4,
+  "ops": 4
+ },
+ "hotel-events": {
+  "file": "catalog_Events_v1.43.yml",
+  "title": "Hotel events",
+  "version": "1.0.0",
+  "openapi": "3.0.0",
+  "slug": "hotel-events",
+  "url": "https://developer.accor.com/system/files/2024-03/catalog_Events_v1.43.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "hotel-interface": {
+  "file": "HotelInterface_1.0.5_0_2.yaml",
+  "title": "Hotel Interface",
+  "version": "1.0.1",
+  "openapi": "3.0.3",
+  "slug": "hotel-interface",
+  "url": "https://developer.accor.com/system/files/2025-03/HotelInterface_1.0.5_0_2.yaml",
+  "paths": 7,
+  "ops": 12
+ },
+ "hotel-inventory": {
+  "file": "Hotel_inventory_1.99_0.yaml",
+  "title": "Hotel inventory",
+  "version": "1.0.2",
+  "openapi": "3.0.0",
+  "slug": "hotel-inventory",
+  "url": "https://developer.accor.com/system/files/2026-05/Hotel_inventory_1.99_0.yaml",
+  "paths": 1,
+  "ops": 1
+ },
+ "hotel-options": {
+  "file": "catalog_Options_v1.96.yml",
+  "title": "Hotel options",
+  "version": "1.0.2",
+  "openapi": "3.0.0",
+  "slug": "hotel-options",
+  "url": "https://developer.accor.com/system/files/2026-06/catalog_Options_v1.96.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "hotel-policies": {
+  "file": "hotel_policies_0.2.yml",
+  "title": "Hotel policies",
+  "version": "1.0.1",
+  "openapi": "3.0.0",
+  "slug": "hotel-policies",
+  "url": "https://developer.accor.com/system/files/2026-01/hotel_policies_0.2.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "hotel-rates": {
+  "file": "hotel_rates_1.0.2.yml",
+  "title": "Hotel rates",
+  "version": "1.0.2",
+  "openapi": "3.0.0",
+  "slug": "hotel-rates",
+  "url": "https://developer.accor.com/system/files/2026-06/hotel_rates_1.0.2.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "hotel-surroundings": {
+  "file": "Hotel_surroundings_1.5_v3.yaml",
+  "title": "Hotel surroundings",
+  "version": "1.0.0",
+  "openapi": "3.0.0",
+  "slug": "hotel-surroundings",
+  "url": "https://developer.accor.com/system/files/2024-04/Hotel_surroundings_1.5_v3.yaml",
+  "paths": 1,
+  "ops": 1
+ },
+ "hotel-taxes": {
+  "file": "Hotel_taxes_v1.1.yml",
+  "title": "Hotel taxes",
+  "version": "1.0.1",
+  "openapi": "3.0.0",
+  "slug": "hotel-taxes",
+  "url": "https://developer.accor.com/system/files/2026-06/Hotel_taxes_v1.1.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "link-loyalty-cross-rewards-program": {
+  "file": "LOYALTYLINKCR_1.yaml",
+  "title": "Link Loyalty Cross Rewards Program",
+  "version": "1.0.4",
+  "openapi": "3.0.1",
+  "slug": "link-loyalty-cross-rewards-program",
+  "url": "https://developer.accor.com/system/files/2022-04/LOYALTYLINKCR_1.yaml",
+  "paths": 2,
+  "ops": 2
+ },
+ "loyalty-bulk-orders": {
+  "file": "loyalty-bulk-orders.json",
+  "title": "Loyalty Bulk Orders",
+  "version": "1.1.0",
+  "openapi": "3.0.3",
+  "slug": "loyalty-bulk-orders",
+  "url": "https://developer.accor.com/system/files/2026-10/loyalty-bulk-orders.json",
+  "paths": 2,
+  "ops": 3
+ },
+ "loyalty-burn": {
+  "file": "openapi_1.3.5_2_8_1_0.yaml",
+  "title": "Loyalty Burn",
+  "version": "1.3.3",
+  "openapi": "3.0.3",
+  "slug": "loyalty-burn",
+  "url": "https://developer.accor.com/system/files/2026-11/openapi_1.3.5_2_8_1_0.yaml",
+  "paths": 25,
+  "ops": 25
+ },
+ "loyalty-fnb-earn": {
+  "file": "EARN_FNB_V1.0.0_1.yaml",
+  "title": "Loyalty FnB Earn",
+  "version": "1.0.0",
+  "openapi": "3.0.1",
+  "slug": "loyalty-fnb-earn",
+  "url": "https://developer.accor.com/system/files/2024-04/EARN_FNB_V1.0.0_1.yaml",
+  "paths": 2,
+  "ops": 2
+ },
+ "loyalty-generic-partner-earn-points": {
+  "file": "swagger_5.yaml",
+  "title": "Loyalty Generic Partner Earn Points",
+  "version": "1.1.6",
+  "openapi": "3.0.3",
+  "slug": "loyalty-generic-partner-earn-points",
+  "url": "https://developer.accor.com/system/files/2026-02/swagger_5.yaml",
+  "paths": 1,
+  "ops": 1
+ },
+ "loyalty-partner-enroll": {
+  "file": "apigee_post_partner-enroll_v2_3.yml",
+  "title": "Loyalty Partner Enroll",
+  "version": "2.0.0",
+  "openapi": "3.0.0",
+  "slug": "loyalty-partner-enroll",
+  "url": "https://developer.accor.com/system/files/2023-09/apigee_post_partner-enroll_v2_3.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "loyalty-subscription-plans-matrix": {
+  "file": "loyalty-subscription-plans-matrix.json",
+  "title": "Loyalty Subscription Plans Matrix",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "loyalty-subscription-plans-matrix",
+  "url": "https://developer.accor.com/system/files/2026-10/loyalty-subscription-plans-matrix.json",
+  "paths": 2,
+  "ops": 3
+ },
+ "medias": {
+  "file": "catalog_media_new_0.yml",
+  "title": "Medias",
+  "version": "1.1.0",
+  "openapi": "3.0.0",
+  "slug": "medias",
+  "url": "https://developer.accor.com/system/files/2026-10/catalog_media_new_0.yml",
+  "paths": 1,
+  "ops": 1
+ },
+ "meetings-and-events-bff": {
+  "file": "meetings-and-events-bff.json",
+  "title": "Meetings and Events BFF",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "meetings-and-events-bff",
+  "url": "https://developer.accor.com/system/files/2026-11/meetings-and-events-bff.json",
+  "paths": 6,
+  "ops": 8
+ },
+ "meetings-and-events-hub-funnel": {
+  "file": "meetings-and-events-hub-funnel.json",
+  "title": "Meetings and Events HUB Funnel",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "meetings-and-events-hub-funnel",
+  "url": "https://developer.accor.com/system/files/2026-11/meetings-and-events-hub-funnel.json",
+  "paths": 20,
+  "ops": 20
+ },
+ "meetings-and-events-hub-search": {
+  "file": "meetings-and-events-hub-search.json",
+  "title": "Meetings and Events HUB Search",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "meetings-and-events-hub-search",
+  "url": "https://developer.accor.com/system/files/2026-11/meetings-and-events-hub-search.json",
+  "paths": 30,
+  "ops": 30
+ },
+ "payment": {
+  "file": "20260915_NGA Payment V2 - PUBLIC - V2.2.2.yaml",
+  "title": "Payment",
+  "version": "2.2.2",
+  "openapi": "3.0.1",
+  "slug": "payment",
+  "url": "https://developer.accor.com/system/files/2026-09/20260915_NGA%20Payment%20V2%20-%20PUBLIC%20-%20V2.2.2.yaml",
+  "paths": 18,
+  "ops": 21
+ },
+ "payment-interface-payment-provider": {
+  "file": "Payment-Interface__Payment-Provider_1.yaml",
+  "title": "Payment interface (Payment Provider)",
+  "version": "1.0.5",
+  "openapi": "3.0.1",
+  "slug": "payment-interface-payment-provider",
+  "url": "https://developer.accor.com/system/files/2021-04/Payment-Interface__Payment-Provider_1.yaml",
+  "paths": 7,
+  "ops": 7
+ },
+ "privatepublicationcheck": {
+  "file": "private_publication_check_api.json",
+  "title": "private_publication_check",
+  "version": "2.0.0",
+  "openapi": "3.1.0",
+  "slug": "privatepublicationcheck",
+  "url": "https://developer.accor.com/system/files/2026-09/private_publication_check_api.json",
+  "paths": 11,
+  "ops": 11
+ },
+ "properties": {
+  "file": "hotel-properties_v2.03.yml",
+  "title": "Properties",
+  "version": "1.0.16",
+  "openapi": "3.0.0",
+  "slug": "properties",
+  "url": "https://developer.accor.com/system/files/2026-08/hotel-properties_v2.03.yml",
+  "paths": 3,
+  "ops": 3
+ },
+ "referential-loyalty-cards-threshold": {
+  "file": "Referential Loyalty Cards Threshold.yaml.yaml",
+  "title": "Referential Loyalty Cards Threshold",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "referential-loyalty-cards-threshold",
+  "url": "https://developer.accor.com/system/files/2022-05/Referential%20Loyalty%20Cards%20Threshold.yaml.yaml",
+  "paths": 2,
+  "ops": 2
+ },
+ "referential-pos": {
+  "file": "referential-pos_0.json",
+  "title": "Referential POS",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "referential-pos",
+  "url": "https://developer.accor.com/system/files/2026-10/referential-pos_0.json",
+  "paths": 6,
+  "ops": 6
+ },
+ "referential-v2": {
+  "file": "referentials_v2_1.61.yml",
+  "title": "Referential V2",
+  "version": "2.0.3",
+  "openapi": "3.0.0",
+  "slug": "referential-v2",
+  "url": "https://developer.accor.com/system/files/2024-09/referentials_v2_1.61.yml",
+  "paths": 2,
+  "ops": 2
+ },
+ "restaurants-v2": {
+  "file": "restaurantsV2-1.47.yml",
+  "title": "Restaurants v2",
+  "version": "2.5.7",
+  "openapi": "3.0.1",
+  "slug": "restaurants-v2",
+  "url": "https://developer.accor.com/system/files/2024-02/restaurantsV2-1.47.yml",
+  "paths": 3,
+  "ops": 3
+ },
+ "travelconciergetestnew": {
+  "file": "test_travel_concierge_new_api_1.json",
+  "title": "Travel_Concierge_Test_new",
+  "version": "2.0.0",
+  "openapi": "3.1.0",
+  "slug": "travelconciergetestnew",
+  "url": "https://developer.accor.com/system/files/2026-09/test_travel_concierge_new_api_1.json",
+  "paths": 11,
+  "ops": 11
+ },
+ "travelpros-lgo-bff-me-hub": {
+  "file": "travelpros-lgo-bff-for-me-hub.json",
+  "title": "Travelpros LGO BFF for ME HUB",
+  "version": "1.0.0",
+  "openapi": "3.0.3",
+  "slug": "travelpros-lgo-bff-me-hub",
+  "url": "https://developer.accor.com/system/files/2026-11/travelpros-lgo-bff-for-me-hub.json",
+  "paths": 1,
+  "ops": 1
+ },
+ "travelpros-lol-bff": {
+  "file": "travelpros-lol-bff.json",
+  "title": "Travelpros LOL BFF",
+  "version": "1.0.1",
+  "openapi": "3.0.3",
+  "slug": "travelpros-lol-bff",
+  "url": "https://developer.accor.com/system/files/2026-11/travelpros-lol-bff.json",
+  "paths": 1,
+  "ops": 1
+ }
+}

@@ -1,0 +1,1334 @@
+openapi: 3.0.0
+x-project-id: content-catalog-hotels
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  version: "1.0.16"
+  title: Properties
+  description: Retrieve all the informations you need about the Accor properties.
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+tags:
+  - name: hotels
+    description: Hotels search
+paths:
+
+  /catalog/v1/hotels:
+    get:
+      tags:
+        - hotels
+      summary: Geographical search of hotels
+      description: 'Returns a list of hotels based on a :
+      
+      - specific address search
+      
+      - GPS coordinates search (based on a BBox or a radius)
+          
+      - List of hotels (Maximum 300 hotels, comma separated list of hotel codes)
+      
+      
+      It is also possible to add filters to the search request by adding different filter criteria (by brand, rating, amenities and labels for example)
+      
+      ## <u>Caution</u>: 
+      
+      Be aware that the Enum list for Label & Amenity attributes may evolve from time to time by adding new programs or labels.
+      
+            
+      if code is generated using swagger, please take this into consideration
+      
+      
+      '
+      parameters:
+        - name: clientId
+          in: header
+          description: clientId == api key for api
+          required: false
+          schema:
+            type: string
+            default: all.accor
+        - name: latLng
+          in: query
+          description: 'Latitude, longitude of gps coordinates ex: 40.714224,-73.961452'
+          required: false
+          schema:
+            type: string
+        - name: radius
+          in: query
+          description: Search radius in Km
+          required: false
+          schema:
+            type: number
+            default: 30
+        - name: boxBottomLeft
+          in: query
+          description: 'The bottom left of the bounding box ex: 48.793930025,2.16276855'
+          required: false
+          schema:
+            type: string
+        - name: boxTopRight
+          in: query
+          description: 'The bottom right of the bounding box ex: 48.923787875,2.53135125'
+          required: false
+          schema:
+            type: string
+        - name: boxCenter
+          in: query
+          description: 'The center of the bounding box ex: 40.714224,-73.961452'
+          required: false
+          schema:
+            type: string
+        - name: enlarge
+          in: query
+          description: 'Enlarge by 4 the BBOX if true, this parameter is only available for the BBOX search'
+          required: false
+          schema:
+            type: boolean
+            default: false
+        - name: id
+          in: query
+          description: 'A comma-separated list of hotel IDs ex: 8164,6357,5038'
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+        - name: q
+          in: query
+          description: 'The search destination ex: Paris,Île-de-France'
+          required: false
+          example: "Paris"
+          schema:
+            type: string
+        - name: range
+          in: query
+          description: 'The number of hotels to retrieve ex : 0-299'
+          required: false
+          schema:
+            type: string
+        - name: disableEnlargement
+          in: query
+          description: 'Set this to true to disable automatic enlargment for hotels requests'
+          required: false
+          schema:
+            type: boolean
+        - name: brand
+          in: query
+          description: 'filter hotel based on brands, comma separated values'
+          required: false
+          schema:
+            type: string
+        - name: lodging
+          in: query
+          description: 'filter hotel based on lodging, comma separated values'
+          required: false
+          schema:
+            type: string
+        - name: rating.star
+          in: query
+          description: 'filter hotel based on star rating, comma separated values'
+          required: false
+          schema:
+            type: string
+        - name: rating.trustyou
+          in: query
+          description: 'filter hotel based on trustYou rating, comma separated values'
+          required: false
+          schema:
+            type: string
+        - name: rating.tripadvisor
+          in: query
+          description: 'filter hotel based on tripAdvisor rating, comma separated values'
+          required: false
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: 'sort hotel based on a field'
+          required: false
+          schema:
+            type: string
+            enum:
+              - id
+              - name
+              - brand
+              - lodging
+              - scale
+              - rating.star
+              - distance
+              - localization.address.city
+              - localization.address.country
+              - currencyCode
+        - name: amenity
+          in: query
+          description: 'filter hotel based on amenity, comma separated values for "AND", and semi-colon separated for an "OR", you can use only one type separator at once'
+          required: false
+          schema:
+            type: string
+          examples:
+            AND:
+              summary: filter hotels that contian all these amenities
+              value: fitness,coffee_machine
+            OR:
+              summary: filter hotels that contain at least one of these amenities
+              value: fitness;coffee_machine
+        - name: mediaCategories
+          in: query
+          description: 'Set the specific media categories to be taken account to calculate the media count, comma separated values. The values of mediaCategories are the same as the media categories used in the /medias service'
+          example : "HOTEL"
+          required: false
+          schema:
+            type: string
+        - name: withMediaProductCode
+          in: query
+          description: 'Set the specific media type to be taken account to calculate the media count. Only media that are wether linked to a product code or not'
+          required: false
+          schema:
+            type: boolean
+        - name: label
+          in: query
+          description: 'filter hotel based on label, comma separated values for "AND", and semi-colon separated for an "OR", you can use only one type separator at once'
+          required: false
+          schema:
+            type: string
+          examples:
+            AND:
+              summary: filter hotels that contian all these labels
+              value: FASTCOM , WEDDING
+            OR:
+              summary: filter hotels that contain at least one of these labels
+              value: FASTCOM; WEDDING
+
+
+      responses:
+        '200':
+          description: Returns hotels
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelSearchDto'
+
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '500':
+          description: Internal error
+  /catalog/v1/hotels/{id}:
+    get:
+      tags:
+        - hotels
+      summary: Get hotel informations
+      description: 'Retrieve hotel informations by its id
+      
+        
+      ## <u>Caution</u>: 
+      
+      Be aware that the Enum list for Label & Amenity attributes may evolve from time to time by adding new programs or labels.
+      
+            
+      if code is generated using swagger, please take this into consideration
+      
+      
+      '
+      parameters:
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+            default: all.accor
+        - name: id
+          in: path
+          description: Hotel identifier
+          required: true
+          schema:
+            type: string
+        - name: mediaCategories
+          in: query
+          description: 'Set the specific media categories to be taken account to calculate the media count, comma separated values. The values of mediaCategories are the same as the media categories used in the /medias service'
+          example: "HOTEL"
+          required: false
+          schema:
+            type: string
+        - name: withMediaProductCode
+          in: query
+          description: 'Set the specific media type to be taken account to calculate the media count. Only media that are wether linked to a product code or not'
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Returns hotel informations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelDto'
+
+
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '404':
+          description: Resource Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '500':
+          description: Internal error
+  /catalog/v1/hotels/geo:
+    get:
+      tags:
+        - hotels
+      summary: Get hotels codes
+      description: Find hotels codes by query or coordinates or radius
+      parameters:
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+            default: all.accor
+        - name: q
+          in: query
+          description: 'The search destination ex: Paris,Île-de-France'
+          required: false
+          schema:
+            type: string
+        - name: latLng
+          in: query
+          description: 'Latitude, longitude of gps coordinates ex: 40.714224,-73.961452'
+          required: false
+          schema:
+            type: string
+        - name: radius
+          in: query
+          description: Search radius in Km
+          required: false
+          schema:
+            type: number
+            default: 30
+        - name: disableEnlargement
+          in: query
+          description: 'Set this to true to disable automatic enlargment for geo requests'
+          required: false
+          schema:
+            type: boolean
+        - name: brand
+          in: query
+          description: 'comma separated brand filters, ex: IBS,IBB,IBI '
+          required: false
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Returns hotels codes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelCodesSearchDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '500':
+          description: Internal error
+
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: [ ]
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    HotelCodesSearchDto:
+      type: object
+      properties:
+        hotelIds:
+          type: array
+          description: Search hotels codes
+          items:
+            type: string
+    HotelSearchDto:
+      type: object
+      required:
+        - results
+      properties:
+        place:
+          $ref: '#/components/schemas/PlaceDto'
+        statistics:
+          $ref: '#/components/schemas/StatisticsDto'
+        results:
+          type: array
+          description: Search details
+          items:
+            $ref: '#/components/schemas/HotelsGeoSearchDto'
+        links:
+          type: array
+          description: Links informations
+          items:
+            $ref: '#/components/schemas/HateoasLink'
+
+    PlaceDto:
+      type: object
+      description: Hotel's search detail
+      properties:
+        id:
+          type: string
+          description: Place IDs uniquely identify a place in the Google Places database and on Google Maps.
+        type:
+          type: string
+          description: Place Type, tag identify the type of feature returned. For example "political" indicates it is a political entity
+        label:
+          type: string
+          description: The query in the user's language (displayed only for a search by query)
+        enlargement:
+          type: boolean
+          description: Flag whether the response was automatically enlarged or not
+        radius:
+          type: number
+          description: Search radius in Km
+        localization:
+          $ref: '#/components/schemas/GpsDto'
+        searchBox:
+          $ref: '#/components/schemas/BBoxSearchDto'
+    BBoxSearchDto:
+      type: object
+      properties:
+        bottomLeft:
+          $ref: '#/components/schemas/GpsDto'
+        topRight:
+          $ref: '#/components/schemas/GpsDto'
+        boxCenter:
+          $ref: '#/components/schemas/GpsDto'
+    StatisticsDto:
+      type: object
+      properties:
+        hotel:
+          $ref: '#/components/schemas/HotelStatisticsDto'
+    HotelStatisticsDto:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Number of hotels found
+        brand:
+          type: object
+          description: Hotel brands statistics
+          additionalProperties:
+            type: integer
+            format: int64
+        lodging:
+          type: object
+          description: Hotel lodging statistics
+          additionalProperties:
+            type: integer
+            format: int64
+        rating:
+          $ref: '#/components/schemas/RatingStatisticDto'
+        label:
+          type: object
+          description: Hotel's label statistics
+          additionalProperties:
+            type: integer
+            format: int64
+        loyalty:
+          $ref: '#/components/schemas/LoyaltyStatisticDto'
+        amenity:
+          type: object
+          description: Hotel's amenity statistics
+          additionalProperties:
+            type: integer
+            format: int64
+    HotelsGeoSearchDto:
+      description: Result details
+      properties:
+        score:
+          type: integer
+          description: Ranking
+        distance:
+          type: number
+          format: double
+          description: 'Hotel distance from the POI, bbox center or gps coordinates in Km'
+        hotel:
+          $ref: '#/components/schemas/HotelDto'
+      type: object
+    HotelDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Hotel code
+        name:
+          type: string
+          description: Hotel name
+        crs:
+          type: string
+          description: Hotel CRS (ACRS or TARS)
+          example: ACRS
+        codes:
+          description: Codes of the hotel in different Accor systems
+          type: array
+          minItems: 0
+          items:
+            $ref: '#/components/schemas/Code'
+        description:
+          type: string
+          description: Hotel description
+        enhancedDescription:
+          type: string
+          description: Hotel enhanced Description
+        status:
+          type: string
+          description: Hotel status
+        type:
+          type: string
+          description: Hotel type
+        openingDate:
+          type: string
+          description: Hotel's opening date (yyyy-mm-dd)
+        availableForContractingContractDate:
+          type: string
+          description: Hotel AS contract date (yyyy-mm-dd)
+        lastRenovationDate:
+          type: string
+          description: Hotel's last renovation date (yyyy-mm-dd)
+        croCode:
+          type: string
+          description: Hotel's cro code
+        advantages:
+          type: array
+          description: Hotel advantages
+          items:
+            type: string
+        destinationDescription:
+          type: string
+          description: Destination description
+        seoDescription:
+          type: string
+          description: SEO description (deprecated, same data is available in seo block)
+          deprecated: true
+        seo:
+          $ref: '#/components/schemas/SeoDto'
+        managerMessage:
+          type: string
+          description: Manager message
+
+        flashInfo:
+          type: string
+          description: Hotel web flash information
+        lodging:
+          type: string
+          description: Hotel lodging type
+        brand:
+          type: string
+          description: Hotel brand
+        brandCodes:
+          description: Codes of the hotel brand in different Accor systems
+          type: array
+          minItems: 0
+          items:
+            $ref: '#/components/schemas/Code'
+        gds:
+          description: Codes of the hotel in different GDS systems (AMADEUS, SABRE, APOLLO_GALILEO, WORLDSPAN)
+          type: array
+          minItems: 0
+          items:
+            $ref: '#/components/schemas/Code'
+        pms:
+          $ref: '#/components/schemas/PMS'
+        meetingAndEvents:
+          $ref: '#/components/schemas/MeetingAndEvents'
+        accounting:
+          $ref: '#/components/schemas/ACCOUNTING'
+        chain:
+          type: string
+          description: Hotel chain
+        scale:
+          type: string
+          description: Hotel scale
+        currencyCode:
+          type: string
+          description: Hotel's currency
+        roomOccupancy:
+          $ref: '#/components/schemas/RoomOccupancyDto'
+        sourceLanguage:
+          type: string
+          description: Hotel's source language (ISO code)
+          example: en
+        spokenLanguages:
+          type: array
+          description: Staff's spoken languages
+          items:
+            type: string
+        checkin:
+          $ref: '#/components/schemas/CheckInDto'
+        loyaltyProgram:
+          $ref: '#/components/schemas/LoyaltyProgramDto'
+        label:
+          type: array
+          description: Hotel supported programs and various labels (/!\ Be aware that the Enum list may evolve from time to time by adding new programs or labels. if code is generated using swagger, please take this into consideration)
+          items:
+            $ref: '#/components/schemas/LabelEnumDto'
+        amenity:
+          $ref: '#/components/schemas/AmenityDto'
+        media:
+          $ref: '#/components/schemas/MediasDto'
+        contact:
+          $ref: '#/components/schemas/ContactDto'
+        localization:
+          $ref: '#/components/schemas/LocationDto'
+        factsheetUrl:
+          type: string
+          description: Fact sheet url
+        rating:
+          $ref: '#/components/schemas/RatingDto'
+        checkInHour:
+          type: string
+          example: '12:00'
+          description: 'Code of the check-in hour. Use /arrival-times referential to have corresponding time and label'
+        checkInHourTo:
+          type: string
+          example: '15:00'
+        checkOutHour:
+          type: string
+          example: '18:00'
+          description: 'Code of the check-out hour. Use /arrival-times referential to have corresponding time and label'
+        insurance:
+          description: hotel insurance
+          $ref: '#/components/schemas/InsuranceDto'
+        paymentMeans:
+          type: array
+          description: hotel accepted payment means
+          items:
+            $ref: '#/components/schemas/PaymentMeanDto'
+        environment:
+          type : object
+          description : hotel's environmental information
+          properties:
+            ecoCertifications:
+              type : array
+              items:
+                $ref: '#/components/schemas/ecoCertification'
+        customerRequestAccepted:
+          type: boolean
+          description : Flag that indicates if the hotel accepts customer request
+          example : true
+        virtualTourUrl:
+          type: string
+          description: Hotel virtual tour URL
+        priceRange:
+          type: string
+          description: Hotel price range (€ - €€ - €€€ - €€€€)
+          example: €
+        hotelMessage:
+          type : object
+          description: Hotel message
+          properties:
+            description:
+              type : string
+              description : Hotel translated message
+            period:
+              type : object
+              description: period in which the hotel message is valid (start/end date time)
+              properties:
+                start:
+                  type: string
+                  example: "2025-04-15T03:00:00"
+                end:
+                  type: string
+                  example: "2025-06-15T03:00:00"
+
+    LabelEnumDto:
+      type: string
+      enum:
+        - FASTCOM
+        - HAOKE
+        - ASFST
+        - ALL_SAFE
+        - SUITE_NIGHT_UPGRADE
+        - EXTENDED_STAY
+        - CHEQUE_VACANCES_ACCEPTED
+        - DINING_SPA_WITHOUT_STAY
+        - DINING_SPA_WITH_STAY
+        - HIDDEN_MEMBER_RATES
+        - BEST_PRICE_GUARANTEE
+        - BUREAU_VERITAS_CERTIFIED
+        - SPA
+        - THALASSO
+        - TRIPADVISOR_CERTIFIED
+        - ISO_9001
+        - RESORT
+        - MEMORABLE_MOMENT
+        - FLY_AND_STAY
+        - DINING_OFFER
+        - PROGRAM_OPTOUT
+        - PROGRAM_OPTIN_CFS
+        - PROGRAM_OPTIN_NFS2
+        - PROGRAM_OPTIN_NSD
+        - PROGRAM_PREFERENCES
+        - BOOKING_LEISURE_ON_LINE
+        - WEDDING
+        - METROPOLITAN
+        - FAMILY_FRIENDLY
+        - COMPLIMENTARY_BREAKFAST
+        - HUAZHU
+        - IDHAB
+        - CORPORATE_BENEFITS
+        - AVAILABLE_FOR_CONTRACTING
+        - TOURISM_AND_HANDICAP
+        - SKIP_THE_CLEAN
+        - BOOKING_WITH_POINTS_LE_CLUB
+        - ICE_PORTAL
+        - LEONARDO
+        - WELCOME_UPSELL
+        - BILLING_ADDRESS_REQUIRED
+        - NO_CC_REQUIRED_FOR_PUBLIC_OFFERS
+        - DIGITAL_WELCOME_DRINK_REDEEMABLE
+        - DIGITAL_WELCOME_DRINK_NOT_REDEEMABLE
+        - DIGITAL_WELCOME_DRINK_NOT_PARTICIPATING
+        - ALL_ACCOR_PLUS_IBIS
+        - ALL_ACCOR_PLUS_VOYAGER
+        - ALL_ACCOR_PLUS_EXPLORER
+    Code:
+      description: Code of the entity in a given system
+      properties:
+        id:
+          type: string
+          description: Id of the entity in a given system
+          example: '001'
+        source:
+          type: string
+          description: Source of which the entity is identified
+      required:
+        - id
+        - source
+      type: object
+    ACCOUNTING:
+      type: object
+      properties:
+        vatId:
+          type: string
+          description: VAT identification of the hotel
+    MeetingAndEvents:
+      type: object
+      description: Object that describes Meeting & Event informations
+      properties:
+        qualifiers:
+          type: array
+          description: Hotel's M&E Qualifiers (ex MEETING_AND_EVENT_HOTEL , DISTRIBUTION_PROGRAM_SUBSCRIBED)
+          items:
+            type: string
+            example: MEETING_AND_EVENT_HOTEL
+        salesAndCateringSolution:
+          type: object
+          properties:
+            code:
+              type: string
+              description: Code of the hotels S&C solution
+              example: BackYou
+            label:
+              type: string
+              description: Label of the hotels S&C solution
+              example: BACKYOU
+    PMS:
+      type: object
+      properties:
+        code:
+          type: string
+          description: PMS code
+          example: OPERA
+        label:
+          type: string
+          description: PMS code
+          example: OPERA
+        interfaced:
+          type: boolean
+          description: Indicator when the PMS is interfaced with the hotel
+        ohip:
+          type: boolean
+          description: Indicator when the PMS is enrolled in
+        interface:
+          type: object
+          properties:
+            code:
+              type: string
+              description: PMS interface code
+            label:
+              type: string
+              description: PMS interface code
+        distributionMethod:
+          type: object
+          properties:
+            code:
+              type: string
+              description: distribution Method code
+            label:
+              type: string
+              description: distribution Method label
+        transaction:
+          type: object
+          properties:
+            code:
+              type: string
+              description: PMS transaction code
+            packageCode:
+              type: string
+              description: PMS transaction package-code
+    CheckInDto:
+      type: object
+      properties:
+        available:
+          description: is online check-in available
+          type: boolean
+        maxCheckInHour:
+          description: maximum online check-in hour
+          type: string
+        program:
+          description: 'Online check-in program (value: None - Full - AccessCode)'
+          type: string
+    LoyaltyProgramDto:
+      type: object
+      properties:
+        advantageAllowed:
+          description: is advantage allowed
+          type: boolean
+        burnAllowed:
+          description: eligibility to burn points of LeClub Accorhotels program
+          type: boolean
+        earnAllowed:
+          description: eligibility to earn points of LeClub Accorhotels program
+          type: boolean
+        huazhuRewards:
+          description: 'eligibility for Huazhu program point gain '
+          type: boolean
+        status:
+          description: "Type of loyalty program"
+          type: string
+          enum:
+            - PARTICIPATING_HOTEL
+            - PARTNER_HOTEL
+            - PARTNER_HOTEL_HUAZHU
+            - NON_PARTICIPATING
+            - UNKNOWN
+        memberRate:
+          description: is member rate
+          type: boolean
+
+    AmenityDto:
+      type: object
+      properties:
+        free:
+          type: array
+          description: Hotel's free amenities
+          items:
+            $ref: '#/components/schemas/AmenityCode'
+        paying:
+          type: array
+          description: Hotel's paying amenities
+          items:
+            $ref: '#/components/schemas/AmenityCode'
+
+    AmenityCode:
+      type: string
+      enum:
+        - air_conditioning
+        - bar
+        - fitness
+        - hammam
+        - jacuzzi
+        - massage
+        - meeting_rooms
+        - parking
+        - pet
+        - pool
+        - restaurant
+        - sauna
+        - shuttle
+        - spa
+        - thalasso
+        - wifi
+        - wellness_fitness
+        - wellness
+        - spa_and_thalasso_therapy
+        - electric_charging_terminal
+        - desk_24
+        - business_center
+        - convention_center
+        - child_facilities
+        - baby_sitting
+        - non_smoking
+        - tennis
+        - golf
+        - wheelchair_access
+        - hearing_room
+        - breakfast
+        - kitchen
+        - iron
+        - baby_crib
+        - baby_bath
+        - privative_bathroom
+        - bath
+        - private_jacuzzi
+        - private_pool
+        - private_hammam
+        - private_sauna
+        - coffee_machine
+        - tea_machine
+        - room_service
+        - laundry
+        - pet_not_allowed
+        - eco_certified
+
+    MediasDto:
+      type: object
+      properties:
+        count:
+          type: integer
+          description: medias size
+        medias:
+          type: array
+          description: "Hotel's medias detail"
+          items:
+            $ref: "#/components/schemas/MediaMap"
+      required:
+        - medias
+    MediaMap:
+      type: object
+      properties:
+        3000x2250:
+          type: string
+        2048x1536:
+          type: string
+        1024x768:
+          type: string
+        346x260:
+          type: string
+        120x90:
+          type: string
+    ContactDto:
+      type: object
+      description: Hotel contact information
+      properties:
+        phonePrefix:
+          type: string
+          description: Contact's phone prefix
+        phone:
+          type: string
+          description: Contact's phone
+        faxPrefix:
+          type: string
+          description: Contact's fax prefix
+        fax:
+          type: string
+          description: Contact's fax
+        mail:
+          type: string
+          description: Contact's mail
+        bookingEmail:
+          type: string
+          description: confirmation booking mail
+        generalManager:
+          type: object
+          description: "manager informations"
+          $ref: "#/components/schemas/ManagerDto"
+    ManagerDto:
+      type: object
+      description: Hotel manager information
+      properties:
+        firstName:
+          type: string
+          description: Hotel manager first name
+        lastName:
+          type: string
+          description: Hotel manager last name
+        phonePrefix:
+          type: string
+          description: Hotel manager's phone prefix
+        phone:
+          type: string
+          description: Hotel manager's phone number
+        email:
+          type: string
+          description: Hotel manager's email
+    LocationDto:
+      type: object
+      description: Hotel localization
+      properties:
+        address:
+          $ref: '#/components/schemas/AddressDto'
+        environmentCode :
+          type : string
+          description: Environment Code of the localization of the hotel. In order to have the translated value of the code, please refer to referential services.
+        timeZone:
+          type: string
+          description: Timezone of the hotel (IANA format)
+          example: 'Europe/Paris'
+        gps:
+          $ref: '#/components/schemas/GpsDto'
+        geo:
+          $ref: '#/components/schemas/Geo'
+    AddressDto:
+      type: object
+      description: Hotel address
+      properties:
+        street:
+          type: string
+          description: Address street
+        line1:
+          type: string
+          description: 1st line of address
+        line2:
+          type: string
+          description: 2nd line of address
+        line3:
+          type: string
+          description: 3rd line of address
+        zipCode:
+          type: string
+          description: Address zip code
+        city:
+          type: string
+          description: Address city
+        country:
+          type: string
+          description: Address country
+        countryCode:
+          type: string
+          description: Address country code
+        stateCode:
+          type: string
+          description: Address country state
+        county:
+          type: object
+          description : County in which the hotel is located
+          properties:
+            code:
+              type: string
+              description: County code
+            label:
+              type: string
+              description: County label
+    GpsDto:
+      type: object
+      description: Gps coordinates
+      properties:
+        lng:
+          type: string
+          description: Longitude
+        lat:
+          type: string
+          description: Latitude
+    Geo:
+      type: object
+      properties:
+        code:
+          type: string
+          description : Geomaj code of the city of the hotel
+          example : V2996
+        type:
+          type: string
+          example : VI
+    RatingDto:
+      type: object
+      description: Hotel rating
+      properties:
+        star:
+          $ref: '#/components/schemas/StarRatingDto'
+        tripadvisor:
+          $ref: '#/components/schemas/TripAdvisorDto'
+        trustyou:
+          $ref: '#/components/schemas/TrustyouDto'
+    InsuranceDto:
+      type: object
+      properties:
+        name:
+          type: string
+        contact:
+          $ref: '#/components/schemas/ContactDto'
+        localization:
+          $ref: '#/components/schemas/LocationDto'
+    ScoreDto:
+      type: object
+      description: Score
+      properties:
+        score:
+          type: number
+          format: double
+          description: Rating score
+    StarRatingDto:
+      allOf:
+        - $ref: '#/components/schemas/ScoreDto'
+        - type: object
+          description: Star rating
+    TripAdvisorDto:
+      deprecated: true
+      allOf:
+        - $ref: '#/components/schemas/ScoreDto'
+        - type: object
+          description: TripAdvisor rating - Deprecated
+          properties:
+            nbReviews:
+              type: integer
+              format: int32
+              description: Number of reviews
+    TrustyouDto:
+      allOf:
+        - $ref: '#/components/schemas/ScoreDto'
+        - type: object
+          description: Trustyou rating
+          properties:
+            nbReviews:
+              type: integer
+              format: int32
+              description: Number of reviews
+    RatingStatisticDto:
+      type: object
+      description: Hotel rating statistics
+      properties:
+        star:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+        tripadvisor:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+
+    LoyaltyStatisticDto:
+      type: object
+      description: Hotel rating statistics
+      properties:
+        advantageAllowed:
+          type: integer
+          format: int64
+        burnAllowed:
+          type: integer
+          format: int64
+        earnAllowed:
+          type: integer
+          format: int64
+        huazhuRewards:
+          type: integer
+          format: int64
+        memberRate:
+          type: integer
+          format: int64
+        status:
+          type: object
+          properties:
+            participating_hotel:
+              type: integer
+              format: int64
+            partner_hotel:
+              type: integer
+              format: int64
+            partner_hotel_huazhu:
+              type: integer
+              format: int64
+            non_participating:
+              type: integer
+              format: int64
+
+    HateoasLink:
+      properties:
+        href:
+          description: Url of the link
+          type: string
+        method:
+          description: HTTP verb to use
+          type: string
+        rel:
+          description: Link relation
+          type: string
+      required:
+        - rel
+        - method
+        - href
+
+    RoomOccupancyDto:
+      properties:
+        maxAdult:
+          type: integer
+        maxChild:
+          type: integer
+        maxChildAge:
+          type: integer
+        maxPax:
+          type: integer
+        maxRoom:
+          type: integer
+    SeoDto:
+      properties:
+        metaDescription:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+    PaymentMeanDto:
+      type: object
+      properties:
+        program:
+          type: string
+          example: "WEB"
+          enum:
+            - WEB
+            - MOBILE
+          description: Type of program
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                example: "VI"
+                description: Code of the payment mean
+              rank:
+                type: integer
+                example: 1
+                description: rank of the payment means
+              name:
+                type: string
+                example: "Visa"
+                description: name of the payment means
+              family:
+                type: string
+                example: "CC"
+                description: family of the payment means
+              types:
+                type: array
+                description: types of the payment means
+                items:
+                    type: string
+                    example: "PREPAYMENT"
+                    enum:
+                      - PREPAYMENT
+                      - GUARANTEE
+                      - IN_HOTEL
+              surcharge:
+                type: number
+                example: 2.5
+                description: percentage of the surcharge of the payment means
+              maxNumberOfPayments:
+                type: integer
+                example: 3
+                description: maximum number of payment in case of the payment means accepts installement
+              installment:
+                type: array
+                description: information for installement payment
+                items:
+                  type: object
+                  properties:
+                    code:
+                      type: string
+                      example: "VI3X"
+                      description: Code of the installement payment means (parcelamento for example)
+                    name:
+                      type: string
+                      example: "Visa Parcelemento 3x"
+                      description: name of the installement payment means
+                    numberOfPayments:
+                      type: integer
+                      example: 2
+                      description: Number of installement payment
+    ecoCertification:
+      properties:
+        name:
+          type: object
+          properties:
+            code :
+              type : string
+              description: Code name of the certification
+              example : GK
+            label :
+              type: string
+              description: Translated name of the certification
+              example : Green Key
+        status:
+          type: object
+          properties:
+            code:
+              type: string
+              description: Code status of the certification
+              example: CERT
+            label:
+              type: string
+              description: Translated status of the certification
+              example: Certified
+        registrationDate:
+          type : string
+          format : yyyy-mm-dd
+          description : registration date of the certification
+          example: 2023-11-21
+        paymentDate:
+          type: string
+          format: yyyy-mm-dd
+          description: registration date of the certification
+          example: 2023-12-21
+        expiryDate:
+          type: string
+          format: yyyy-mm-dd
+          description: registration date of the certification
+          example: 2024-12-27
+        awardDate:
+          type: string
+          format: yyyy-mm-dd
+          description: registration date of the certification
+          example: 2023-12-27
+
+    ErrorListDto:
+      type: object
+      properties:
+        errors:
+          type: array
+          description: error
+          items:
+            $ref: '#/components/schemas/ErrorDto'
+      required:
+        - errors
+    ErrorDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The code of the error
+        field:
+          type: string
+          description: The field of the error
+        message:
+          type: string
+          description: The error message
+        requestId:
+          type: string

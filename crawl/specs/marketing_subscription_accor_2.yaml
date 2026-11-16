@@ -1,0 +1,548 @@
+openapi: 3.0.0
+x-project-id: customer/marketing-subscription
+info:
+  title: Customer Marketing Subscriptions
+  description: Subscribe contacts to one or several marketing communications
+  version: "1.4"
+servers:
+  - url: https://rec-api.accor.com
+  - url: https://api.accor.com
+paths:
+  /customer/v1/contacts/me/subscriptions:
+    put:
+      tags:
+        - Subscription
+      summary: authenticated contact -> Manage subscriptions for an existing contact to one or several marketing communications managed by Accor
+      operationId: addSubscriptionsUsingPUTWithBearer
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: X-TRACEID
+          in: header
+          description: use a recognizable, unique id from your own system - for debugging purposes
+          schema:
+            type: string
+            example: $sessionId
+          required: false
+        - name: X-ORIGIN
+          in: header
+          description: use a recognizable, unique name - for debugging purposes
+          schema:
+            type: string
+            example: PartnerName.com
+          required: false
+        - name: X-WCC-OPERATOR
+          in: header
+          description: for operators that perform modifications on behalf of final customer.Important for tracability
+          schema:
+            type: string
+            example: source_system_login_f_lastname
+          required: false
+        - name: X-WCC-HOTEL
+          in: header
+          description: for operators in a hotel that perform modifications on behalf of final customer.Important for tracability
+          schema:
+            type: string
+            example: "3637"
+          required: false
+      requestBody:
+        description: subscriptionInputDtos
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/RcuSubscriptionInputDto"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RcuSubscriptionOutputDto"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+  /secure/customer/v1/contacts/register/subscription:
+    post:
+      tags:
+        - Subscription
+      summary: Non authenticated contact -> Manage subscriptions (only opt-in) for a given contact. If the contact is found (search), the subscription will be added. If the contact is not found, he will be created with the information given in input and the subscription will be added
+      operationId: addSubscriptionsUsingPUT
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: X-TRACEID
+          in: header
+          description: use a recognizable, unique id from your own system - for debugging purposes
+          schema:
+            type: string
+            example: $sessionId
+          required: false
+        - name: X-ORIGIN
+          in: header
+          description: use a recognizable, unique name - for debugging purposes
+          schema:
+            type: string
+            example: PartnerName.com
+          required: false
+        - name: X-WCC-OPERATOR
+          in: header
+          description: for operators that perform modifications on behalf of final customer.Important for tracability
+          schema:
+            type: string
+            example: source_system_login_f_lastname
+          required: false
+        - name: X-WCC-HOTEL
+          in: header
+          description: for operators that perform modifications on behalf of final customer.Important for tracability
+          schema:
+            type: string
+            example: "3637"
+          required: false
+      requestBody:
+        $ref: "#/components/requestBodies/searchOrCreateAndSubscribeRequestBody"
+      responses:
+        "204":
+          description: Success - No Content
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "400":
+          $ref: "#/components/responses/400Error"
+        "404":
+          $ref: "#/components/responses/404Error"
+        "500":
+          $ref: "#/components/responses/500Error"
+components:
+  schemas:
+    SearchOrCreateAndSubscribeInput:
+      type: object
+      properties:
+        email:
+          type: string
+          description: email of the contact. Is mandatory to search the contact if exist.<br>If yes, then the contact will be optin to the subscription(s) found in body<br>If not found, then contact will be created from the body's information and optin to the body's subscription. In this case, the email will be created as "personal" and "primary"
+          example: "eliott.alderson@allsafe.com"
+        individual:
+          type: object
+          properties:
+            gender:
+              type: string
+              description: Contact gender<br>Accepted Values are :<br>
+                'M' (Male), 'F' (Female), 'U' (Unknown)
+              example: "M"
+            birthDate:
+              type: string
+              format: date
+              description: Format YYYY-MM-DD
+              example: "1986-11-12"
+            placeOfBirth:
+              type: string
+              description: Name of the city of birth
+              example: "New-York"
+            language:
+              type: string
+              description: Customer's preferred language for communications in <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes" target ="_blank">ISO 639-1 format</a><br>Strongly recommanded when creating contact. Default value is "en" (English)
+              example: "en"
+            individualName:
+              type: object
+              properties:
+                civility:
+                  type: string
+                  description: >
+                    Accepted Values are :<br>
+                    'MS' (Miss), 'MR' (Sir), 'PRO' (Professor), 'MRS' (Madam) and 'DOC' (Doctor)<br>
+                    default (if not provided): 'MR'
+                  example: "MR"
+                lastName:
+                  type: string
+                  example: "Alderson"
+                firstName:
+                  type: string
+                  example: "Elliot"
+              required:
+                - lastName
+          required:
+            - language
+            - individualName
+        phones:
+          type: array
+          description: >
+            Can have up to 5 phones : 3 with contextType 'Professional' and 2 with contextType 'Personal'<br />
+            Phones must have a unique contextType / usageType combination
+          items:
+            $ref: "#/components/schemas/PhoneInfo"
+        postalAddresses:
+          type: array
+          description: >
+            Can have up to 3 postalAddresses : 2 with contextType 'Professional' and 1 with contextType 'Personal'<br />
+            Postal addresses must have a unique contextType / usageType combination
+          items:
+            $ref: "#/components/schemas/PostalAddressInfo"
+        subscriptions:
+          type: array
+          description: >
+            Optin subscription(s) subscribe on contact
+          items:
+            $ref: "#/components/schemas/SubscriptionInfo"
+      required:
+        - email
+        - individual
+    SearchOrCreateAndSubscribeOutput:
+      type: object
+      properties:
+        result:
+          type: string
+          description: >
+            result of the search-create action : CONTACT_CREATED or CONTACT_FOUND. Should always be valued
+          example: "CONTACT_CREATED"
+        pmid:
+          type: string
+          description: >
+            pmid found or pmid created. Should always be valued
+          example: "08072333"
+        subscriptions:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                description: >
+                  subscription code that was opted in
+                example: "MTA"
+              optin:
+                type: boolean
+                description: >
+                  optin flag related to the subscription
+                example: "true"
+              result:
+                type: string
+                description: >
+                  result of the subscribed action related to the subscribe code. If the result is KO, the "error" node below will explain why.
+                example: "KO"
+              error:
+                $ref: "#/components/schemas/Errors"
+    RcuSubscriptionInputDto:
+      title: RcuSubscriptionInputDto
+      type: object
+      properties:
+        code:
+          type: string
+          example: ALL
+          description: Accor subscription code.Must be present into the Accor subscription referential (MGA, ALL, IBI ... )
+        optin:
+          type: boolean
+          description: Whether the contact wants to optin (true) or optout (false). Default is true. if false, then unsubscribe reason is mandatory
+        subscribeDate:
+          type: string
+          format: date
+          description: default is today.
+        unsubscribeDate:
+          type: string
+          format: date
+          description: default is today if optin = false
+        unsubscribeReason:
+          type: string
+          example: 1
+          description: Accor unsubscription reason code. Must be present into the Accor unsubscription reason referential ( 21:"You receive too many emails from us",22:"You are not interested in the contents of our emails."  ...  )
+    RcuSubscriptionOutputDto:
+      title: RcuSubscriptionOutputDto
+      type: object
+      properties:
+        code:
+          type: string
+          example: ALL
+        id:
+          type: string
+          example: 2002020023002300
+        message:
+          type: string
+          example: Optin ALL created
+    GenericError:
+      type: object
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        details:
+          type: string
+        requestId:
+          type: string
+      title: GenericError
+      description: API Model for Errors
+    PhoneInfo:
+      type: object
+      properties:
+        phonePrefix:
+          type: string
+          example: "1"
+        phoneNumber:
+          type: string
+          example: "2125550179"
+        isPrimary:
+          type: boolean
+          description: >
+            For creation, default value is true<br />
+            If true, the phone becomes the default phone for Accor's communications
+          example: true
+        usageTypes:
+          items:
+            type: string
+            description: >
+              Default value is Cell<br />
+              Accepted Values are :<br>
+              'Cell' , 'Phone', 'Fax'
+          example: ["Phone", "Fax"]
+        contextType:
+          type: string
+          example: "Personal"
+          enum:
+            - "Personal"
+            - "Professional"
+    PostalAddressInfo:
+      type: object
+      properties:
+        address1:
+          type: string
+          example: "655 3rd Ave"
+        address2:
+          type: string
+          example: "3rd floor"
+        companyName:
+          type: string
+          example: "AllSafe"
+        extensionAddress:
+          type: string
+          example: "Security Services"
+        zipCode:
+          type: string
+          example: "10017"
+        city:
+          type: string
+          example: "New-York City"
+        countryCode:
+          type: string
+          description: Customer's countryCode in <a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1" target ="_blank">ISO 639-1 alpha-2 format</a>
+          example: "US"
+        stateCode:
+          type: string
+          description: >
+            Can be added for countries with states (AU,BR,CA,MX,US…)<br />
+            Must be in <a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1" target ="_blank">ISO 639-1 alpha-2 format</a><br /> 
+            Must be in ACCOR's LOV STATE_ABBREV
+          example: "USNY"
+        isPrimary:
+          type: boolean
+          description: >
+            For creation, default value is true<br />
+            If true, the postal address becomes the default postal address for Accor's communications
+          example: true
+        usageTypes:
+          type: array
+          items:
+            type: string
+            description: >
+              For creation, default value is 'Communication'<br />
+              Can be 'Communication' and/or 'Billing'
+            example: "Billing"
+        contextType:
+          type: string
+          example: "Professional"
+          enum:
+            - "Professional"
+            - "Personal"
+    SubscriptionInfo:
+      type: object
+      properties:
+        code:
+          type: string
+          description: E-news code to subscribe.<br> Must be in ACCOR's LOV ACCOR_SOUSCRIPT<br>Please reach out WelwomeConnect team for the value(s) to use
+          example: "ALL"
+    Errors:
+      type: object
+      properties:
+        errorCode:
+          type: string
+          example: $errorCode
+        errorMessage:
+          type: string
+          example: $errorMessage
+        description:
+          type: string
+          example: $description
+        subSystemErrorCode:
+          type: string
+          example: $ERROR_CODE_LEGACY
+        executionId:
+          type: string
+          example: Id of the audited request execution in RCU
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apikey
+      description: required in all use
+    bearerAuth: # arbitrary name for the security scheme
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: bearer token obtained after <a href="https://developer.accor.com/api-catalog/easy-authentication/description" target="_blank">customer authentication</a>. Not required for back to back calls with no customer interaction. In that case, the Api Key alone will be enough for authentication but will require whitelisting caller IPs
+  requestBodies:
+    searchOrCreateAndSubscribeRequestBody:
+      description: Marketing communications to subcribe to and contact information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/SearchOrCreateAndSubscribeInput"
+  responses:
+    http200Success:
+      description: Success
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/SearchOrCreateAndSubscribeOutput"
+    500Error:
+      description: >
+        <table>
+        <thead>
+          <tr>
+            <th>errorCode</th>
+            <th>errorMessage</th>
+            <th>description</th>
+            <th>executionId</th>
+            <th>subSystemErrorCode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>9999</td>
+            <td>WCC_TECHNICAL_ERROR</td>
+            <td>$error_message</td>
+            <td>$executionId</td>
+            <td>$ERROR_CODE_LEGACY</td>
+          </tr>
+          <tr>
+            <td>1240</td>
+            <td>RCU_TECHNICAL_ERROR</td>
+            <td>Try again later</td>
+            <td>$executionId</td>
+            <td>$ERROR_CODE_LEGACY</td>
+          </tr>
+        </tbody>
+        </table>
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GenericError"
+    404Error:
+      description: >
+        <table>
+        <thead>
+          <tr>
+            <th>errorCode</th>
+            <th>errorMessage</th>
+            <th>description</th>
+            <th>executionId</th>
+            <th>subSystemErrorCode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1126</td>
+            <td>CONTACT_NOT_FOUND_OR_CREATED</td>
+            <td>Contact not found in WCC, and no SEARCH_OR_CREATE action specified.</td>
+            <td>$executionId</td>
+            <td>CONTACT_NOT_FOUND_OR_CREATED</td>
+          </tr>
+        </tbody>
+        </table>
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GenericError"
+    400Error:
+      description: >
+        <table>
+        <thead>
+          <tr>
+            <th>errorCode</th>
+            <th>errorMessage</th>
+            <th>description</th>
+            <th>executionId</th>
+            <th>subSystemErrorCode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:normal">9944</span></td>
+            <td><span style="font-weight:normal">BAD_INPUT</span></td>
+            <td><span style="font-weight:normal">$bad_input, unexpected format</span></td>
+            <td>$executionId</td>
+            <td>$ERROR_CODE_LEGACY</td>
+          </tr>
+          <tr>
+            <td>1251</td>
+            <td>RCU_BUSINESS_ERROR</td>
+            <td>$rcu_error_description</td>
+            <td>$executionId</td>
+            <td>$rcu_errorCode</td>
+          </tr>
+        </tbody>
+        </table>
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GenericError"
+    UnauthorizedError:
+      description: >
+        Authentication information is missing or invalid
+        <table>
+        <thead>
+          <tr>
+            <th>errorCode</th>
+            <th>errorMessage</th>
+            <th>description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>403</td>
+            <td>Forbidden</td>
+            <td>Access is denied</td>
+          </tr>
+        </tbody>
+        </table>

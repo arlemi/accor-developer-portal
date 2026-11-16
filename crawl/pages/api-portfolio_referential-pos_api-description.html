@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<link rel="canonical" href="https://developer.accor.com/api-portfolio/referential-pos/api-description" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/api-portfolio/referential-pos/api-description" />
+
+    <title>API Description | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_ORfl9bJ0dfagA3SKTTV_6YLl6WS1AMSSC337JVp16BY.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEOwyAMQy-UjiOhFAJEowmCqBo7_ap-TFX7Ycl-lo0haHdJxZaEgQbgCXLVFesybFaWDOFNkU27P9vIKu7vXqkfa5IIsfkvdfW54842r6_3ioPKk16Dx5T4A4VzqYfMt9Lchiww5jDa3IqDfrV1StE" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEOwyAMQy-UjiOhFAJEowmCqBo7_ap-TFX7Ycl-lo0haHdJxZaEgQbgCXLVFesybFaWDOFNkU27P9vIKu7vXqkfa5IIsfkvdfW54842r6_3ioPKk16Dx5T4A4VzqYfMt9Lchiww5jDa3IqDfrV1StE" />
+
+    
+  </head>
+  <body class="path-node page-node-type-api-description-page">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--hero has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/accorblue.jpeg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-apiheaderblock" class="block block--api-header-block">
+  
+    
+      
+  <div >
+      <h1 class="h1--page-title">Referential POS
+  </h1>
+          
+  <ul class="tags">
+                      <li>
+        <span class="tag tag--referential">
+          <a href="/api-portfolio?f%5B0%5D=api_category%3A6117" rel="nofollow">Referential</a>
+        </span>
+      </li>
+      </ul>
+
+            
+            <div class="has-button has-list field field--field-api-header-content field--label-hidden field__item"><p>Referential of countries, currencies and languages of the POS</p>
+</div>
+      
+      </div>
+
+  </div>
+<div id="block-api-status-block" class="block block--api-status-block">
+  
+    
+      
+
+
+
+<div  class="api-reference-status">
+  <div class="state__wrapper">
+        <div class="state__element state--version">
+      <h5 class="text--light text--lead state__element--title">Version</h5>
+      <span>
+        1.0.0
+      </span>
+    </div>
+    <div class="state__element state--lifecycle">
+      <h5 class="text--light text--lead state__element--title">Status</h5>
+      
+            <div class="field field--field-status-tag field--label-hidden field__item">Coming soon</div>
+      
+    </div>
+    <div class="state__element state--status">
+      <h5 class="text--light text--lead state__element--title">Incident</h5>
+              <div class="state__element--content">
+          <span class="health-check-icons--no-incident"></span>
+          No incident
+        </div>
+          </div>
+  </div>
+  </div>
+
+<div class="subscribe-button-wrapper">
+  <div class="switcher__wrapper">
+    <p>Subscribe to API updates</p>
+    <label class="switch">
+              <input  class="subscribe-button" type="checkbox" data-nid=14049>
+            <span class="slider"></span>
+    </label>
+    <span class="response-tooltip hidden"></span>
+  </div>
+      <button class="read-more">Learn more and manage your API subscriptions (login required)</button>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+              <section class="zg-page-header__second region region--header-second">
+      <div class="container">
+        <div id="block-apitabblock" class="block block--api-tab-block">
+  
+    
+      
+  <nav  class="tab-navigation" role="navigation" aria-label="Tabs">
+    <h2 class="visually-hidden">API navigation tabs</h2>
+    <ul class="tabs--secondary tabs">
+              <li class="is-active"><a href="/api-portfolio/referential-pos/api-description">API Description</a></li>
+              <li><a href="/api-portfolio/referential-pos/100">Swagger</a></li>
+              <li><a href="/api-portfolio/referential-pos/changelog" hreflang="en">Changelog</a></li>
+              <li><a href="/api-portfolio/referential-pos/how-use-it" hreflang="en">How to Use It</a></li>
+          </ul>
+  </nav>
+
+  </div>
+
+      </div>
+    </section>
+  
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container-fluid layout-content">
+                        <div class="no-sidebar">
+          <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="api-description-page full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--field-body field--label-hidden field__item"><h1>Referential POS</h1>
+<p>Referential of countries, currencies and languages of the POS (point of sale) for Accor sites.</p>
+<p>This API exposes:</p>
+<ul>
+<li>static referentials (<code class=" hljs ">/countries</code>, <code class=" hljs ">/currencies</code>) used to populate the country/currency
+selectors of Accor sites;</li>
+<li>localization resolvers (<code class=" hljs ">/countryLanguageAuto</code>, <code class=" hljs ">/countryLanguageManual</code>, <code class=" hljs ">/currencyManual</code>)
+that determine a visitor's country, language and currency and set the matching
+localization cookies;</li>
+<li>an exhaustive referential extract (<code class=" hljs ">/warReferential</code>) used by the WAR system to generate the
+fallback redirections per language.</li>
+</ul>
+<p>All routes are <code class=" hljs ">GET</code>, parameters are passed in the query string, no route expects
+a request body.</p></div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+    </div>
+                </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/14051","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ajaxTrustedUrl":{"\/search\/node":true},"api_reference_version":{"options":{"14049":"1.0.0"},"current_node":"14051"},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_LCuqyF4wStC-2hMiCejRvDbX7giSmL9rgkgG1qsCz5k.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_o2Y2M-ZiVUv6qr9NLrzpTWBE7gWLCgFb5tILRKckbZ4.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+
+  </body>
+</html>

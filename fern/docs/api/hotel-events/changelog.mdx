@@ -1,0 +1,70 @@
+---
+title: "Changelog"
+---
+
+#### [1.0.0] - 2024-03-05
+
+### Changed
+
+- GET /v1/hotels/\{id\}/events :New endpoint for hotel's events
+
+Example:
+
+```json
+{
+    "events": [
+        {
+            "name": "Olympic Games Paris 2024",
+            "description": "OG 2024 - Olympic Games 2024",
+            "period": {
+                "from": "2024-07-26",
+                "to": "2024-08-11"
+            },
+            "type": {
+                "label": "Sports events"
+            }
+        },
+        {
+            "name": "LONGINES EQUITALYON",
+            "period": {
+                "from": "2024-10-30",
+                "to": "2024-11-03"
+            },
+            "type": {
+                "label": "Business events"
+            }
+        },
+        {
+            "name": "Paralympic Games Paris 2024",
+            "description": "Paralympic Games Paris 2024",
+            "period": {
+                "from": "2024-08-28",
+                "to": "2024-09-08"
+            },
+            "type": {
+                "label": "Sports events"
+            }
+        },
+        {
+            "name": "AUTO CAR EXPO",
+            "period": {
+                "from": "2024-12-03",
+                "to": "2024-12-06"
+            },
+            "type": {
+                "label": "Business events"
+            }
+        },
+        {
+            "name": "EPOQU AUTO",
+            "period": {
+                "from": "2024-11-08",
+                "to": "2024-11-11"
+            },
+            "type": {
+                "label": "Business events"
+            }
+        }
+    ]
+}
+```

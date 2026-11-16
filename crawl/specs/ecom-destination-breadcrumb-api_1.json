@@ -1,0 +1,287 @@
+{
+  "openapi": "3.0.3",
+  "x-project-id": "CONTENT-AND-REFERENTIAL/ecom-destination-breadcrumb-api",
+  "info": {
+    "title": "Destination Breadcrumb",
+    "description": "Centralized way to get the breadcrumb object for a destination (V2, middleware-based)",
+    "version": "2.0.0",
+    "contact": {
+      "name": "API Support",
+      "url": "https://developer.accor.com/contact",
+      "email": "accor.openapi.support@accor.com"
+    },
+    "license": {
+      "name": "Accor APIs",
+      "url": "https://developer.accor.com/"
+    }
+  },
+  "externalDocs": {
+    "description": "Find out more about ALL APIs",
+    "url": "https://developer.accor.com/"
+  },
+  "servers": [
+    {
+      "url": "https://rec-api.accor.com",
+      "description": "Testing environment"
+    },
+    {
+      "url": "https://pre-api.accor.com",
+      "description": "Preproduction environment"
+    },
+    {
+      "url": "https://api.accor.com",
+      "description": "Production environment"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/ecom/v2/destination-breadcrumb": {
+      "get": {
+        "summary": "Retrieve the breadcrumb for a destination",
+        "description": "Retrieve the breadcrumb for a destination.\nV2 fetches the data from middleware instead of Content Fragments.\n",
+        "parameters": [
+          {
+            "name": "siteCode",
+            "in": "query",
+            "description": "site code of the destination, will be used to get the domain of the url, and count the number of hotels for a destination",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "all",
+              "enum": [
+                "all",
+                "ibis",
+                "mercure",
+                "novotel",
+                "businesstravel",
+                "meetings",
+                "travelpros"
+              ]
+            }
+          },
+          {
+            "name": "geoCode",
+            "in": "query",
+            "description": "the geo code of the destination",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "V2996"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "description": "the language of the destination",
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "example": "en"
+            }
+          },
+          {
+            "name": "pageType",
+            "in": "query",
+            "description": "the page type of the destination, PDP the last entity is POI and the href is empty, PDH the last entity is CITY and the href is not empty",
+            "schema": {
+              "type": "string",
+              "default": "PDH",
+              "enum": [
+                "PDP",
+                "PDH"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Breadcrumb"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "400": {
+        "description": "Bad Request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Resource Not Found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "405": {
+        "description": "Method Not Allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "apikey",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "required": [
+          "geoType, href, label"
+        ],
+        "properties": {
+          "geoType": {
+            "type": "string",
+            "description": "the type label of the geo entity",
+            "example": "CITY",
+            "enum": [
+              "WORLD",
+              "CONTINENT",
+              "COUNTRY",
+              "REGION",
+              "DEPARTMENT",
+              "CITY",
+              "DISTRICT",
+              "POI"
+            ]
+          },
+          "href": {
+            "type": "string",
+            "description": "the URL of the link",
+            "example": "https://buildqa-all.accor.com/a/en/destination/city/hotels-paris-v2996.html"
+          },
+          "label": {
+            "type": "string",
+            "description": "the label of the link",
+            "example": "Paris"
+          }
+        }
+      },
+      "Breadcrumb": {
+        "type": "object",
+        "required": [
+          "geoCode, links"
+        ],
+        "properties": {
+          "geoCode": {
+            "type": "string",
+            "description": "the geo code of the destination",
+            "example": "V2996"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "example": [
+              {
+                "geoType": "CONTINENT",
+                "href": "https://all.accor.com/a/fr/destination/continent/hotels-europe-c03.html",
+                "label": "Europe"
+              },
+              {
+                "geoType": "COUNTRY",
+                "href": "https://all.accor.com/a/fr/destination/country/hotels-france-pfr.html",
+                "label": "France"
+              },
+              {
+                "geoType": "REGION",
+                "href": "https://all.accor.com/a/fr/destination/region/hotels-ile-de-france-r03312.html",
+                "label": "Ile-de-France"
+              },
+              {
+                "geoType": "DEPARTMENT",
+                "href": "https://all.accor.com/a/fr/destination/department/hotels-yvelines-d03396.html",
+                "label": "Yvelines"
+              },
+              {
+                "geoType": "CITY",
+                "href": "https://all.accor.com/a/fr/destination/city/hotels-versailles-v4188.html",
+                "label": "Versailles"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+openapi: 3.0.0
+x-project-id: content-catalog-policies
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  title: Hotel policies
+  description: Retrieve all descriptive information you need about a rate's policies for a given hotel.
+  version: 1.0.1
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+tags:
+  - name: Hotel's policies
+paths:
+  '/catalog/v1/hotels/{hotel_id}/policies':
+    post:
+      tags:
+        - Hotel's policies
+      description: Get rate-related policies information by hotel code
+      parameters:
+        - in: path
+          name: hotel_id
+          required: true
+          description: Accor hotel identifier
+          schema:
+            type: string
+        - in: header
+          name: Accept-Language
+          description: List of languages (using Accor languages codes) in which to return label information, if not specified all languages are returned
+          schema:
+            type: array
+            items:
+              type: string
+              example: en
+        - name: clientId
+          in: header
+          description: clientId
+          required: false
+          schema:
+            type: string
+      requestBody:
+        description: rate policies information
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PoliciesIn'
+
+      responses:
+        '200':
+          description: Returns events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policies'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: [ ]
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    PoliciesIn:
+      type: object
+      properties:
+        rate:
+          type: object
+          properties:
+            id:
+              type: string
+              description: rate id for which the policies are attached
+          required:
+            - id
+        policyCodes:
+          type: array
+          minItems: 0
+          items:
+            type: string
+            description: policy codes
+            example: CNOCANCEL
+      required:
+        - rate
+    Policies:
+      type: object
+      properties:
+        policies:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                description: Policy code
+                example: CNOCANCEL
+              type:
+                type: string
+                description: Policy type (CANCELLATION, GUARANTEE, DEPOSIT). Only for cancellation, guarantee and deposit policies
+                example: CANCELLATION
+              name:
+                type: array
+                description: Translated policy name
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              description:
+                type: array
+                description: Translated policy description
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              period:
+                $ref: '#/components/schemas/Period'
+            required:
+              - code
+      required:
+        - policies
+
+    TranslatedLabel:
+      description: A translated label in a given language
+      properties:
+        label:
+          description: Label translated in language given by language attribute
+          example: My translated label
+          type: string
+        language:
+          description: 'Language code supported by Accor websites
+
+            Reference : https://developer.accor.com/api-catalog/accor-referential'
+          example: en
+          type: string
+      required:
+        - language
+        - label
+      type: object
+
+    Period:
+      type: object
+      description: Only for CCLOSE policy
+      properties:
+        start:
+          type: string
+          format: date-time
+          example: "2025-11-20T14:55:00"
+        end:
+          type: string
+          format: date-time
+          example: "2025-11-20T14:55:00"
+
+
+    Error:
+      type: object
+      properties:
+        title:
+          type: string
+          description: The title of the error
+        status:
+          type: string
+          description: The status of the error
+        detail:
+          type: string
+          description: The error message
+        requestId:
+          type: string
+          format: UUID
+          description: The requestId of the error
+

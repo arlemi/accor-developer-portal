@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="📘 User Guide 1. Document Purpose This guide provides business, functional and technical context to help API consumers understand and integrate the Asset Contracts API. It complements the OpenAPI specification and is part of the mandatory documentation set for each version (Major.Minor.Patch)." />
+<link rel="canonical" href="https://developer.accor.com/api-portfolio/asset-contracts/how-use-it" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/api-portfolio/asset-contracts/how-use-it" />
+
+    <title>How to Use It | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_ORfl9bJ0dfagA3SKTTV_6YLl6WS1AMSSC337JVp16BY.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEOwyAMQy-UjiOhFAJEowmCqBo7_ap-TFX7Ycl-lo0haHdJxZaEgQbgCXLVFesybFaWDOFNkU27P9vIKu7vXqkfa5IIsfkvdfW54842r6_3ioPKk16Dx5T4A4VzqYfMt9Lchiww5jDa3IqDfrV1StE" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEOwyAMQy-UjiOhFAJEowmCqBo7_ap-TFX7Ycl-lo0haHdJxZaEgQbgCXLVFesybFaWDOFNkU27P9vIKu7vXqkfa5IIsfkvdfW54842r6_3ioPKk16Dx5T4A4VzqYfMt9Lchiww5jDa3IqDfrV1StE" />
+
+    
+  </head>
+  <body class="path-node page-node-type-api-basic-page">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--hero has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/accorblue.jpeg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-apiheaderblock" class="block block--api-header-block">
+  
+    
+      
+  <div >
+      <h1 class="h1--page-title">Asset Contracts
+  </h1>
+          
+  <ul class="tags">
+                      <li>
+        <span class="tag tag--content--referential">
+          <a href="/api-portfolio?f%5B0%5D=api_category%3A238" rel="nofollow">Content &amp; referential</a>
+        </span>
+      </li>
+      </ul>
+
+            
+            <div class="has-button has-list field field--field-api-header-content field--label-hidden field__item"><p>Asset Contracts</p>
+</div>
+      
+      </div>
+
+  </div>
+<div id="block-api-status-block--2" class="block block--api-status-block">
+  
+    
+      
+
+
+
+<div  class="api-reference-status">
+  <div class="state__wrapper">
+        <div class="state__element state--version">
+      <h5 class="text--light text--lead state__element--title">Version</h5>
+      <span>
+        1.0.0
+      </span>
+    </div>
+    <div class="state__element state--lifecycle">
+      <h5 class="text--light text--lead state__element--title">Status</h5>
+      
+            <div class="field field--field-status-tag field--label-hidden field__item">Coming soon</div>
+      
+    </div>
+    <div class="state__element state--status">
+      <h5 class="text--light text--lead state__element--title">Incident</h5>
+              <div class="state__element--content">
+          <span class="health-check-icons--no-incident"></span>
+          No incident
+        </div>
+          </div>
+  </div>
+  </div>
+
+<div class="subscribe-button-wrapper">
+  <div class="switcher__wrapper">
+    <p>Subscribe to API updates</p>
+    <label class="switch">
+              <input  class="subscribe-button" type="checkbox" data-nid=14085>
+            <span class="slider"></span>
+    </label>
+    <span class="response-tooltip hidden"></span>
+  </div>
+      <button class="read-more">Learn more and manage your API subscriptions (login required)</button>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+              <section class="zg-page-header__second region region--header-second">
+      <div class="container">
+        <div id="block-apitabblock" class="block block--api-tab-block">
+  
+    
+      
+  <nav  class="tab-navigation" role="navigation" aria-label="Tabs">
+    <h2 class="visually-hidden">API navigation tabs</h2>
+    <ul class="tabs--secondary tabs">
+              <li><a href="/api-portfolio/asset-contracts/api-description">API Description</a></li>
+              <li><a href="/api-portfolio/asset-contracts/100-0">Swagger</a></li>
+              <li class="is-active"><a href="/api-portfolio/asset-contracts/how-use-it" hreflang="en">How to Use It</a></li>
+          </ul>
+  </nav>
+
+  </div>
+
+      </div>
+    </section>
+  
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container layout-content">
+                        <div class="no-sidebar">
+          <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="api-basic-page full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--body field--label-hidden field__item"><h1>📘 User Guide</h1>
+<h2>1. Document Purpose</h2>
+<p>This guide provides business, functional and technical context to help API consumers understand and integrate the Asset Contracts API.
+It complements the OpenAPI specification and is part of the mandatory documentation set for each version (Major.Minor.Patch).</p>
+<h2>2. Target Audience</h2>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Owner</td>
+<td>Understand the business scope and value of the API</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>Implement and integrate the API</td>
+</tr>
+<tr>
+<td>QA / Architect</td>
+<td>Validate expected behaviors and technical compliance</td>
+</tr>
+<tr>
+<td>Customer Connect API (CCA)</td>
+<td>Support API consumers during onboarding and integration</td>
+</tr>
+</tbody>
+</table>
+<h2>3. API Overview</h2>
+<h3>3.1 Business Context</h3>
+<p>The API manages the contracts that govern the use of digital assets (images, videos and other media). It lets a source system publish contract data (brands, territories, media channels, validity period) and lets applications retrieve it, so that they can check which assets can be used, where and until when.</p>
+<p>Usage context: asset rights management and consultation of selectable contracts.</p>
+<h3>3.2 Main Features</h3>
+<p>List of supported operations:</p>
+<ul>
+<li>List and search contracts, with filters and pagination.</li>
+<li>Retrieve the detail of a contract by its number.</li>
+<li>Create or update a contract (upsert).</li>
+<li>Check the health of the service.</li>
+</ul>
+<h3>3.3 Known Limitations</h3>
+<ul>
+<li>Contracts cannot be deleted through the API.</li>
+<li>An update is applied only if the incoming <code class=" hljs ">date_updated</code> is more recent than the stored one.</li>
+<li>Query parameters not defined in the specification are rejected.</li>
+<li>Lists in the payload (<code class=" hljs ">brands</code>, <code class=" hljs ">geographical_scope</code>, <code class=" hljs ">allowed_media_formats</code>) are limited to 50 values.</li>
+</ul>
+<h2>4. Access &amp; Security</h2>
+<h3>4.1 Access Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Provided by Accor</th>
+<th>Consumer Action Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client ID / credentials to obtain a token</td>
+<td>✅</td>
+<td>🔲 Request via onboarding</td>
+</tr>
+<tr>
+<td>Access to the API in the Developer Hub</td>
+<td>✅</td>
+<td>🔲 Subscribe to the API</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Authentication &amp; Headers</h3>
+<p>Auth method: OAuth 2.0 / JWT bearer token, issued by the identity provider of the environment.</p>
+<p>Required headers:</p>
+<ul>
+<li><code class=" hljs xml">Authorization: Bearer <span class="hljs-tag">&lt;<span class="hljs-name">access_token</span>&gt;</span></code></li>
+<li><code class=" hljs yaml"><span class="hljs-attr">Content-Type:</span> <span class="hljs-string">application/json</span></code> (for <code class=" hljs ">POST</code> requests)</li>
+</ul>
+<h2>5. API Behavior</h2>
+<h3>5.1 Traceability &amp; Telemetry</h3>
+<p>Each contract carries <code class=" hljs ">source_system</code>, <code class=" hljs ">interface_version</code>, <code class=" hljs ">date_updated</code> and <code class=" hljs ">api_call_timestamp</code>, which identify the sender and the moment of the call. Keep these values accurate: they are used to trace changes and to decide whether an update is applied.</p>
+<h3>5.2 Health Check</h3>
+<p><code class=" hljs ">GET /ecom/v1/asset/healthcheck</code> returns the status of the service (<code class=" hljs ">UP</code>) and a timestamp.</p>
+<h2>6. Endpoints</h2>
+<h3><code class=" hljs ">/ecom/v1/asset/contracts</code> (GET)</h3>
+<p><strong>Description</strong></p>
+<p>Return a paginated list of selectable contracts.</p>
+<p><strong>Request Rules</strong></p>
+<p>Optional: <code class=" hljs ">contractId</code> (contains), <code class=" hljs ">status</code> (repeatable), <code class=" hljs ">recordType</code>, <code class=" hljs ">limit</code> (default 20), <code class=" hljs ">offset</code> (default 0).</p>
+<p><strong>Response Behavior</strong></p>
+<p>Returns <code class=" hljs yaml"><span class="hljs-number">200</span></code> with <code class=" hljs ">items</code>, <code class=" hljs ">total</code>, <code class=" hljs ">limit</code> and <code class=" hljs ">offset</code>. Returns <code class=" hljs yaml"><span class="hljs-number">400</span></code> if a query parameter is invalid.</p>
+<h3><code class=" hljs ">/ecom/v1/asset/contracts/{contract_number}</code> (GET)</h3>
+<p><strong>Description</strong></p>
+<p>Return the full contract identified by its number.</p>
+<p><strong>Request Rules</strong></p>
+<p>Mandatory: <code class=" hljs ">contract_number</code> (path parameter).</p>
+<p><strong>Response Behavior</strong></p>
+<p>Returns <code class=" hljs yaml"><span class="hljs-number">404</span></code> if no contract is found for the given number.</p>
+<h3><code class=" hljs ">/ecom/v1/asset/contracts</code> (POST)</h3>
+<p><strong>Description</strong></p>
+<p>Create a contract, or update it when the incoming payload is more recent.</p>
+<p><strong>Request Rules</strong></p>
+<p>Mandatory: <code class=" hljs ">contract_number</code>, <code class=" hljs ">interface_version</code>, <code class=" hljs ">source_system</code>, <code class=" hljs ">date_updated</code>, <code class=" hljs ">api_call_timestamp</code>.</p>
+<p><strong>Response Behavior</strong></p>
+<p>Returns <code class=" hljs yaml"><span class="hljs-number">201</span></code> when the contract is created, <code class=" hljs yaml"><span class="hljs-number">200</span></code> when it is updated, and <code class=" hljs yaml"><span class="hljs-number">400</span></code> if the payload is invalid.</p>
+<h2>7. Usage Examples</h2>
+<h3>🔍 List contracts</h3>
+<pre><code class=" hljs protobuf">GET /ecom/v1/asset/contracts?status=Approved&amp;limit=<span class="hljs-number">2</span>&amp;offset=<span class="hljs-number">0</span></code></pre>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"items"</span>: [
+    {
+      <span class="hljs-string">"contract_number"</span>: <span class="hljs-string">"CT-000123"</span>,
+      <span class="hljs-string">"contract_type"</span>: <span class="hljs-string">"Photographer"</span>,
+      <span class="hljs-string">"contract_sub_category"</span>: <span class="hljs-string">"Buyout"</span>,
+      <span class="hljs-string">"wfstate"</span>: <span class="hljs-string">"Approved"</span>,
+      <span class="hljs-string">"company_name"</span>: <span class="hljs-string">"Studio Example"</span>,
+      <span class="hljs-string">"contract_start_date"</span>: <span class="hljs-string">"2025-01-01"</span>,
+      <span class="hljs-string">"contract_end_date"</span>: <span class="hljs-string">"2027-12-31"</span>,
+      <span class="hljs-string">"source_system"</span>: <span class="hljs-string">"SALESFORCE"</span>,
+      <span class="hljs-string">"date_updated"</span>: <span class="hljs-string">"2025-06-12T09:30:00Z"</span>,
+      <span class="hljs-string">"record_type"</span>: <span class="hljs-string">"Contract"</span>
+    }
+  ],
+  <span class="hljs-string">"total"</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-string">"limit"</span>: <span class="hljs-number">2</span>,
+  <span class="hljs-string">"offset"</span>: <span class="hljs-number">0</span>
+}</code></pre>
+<h3>🔍 Get a contract</h3>
+<pre><code class=" hljs ">GET /ecom/v1/asset/contracts/CT-000123</code></pre>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"contract_number"</span>: <span class="hljs-string">"CT-000123"</span>,
+  <span class="hljs-string">"interface_version"</span>: <span class="hljs-string">"1.0"</span>,
+  <span class="hljs-string">"source_system"</span>: <span class="hljs-string">"SALESFORCE"</span>,
+  <span class="hljs-string">"record_type"</span>: <span class="hljs-string">"Contract"</span>,
+  <span class="hljs-string">"contract_type"</span>: <span class="hljs-string">"Photographer"</span>,
+  <span class="hljs-string">"contract_sub_category"</span>: <span class="hljs-string">"Buyout"</span>,
+  <span class="hljs-string">"wfstate"</span>: <span class="hljs-string">"Approved"</span>,
+  <span class="hljs-string">"company_name"</span>: <span class="hljs-string">"Studio Example"</span>,
+  <span class="hljs-string">"contract_start_date"</span>: <span class="hljs-string">"2025-01-01"</span>,
+  <span class="hljs-string">"contract_end_date"</span>: <span class="hljs-string">"2027-12-31"</span>,
+  <span class="hljs-string">"brands"</span>: [<span class="hljs-string">"Sofitel"</span>, <span class="hljs-string">"Novotel"</span>],
+  <span class="hljs-string">"geographical_scope"</span>: [<span class="hljs-string">"FR"</span>, <span class="hljs-string">"DE"</span>],
+  <span class="hljs-string">"allowed_media_formats"</span>: [<span class="hljs-string">"Digital"</span>, <span class="hljs-string">"Print"</span>],
+  <span class="hljs-string">"date_updated"</span>: <span class="hljs-string">"2025-06-12T09:30:00Z"</span>,
+  <span class="hljs-string">"api_call_timestamp"</span>: <span class="hljs-string">"2025-06-12T09:30:05Z"</span>
+}</code></pre>
+<h3>✏️ Create or update a contract</h3>
+<pre><code class=" hljs yaml"><span class="hljs-string">POST</span> <span class="hljs-string">/ecom/v1/asset/contracts</span>
+<span class="hljs-attr">Content-Type:</span> <span class="hljs-string">application/json</span></code></pre>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"contract_number"</span>: <span class="hljs-string">"CT-000123"</span>,
+  <span class="hljs-string">"interface_version"</span>: <span class="hljs-string">"1.0"</span>,
+  <span class="hljs-string">"source_system"</span>: <span class="hljs-string">"SALESFORCE"</span>,
+  <span class="hljs-string">"contract_start_date"</span>: <span class="hljs-string">"2025-01-01"</span>,
+  <span class="hljs-string">"contract_end_date"</span>: <span class="hljs-string">"2027-12-31"</span>,
+  <span class="hljs-string">"brands"</span>: [<span class="hljs-string">"Sofitel"</span>, <span class="hljs-string">"Novotel"</span>],
+  <span class="hljs-string">"date_updated"</span>: <span class="hljs-string">"2025-06-12T09:30:00Z"</span>,
+  <span class="hljs-string">"api_call_timestamp"</span>: <span class="hljs-string">"2025-06-12T09:30:05Z"</span>
+}</code></pre>
+<h2>8. Error Codes</h2>
+<table>
+<thead>
+<tr>
+<th>HTTP Code</th>
+<th>Error Code</th>
+<th>Description</th>
+<th>Recommended Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>INVALID_INPUT</td>
+<td>Invalid or missing fields</td>
+<td>Check input data</td>
+</tr>
+<tr>
+<td>401</td>
+<td>UNAUTHORIZED</td>
+<td>Invalid or expired token</td>
+<td>Refresh or re-authenticate</td>
+</tr>
+<tr>
+<td>404</td>
+<td>NOT_FOUND</td>
+<td>Entity does not exist</td>
+<td>Check the contract number</td>
+</tr>
+<tr>
+<td>500</td>
+<td>INTERNAL_ERROR</td>
+<td>Unexpected backend issue</td>
+<td>Retry or escalate</td>
+</tr>
+</tbody>
+</table></div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+    </div>
+                </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/14087","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ip_navigation":{"dom_element":""},"ajaxTrustedUrl":{"\/search\/node":true},"api_reference_version":{"options":{"14013":"v0","14085":"1.0.0"},"current_node":"14087"},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_LCuqyF4wStC-2hMiCejRvDbX7giSmL9rgkgG1qsCz5k.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_o2Y2M-ZiVUv6qr9NLrzpTWBE7gWLCgFb5tILRKckbZ4.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+
+  </body>
+</html>

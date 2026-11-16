@@ -1,0 +1,3964 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Business Offers",
+    "version": "1.39",
+    "description": "Accor availability allows any partner to retrieve hotel offers.",
+    "contact": {
+      "name": "Business Offers API Team",
+      "email": "digitalfactory.d3.wco-opendistribution.offerbusinessapi.all@accor.com"
+    },
+    "license": {
+      "name": "Accor License",
+      "url": "https://all.accor.com/a/fr.html"
+    },
+    "termsOfService": "https://developer.accor.com/terms_of_service"
+  },
+  "servers": [
+    {
+      "url": "https://dev-api.accor.com",
+      "description": "Integration environment."
+    },
+    {
+      "url": "https://rec-api.accor.com",
+      "description": "Staging environment."
+    },
+    {
+      "url": "https://pre-api.accor.com",
+      "description": "Preproduction environment."
+    },
+    {
+      "url": "https://api.accor.com",
+      "description": "Production environment."
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    },
+    {
+      "apiKeyAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Best Offers",
+      "description": "Provides access to best offers, including live rates and availability."
+    },
+    {
+      "name": "Offers",
+      "description": "Enables access to detailed hotel offers, including pricing, amenities, and the best available deals."
+    },
+    {
+      "name": "Options",
+      "description": "Provides partners with access to available options for offers, including the best available options for each offer."
+    },
+    {
+      "name": "Pricing Conditions",
+      "description": "Provides pricing conditions related to a selected offer."
+    }
+  ],
+  "paths": {
+    "/businessoffers/v1/best-offers": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/clientId"
+        },
+        {
+          "$ref": "#/components/parameters/Accept-Language"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-TraceId"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-SpanId"
+        },
+        {
+          "$ref": "#/components/parameters/originParam"
+        },
+        {
+          "$ref": "#/components/parameters/identification-token"
+        }
+      ],
+      "get": {
+        "operationId": "getAvailabilitiesBestOffers",
+        "summary": "Get the best offers",
+        "description": "This endpoint allows partners to retrieve the best available offers for a list of hotels, including the cheapest offers per hotel.",
+        "security": [
+          {
+            "BearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "Best Offers"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/hotelIds"
+          },
+          {
+            "$ref": "#/components/parameters/dateIn"
+          },
+          {
+            "$ref": "#/components/parameters/lengthOfStay.value"
+          },
+          {
+            "$ref": "#/components/parameters/lengthOfStay.unit"
+          },
+          {
+            "$ref": "#/components/parameters/adults"
+          },
+          {
+            "$ref": "#/components/parameters/childrenAges"
+          },
+          {
+            "$ref": "#/components/parameters/concession.value"
+          },
+          {
+            "$ref": "#/components/parameters/concession.unit"
+          },
+          {
+            "$ref": "#/components/parameters/currency"
+          },
+          {
+            "$ref": "#/components/parameters/countryMarket"
+          },
+          {
+            "$ref": "#/components/parameters/disability"
+          },
+          {
+            "$ref": "#/components/parameters/pricingContext"
+          },
+          {
+            "$ref": "#/components/parameters/type"
+          },
+          {
+            "$ref": "#/components/parameters/hideMemberRate"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestOfferResponse"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partially successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestOfferResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      },
+      "post": {
+        "operationId": "postAvailabilitiesBestOffers",
+        "summary": "Post the best offers",
+        "description": "This endpoint allows partners to retrieve the best available offers for a list of hotels, including the cheapest offers per hotel.",
+        "security": [
+          {
+            "BearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "Best Offers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BestOfferRequest"
+              },
+              "examples": {
+                "BasicOfferRequest": {
+                  "value": {
+                    "hotelIds": [
+                      "0911",
+                      "0360"
+                    ],
+                    "dateIn": "2024-03-20",
+                    "lengthOfStay": {
+                      "value": 3,
+                      "unit": "NIGHT"
+                    },
+                    "concession": {
+                      "unit": "STAY_PLUS",
+                      "value": 1
+                    },
+                    "adults": 2,
+                    "childrenAges": [
+                      5,
+                      7
+                    ],
+                    "currency": "USD",
+                    "countryMarket": "US",
+                    "disability": false,
+                    "type": "ROOM"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestOfferResponse"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partially successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestOfferResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    },
+    "/businessoffers/v1/hotels/{hotelId}/calendar/best-offers": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/hotelId"
+        },
+        {
+          "$ref": "#/components/parameters/clientId"
+        },
+        {
+          "$ref": "#/components/parameters/Accept-Language"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-TraceId"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-SpanId"
+        },
+        {
+          "$ref": "#/components/parameters/originParam"
+        },
+        {
+          "$ref": "#/components/parameters/identification-token"
+        }
+      ],
+      "get": {
+        "operationId": "getHotelCalendarBestOffers",
+        "summary": "Get the cheapest and best offer for each day of the searched period",
+        "description": "This endpoint provides the best and cheapest daily offers with availability for a specified period to populate a pricing calendar.",
+        "security": [
+          {
+            "BearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "Best Offers"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          },
+          {
+            "$ref": "#/components/parameters/lengthOfStay.value"
+          },
+          {
+            "$ref": "#/components/parameters/lengthOfStay.unit"
+          },
+          {
+            "$ref": "#/components/parameters/adults"
+          },
+          {
+            "$ref": "#/components/parameters/childrenAges"
+          },
+          {
+            "$ref": "#/components/parameters/concession.value"
+          },
+          {
+            "$ref": "#/components/parameters/concession.unit"
+          },
+          {
+            "$ref": "#/components/parameters/currency"
+          },
+          {
+            "$ref": "#/components/parameters/countryMarket"
+          },
+          {
+            "$ref": "#/components/parameters/pricingContext"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarBestOffersResponse"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partially successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarBestOffersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    },
+    "/businessoffers/v1/hotels/{hotelId}/products/offers": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/hotelId"
+        },
+        {
+          "$ref": "#/components/parameters/Accept-Language"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-TraceId"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-SpanId"
+        },
+        {
+          "$ref": "#/components/parameters/originParam"
+        },
+        {
+          "$ref": "#/components/parameters/identification-token"
+        },
+        {
+          "$ref": "#/components/parameters/clientId"
+        }
+      ],
+      "post": {
+        "operationId": "getHotelAvailabilitiesOffers",
+        "summary": "Get available offers for a specific hotel",
+        "description": "This endpoint allows partners to retrieve the best available offers for a specific hotel, including the cheapest offer per product.",
+        "security": [
+          {
+            "BearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "Offers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferRequest"
+              },
+              "examples": {
+                "BasicOfferRequest": {
+                  "value": {
+                    "dateIn": "2023-12-01",
+                    "lengthOfStay": {
+                      "value": 3,
+                      "unit": "NIGHT"
+                    },
+                    "adults": 2,
+                    "childrenAges": [
+                      5,
+                      7
+                    ],
+                    "concession": {
+                      "unit": "STAY_PLUS",
+                      "value": 1
+                    },
+                    "currency": "USD",
+                    "countryMarket": "US",
+                    "type": "ROOM",
+                    "selectionStep": 1,
+                    "includeAverageAmount": false,
+                    "selection": [
+                      {
+                        "offerId": "Ykrcky5MhjZo0GPo5V",
+                        "productCode": "QED",
+                        "adults": 2,
+                        "childrenAges": [
+                          5,
+                          7
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffersResponse"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partially successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    },
+    "/businessoffers/v1/offers/{offerId}/pricing-conditions": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/offerIdInPath"
+        },
+        {
+          "$ref": "#/components/parameters/Accept-Language"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-TraceId"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-SpanId"
+        },
+        {
+          "$ref": "#/components/parameters/originParam"
+        },
+        {
+          "$ref": "#/components/parameters/identification-token"
+        },
+        {
+          "$ref": "#/components/parameters/clientId"
+        }
+      ],
+      "get": {
+        "operationId": "getPricingConditions",
+        "summary": "Get pricing conditions by offer id",
+        "description": "This endpoint allows partners to retrieve pricing conditions for a specific offer.",
+        "security": [
+          {
+            "BearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "Pricing Conditions"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/countryMarket"
+          },
+          {
+            "$ref": "#/components/parameters/currency"
+          },
+          {
+            "$ref": "#/components/parameters/pricingContext"
+          },
+          {
+            "$ref": "#/components/parameters/includeAverageAmount"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingConditionsResponse"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partially successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingConditionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    },
+    "/businessoffers/v1/offers/pricing-conditions": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept-Language"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-TraceId"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-SpanId"
+        },
+        {
+          "$ref": "#/components/parameters/originParam"
+        },
+        {
+          "$ref": "#/components/parameters/identification-token"
+        },
+        {
+          "$ref": "#/components/parameters/clientId"
+        }
+      ],
+      "get": {
+        "deprecated": true,
+        "operationId": "getPricingConditionsByOfferId",
+        "summary": "Get pricing conditions by offer id",
+        "description": "This endpoint allows partners to retrieve pricing conditions for a specific offer.",
+        "security": [
+          {
+            "BearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "Pricing Conditions"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offerId"
+          },
+          {
+            "$ref": "#/components/parameters/countryMarket"
+          },
+          {
+            "$ref": "#/components/parameters/currency"
+          },
+          {
+            "$ref": "#/components/parameters/pricingContext"
+          },
+          {
+            "$ref": "#/components/parameters/includeAverageAmount"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingConditionsResponse"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partially successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingConditionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    },
+    "/businessoffers/v1/offers/options": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept-Language"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-TraceId"
+        },
+        {
+          "$ref": "#/components/parameters/X-B3-SpanId"
+        },
+        {
+          "$ref": "#/components/parameters/originParam"
+        },
+        {
+          "$ref": "#/components/parameters/identification-token"
+        },
+        {
+          "$ref": "#/components/parameters/clientId"
+        }
+      ],
+      "get": {
+        "operationId": "getAvailabilitiesOffersOptions",
+        "summary": "Get available options and upsells by offer ids",
+        "description": "This endpoint allows partners to retrieve available options and upsells for a list of offers, including the best available options for each offer.\n",
+        "security": [
+          {
+            "BearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "tags": [
+          "Options"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offerIds"
+          },
+          {
+            "$ref": "#/components/parameters/countryMarket"
+          },
+          {
+            "$ref": "#/components/parameters/currency"
+          },
+          {
+            "$ref": "#/components/parameters/totalRoomInBasket"
+          },
+          {
+            "$ref": "#/components/parameters/pricingContext"
+          },
+          {
+            "$ref": "#/components/parameters/includeAverageAmount"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Options"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Partially successful operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Options"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Accept-Language": {
+        "in": "header",
+        "name": "Accept-Language",
+        "description": "Language code for localizing responses, following the ISO 639-1 standard (e.g., 'en' for English, 'fr' for French).",
+        "schema": {
+          "type": "string",
+          "example": "fr",
+          "default": "en"
+        }
+      },
+      "X-B3-TraceId": {
+        "in": "header",
+        "required": false,
+        "name": "X-B3-TraceId",
+        "description": "Unique identifier for tracing a transaction across multiple systems. Must be a 16 or 32-character hexadecimal string. If provided, it must be accompanied by X-B3-SpanId.\"\n",
+        "schema": {
+          "type": "string",
+          "format": "byte",
+          "maxLength": 32
+        },
+        "example": "463ac35c9f6413ad48485a3953bb6124"
+      },
+      "X-B3-SpanId": {
+        "in": "header",
+        "required": false,
+        "name": "X-B3-SpanId",
+        "description": "Unique identifier for a specific operation within a trace. Must be a 16-character hexadecimal string. If provided, it must be accompanied by X-B3-TraceId.\"\n",
+        "schema": {
+          "type": "string",
+          "format": "byte",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "example": "563da75a295c3ab8"
+      },
+      "originParam": {
+        "in": "header",
+        "required": false,
+        "name": "X-Wcp-Origin",
+        "description": "A human-readable identifier indicating the origin of the request. Use a unique and recognizable name for debugging and tracing purposes.\"\n",
+        "schema": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "example": "partner-name.com"
+      },
+      "identification-token": {
+        "in": "header",
+        "required": false,
+        "name": "identification-token",
+        "description": "A JSON Web Token (JWT) used to access personalized offers that apply user-specific advantages such as loyalty points, subscriptions, Stay Plus nights, and Suite Night Upgrades.\"\n",
+        "schema": {
+          "type": "string"
+        },
+        "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4g"
+      },
+      "clientId": {
+        "in": "header",
+        "name": "clientId",
+        "description": "A unique identifier assigned to the client application, used for authentication and tracking purposes.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "description": "A unique identifier assigned to the client application, used for authentication and tracking purposes.",
+          "minLength": 1,
+          "maxLength": 40,
+          "example": "all.accor"
+        },
+        "example": "all.accor"
+      },
+      "offerId": {
+        "required": true,
+        "in": "query",
+        "name": "offerId",
+        "description": "Unique identifier representing a specific offer.",
+        "schema": {
+          "$ref": "#/components/schemas/OfferId"
+        },
+        "example": "Ykrcky5MhjZo0GPo5V"
+      },
+      "offerIdInPath": {
+        "required": true,
+        "in": "path",
+        "name": "offerId",
+        "description": "Unique identifier representing a specific offer.",
+        "schema": {
+          "$ref": "#/components/schemas/OfferId"
+        },
+        "example": "Ykrcky5MhjZo0GPo5V"
+      },
+      "hotelIds": {
+        "in": "query",
+        "name": "hotelIds",
+        "required": true,
+        "style": "form",
+        "explode": false,
+        "description": "List of hotel identifiers for which to retrieve offers. Multiple IDs should be separated by commas.",
+        "schema": {
+          "$ref": "#/components/schemas/HotelIds"
+        },
+        "example": [
+          "D785",
+          "7008",
+          "F950"
+        ]
+      },
+      "offerIds": {
+        "in": "query",
+        "name": "offerIds",
+        "required": true,
+        "style": "form",
+        "explode": false,
+        "description": "List of offer identifiers. Multiple IDs should be separated by commas.",
+        "schema": {
+          "$ref": "#/components/schemas/OfferIds"
+        },
+        "example": [
+          "Ykrcky5MhjZo0GPo5V",
+          "Zercky4MhjZo0GTo2V"
+        ]
+      },
+      "hotelId": {
+        "in": "path",
+        "required": true,
+        "name": "hotelId",
+        "description": "Unique identifier representing a specific hotel.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "D785"
+      },
+      "dateIn": {
+        "in": "query",
+        "name": "dateIn",
+        "description": "The check-in date in ISO-8601 format (YYYY-MM-DD).",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Date"
+        },
+        "example": "2023-05-22"
+      },
+      "from": {
+        "in": "query",
+        "name": "from",
+        "description": "The earliest check-in date in ISO-8601 format (YYYY-MM-DD).",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Date"
+        },
+        "example": "2024-12-25"
+      },
+      "to": {
+        "in": "query",
+        "name": "to",
+        "description": "The latest check-in date in ISO-8601 format (YYYY-MM-DD).",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Date"
+        },
+        "example": "2024-12-25"
+      },
+      "lengthOfStay.value": {
+        "in": "query",
+        "name": "lengthOfStay.value",
+        "description": "The duration of the stay in the hotel.",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120,
+          "example": 3
+        }
+      },
+      "lengthOfStay.unit": {
+        "in": "query",
+        "name": "lengthOfStay.unit",
+        "description": "The unit of the length of stay. Use 'NIGHT' for overnight stays and 'DAY' for day-use offers.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "NIGHT",
+            "DAY"
+          ]
+        },
+        "examples": {
+          "NIGHT": {
+            "value": "NIGHT"
+          },
+          "DAY": {
+            "value": "DAY"
+          }
+        }
+      },
+      "adults": {
+        "in": "query",
+        "name": "adults",
+        "description": "The total number of adult guests staying.",
+        "required": true,
+        "schema": {
+          "description": "The total number of adult guests staying.",
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "example": 1
+      },
+      "childrenAges": {
+        "in": "query",
+        "name": "childrenAges",
+        "description": "A list of ages for child guests, represented as integers. Multiple ages should be separated by commas.",
+        "schema": {
+          "$ref": "#/components/schemas/ChildrenAges"
+        },
+        "example": [
+          3,
+          5
+        ]
+      },
+      "concession.value": {
+        "in": "query",
+        "name": "concession.value",
+        "description": "The value of the concession or user advantage.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "example": 1
+      },
+      "concession.unit": {
+        "in": "query",
+        "name": "concession.unit",
+        "description": "The unit of the concession or user advantage. Specifies any special concessions or user advantages to apply, such as free nights (Stay Plus) or Suite Night Upgrades (SNU).\"\n",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "STAY_PLUS",
+            "SNU"
+          ]
+        },
+        "examples": {
+          "STAY_PLUS": {
+            "value": "STAY_PLUS"
+          },
+          "SNU": {
+            "value": "SNU"
+          }
+        }
+      },
+      "currency": {
+        "in": "query",
+        "name": "currency",
+        "description": "The currency code in which monetary amounts should be displayed, following the ISO 4217 standard (e.g., 'USD' for US Dollars).",
+        "schema": {
+          "$ref": "#/components/schemas/Currency"
+        },
+        "examples": {
+          "CAD": {
+            "value": "CAD",
+            "summary": "Canadian Dollar"
+          },
+          "USD": {
+            "value": "USD",
+            "summary": "US Dollar"
+          },
+          "EUR": {
+            "value": "EUR",
+            "summary": "Euro"
+          }
+        }
+      },
+      "countryMarket": {
+        "in": "query",
+        "name": "countryMarket",
+        "required": true,
+        "description": "The country code representing the market from which the request originates, following the ISO 3166-1 alpha-2 standard (e.g., 'US' for the United States).\"\n",
+        "schema": {
+          "$ref": "#/components/schemas/CountryMarket"
+        },
+        "examples": {
+          "Canada": {
+            "value": "CA"
+          },
+          "France": {
+            "value": "FR"
+          },
+          "United-States": {
+            "value": "US"
+          }
+        }
+      },
+      "disability": {
+        "in": "query",
+        "name": "disability",
+        "description": "A boolean flag to filter offers that are compliant with disability accessibility standards.",
+        "schema": {
+          "$ref": "#/components/schemas/Disability"
+        },
+        "example": true
+      },
+      "pricingContext": {
+        "in": "query",
+        "name": "pricingContext",
+        "description": "Specifies the pricing display context.",
+        "schema": {
+          "$ref": "#/components/schemas/PricingContext"
+        }
+      },
+      "includeAverageAmount": {
+        "in": "query",
+        "name": "includeAverageAmount",
+        "required": false,
+        "description": "Display the average price per night. When true, average node is included.",
+        "schema": {
+          "$ref": "#/components/schemas/IncludeAverageAmount"
+        }
+      },
+      "type": {
+        "in": "query",
+        "name": "type",
+        "description": "The type of offer to retrieve.",
+        "schema": {
+          "$ref": "#/components/schemas/Type"
+        }
+      },
+      "hideMemberRate": {
+        "in": "query",
+        "name": "hideMemberRate",
+        "description": "Whether to hide member rate offers",
+        "schema": {
+          "$ref": "#/components/schemas/HideMemberRate"
+        }
+      },
+      "totalRoomInBasket": {
+        "in": "query",
+        "name": "totalRoomInBasket",
+        "required": false,
+        "description": "Total number of rooms in the client's basket. Optional, integer >= 1. If absent, the value is automatically computed from the number of offerIds (for options) or defaults to 1 (for products/offers). Value 0 is forbidden.\n",
+        "schema": {
+          "$ref": "#/components/schemas/TotalRoomInBasket"
+        }
+      }
+    },
+    "responses": {
+      "400": {
+        "description": "Bad Request. The server could not understand the request due to invalid syntax.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 400,
+              "title": "Bad Request",
+              "detail": "See https://developer.accor.com/api-portfolio/business-hotels-offers",
+              "code": "INVALID_INPUT",
+              "fieldErrors": [
+                {
+                  "code": "INVALID_INPUT",
+                  "input": "dateIn",
+                  "detail": "The 'dateIn' parameter must not be null and must be a valid date."
+                }
+              ]
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized. The client must authenticate itself to get the requested response.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 401,
+              "title": "Unauthorized",
+              "detail": "See https://developer.accor.com/api-portfolio/business-hotels-offers",
+              "code": "IDENT_TOKEN_INVALID",
+              "fieldErrors": [
+                {
+                  "code": "IDENT_TOKEN_INVALID",
+                  "input": "identification-token",
+                  "detail": "missing or invalid eyJleHAi***Fsc2V9fQ"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Forbidden. The client does not have access rights to the content.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 403,
+              "title": "Forbidden",
+              "detail": "See https://developer.accor.com/api-portfolio/business-hotels-offers",
+              "code": "UNAUTHORIZED_ACCESS",
+              "fieldErrors": [
+                {
+                  "code": "UNAUTHORIZED_ACCESS",
+                  "input": "bearer",
+                  "detail": "missing or invalid"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Not Found. The requested resource could not be found.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 404,
+              "title": "Not Found",
+              "detail": "not found",
+              "code": "INVALID_INPUT",
+              "fieldErrors": []
+            }
+          }
+        }
+      },
+      "429": {
+        "description": "Too many requests in a short period of time",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 429,
+              "title": "Too many requests ",
+              "detail": "Oops",
+              "code": "INVALID_INPUT"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error. The server has encountered a situation it doesn't know how to handle.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 500,
+              "title": "Internal Server Error",
+              "detail": "Oops",
+              "code": "OOPS"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "OfferRequest": {
+        "type": "object",
+        "description": "Request object to retrieve the best available offers for a specific hotel, including the cheapest offer per product.",
+        "properties": {
+          "dateIn": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "lengthOfStay": {
+            "$ref": "#/components/schemas/LengthOfStay"
+          },
+          "adults": {
+            "description": "The total number of adult guests staying.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "childrenAges": {
+            "$ref": "#/components/schemas/ChildrenAges"
+          },
+          "concession": {
+            "$ref": "#/components/schemas/Concession"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "countryMarket": {
+            "$ref": "#/components/schemas/CountryMarket"
+          },
+          "pricingContext": {
+            "$ref": "#/components/schemas/PricingContext"
+          },
+          "type": {
+            "$ref": "#/components/schemas/Type"
+          },
+          "selectionStep": {
+            "$ref": "#/components/schemas/SelectionStep"
+          },
+          "productCodes": {
+            "$ref": "#/components/schemas/ProductCodes"
+          },
+          "includeAverageAmount": {
+            "$ref": "#/components/schemas/IncludeAverageAmount"
+          },
+          "selection": {
+            "type": "array",
+            "description": "The user's selected offers or products. Should be an array of selection objects including details such as offerId, productCode, number of adults, and children's ages.",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "filter": {
+            "type": "array",
+            "description": "A list of filters used to include only those offers that match the specified access criteria.",
+            "items": {
+              "$ref": "#/components/schemas/Filter"
+            }
+          },
+          "cancellationPolicies": {
+            "type": "array",
+            "description": "A list of filters used to include only those offers that match the specified cancellation policies.",
+            "items": {
+              "$ref": "#/components/schemas/CancellationPolicyFilter"
+            }
+          },
+          "mealPlans": {
+            "type": "array",
+            "description": "A list of filters used to include only those offers that match the specified meal plans.",
+            "items": {
+              "$ref": "#/components/schemas/MealPlanFilter"
+            }
+          },
+          "groupBy": {
+            "$ref": "#/components/schemas/GroupByCriteria"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/Sort"
+          },
+          "hideMemberRate": {
+            "$ref": "#/components/schemas/HideMemberRate"
+          },
+          "totalRoomInBasket": {
+            "$ref": "#/components/schemas/TotalRoomInBasket"
+          }
+        },
+        "required": [
+          "dateIn",
+          "lengthOfStay",
+          "adults",
+          "countryMarket"
+        ]
+      },
+      "BestOfferRequest": {
+        "type": "object",
+        "description": "Request object for retrieving the best available offers for a list of hotels.",
+        "properties": {
+          "hotelIds": {
+            "$ref": "#/components/schemas/HotelIds"
+          },
+          "dateIn": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "lengthOfStay": {
+            "$ref": "#/components/schemas/LengthOfStay"
+          },
+          "adults": {
+            "description": "The total number of adult guests staying.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "childrenAges": {
+            "$ref": "#/components/schemas/ChildrenAges"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "countryMarket": {
+            "$ref": "#/components/schemas/CountryMarket"
+          },
+          "pricingContext": {
+            "$ref": "#/components/schemas/PricingContext"
+          },
+          "concession": {
+            "$ref": "#/components/schemas/Concession"
+          },
+          "disability": {
+            "$ref": "#/components/schemas/Disability"
+          },
+          "type": {
+            "$ref": "#/components/schemas/Type"
+          },
+          "hideMemberRate": {
+            "$ref": "#/components/schemas/HideMemberRate"
+          }
+        },
+        "required": [
+          "hotelIds",
+          "dateIn",
+          "lengthOfStay",
+          "adults",
+          "countryMarket"
+        ]
+      },
+      "PricingConditionsRequest": {
+        "type": "object",
+        "description": "Request object to retrieve pricing conditions for a specific offer.",
+        "properties": {
+          "offerId": {
+            "$ref": "#/components/schemas/OfferId"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "countryMarket": {
+            "$ref": "#/components/schemas/CountryMarket"
+          },
+          "pricingContext": {
+            "$ref": "#/components/schemas/PricingContext"
+          },
+          "includeAverageAmount": {
+            "$ref": "#/components/schemas/IncludeAverageAmount"
+          },
+          "optionCode": {
+            "$ref": "#/components/schemas/OptionCode"
+          }
+        },
+        "required": [
+          "offerId",
+          "countryMarket"
+        ]
+      },
+      "CalendarRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "lengthOfStay": {
+            "$ref": "#/components/schemas/LengthOfStay"
+          },
+          "adults": {
+            "description": "The total number of adult guests staying.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "childrenAges": {
+            "$ref": "#/components/schemas/ChildrenAges"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "countryMarket": {
+            "$ref": "#/components/schemas/CountryMarket"
+          },
+          "pricingContext": {
+            "$ref": "#/components/schemas/PricingContext"
+          },
+          "concession": {
+            "$ref": "#/components/schemas/Concession"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "lengthOfStay",
+          "adults",
+          "countryMarket"
+        ]
+      },
+      "OptionsRequest": {
+        "type": "object",
+        "description": "Request object to retrieve options for a specific offer.",
+        "properties": {
+          "offerIds": {
+            "$ref": "#/components/schemas/OfferIds"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "countryMarket": {
+            "$ref": "#/components/schemas/CountryMarket"
+          },
+          "totalRoomInBasket": {
+            "$ref": "#/components/schemas/TotalRoomInBasket"
+          },
+          "pricingContext": {
+            "$ref": "#/components/schemas/PricingContext"
+          },
+          "includeAverageAmount": {
+            "$ref": "#/components/schemas/IncludeAverageAmount"
+          }
+        },
+        "required": [
+          "offerIds",
+          "countryMarket"
+        ]
+      },
+      "HotelIds": {
+        "description": "List of hotel identifiers for which to retrieve offers. Each ID should be an alphanumeric string of 4 to 8 characters.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{4,8}$",
+          "example": "F950"
+        },
+        "minItems": 1,
+        "maxItems": 300,
+        "example": [
+          "D785",
+          "7008",
+          "F950",
+          "FSRG1",
+          "H8189"
+        ]
+      },
+      "OfferIds": {
+        "description": "List of offer identifiers.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "uniqueItems": true,
+        "example": [
+          "Ykrcky5MhjZo0GPo5V",
+          "Zercky4MhjZo0GTo2V"
+        ]
+      },
+      "Date": {
+        "description": "The date in ISO-8601 format (YYYY-MM-DD).",
+        "type": "string",
+        "format": "date",
+        "example": "2023-05-22"
+      },
+      "FormattedDate": {
+        "type": "string",
+        "description": "Formatted date range",
+        "example": "26/06/2025 - 27/06/2025"
+      },
+      "LengthOfStay": {
+        "description": "The duration of the stay. Use 'NIGHT' for overnight stays and 'DAY' for day-use offers.",
+        "type": "object",
+        "required": [
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "value": {
+            "type": "integer",
+            "description": "The number of nights or days for the stay.",
+            "minimum": 1,
+            "maximum": 120,
+            "example": 3
+          },
+          "unit": {
+            "type": "string",
+            "description": "Use 'NIGHT' for overnight stays and 'DAY' for day-use offers.",
+            "enum": [
+              "NIGHT",
+              "DAY"
+            ],
+            "example": "NIGHT"
+          }
+        }
+      },
+      "ChildrenAges": {
+        "description": "A list of ages for child guests, represented as integers.",
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 0,
+        "example": [
+          3,
+          5
+        ]
+      },
+      "Concession": {
+        "description": "Specifies any special concessions or user advantages to apply, such as free nights (Stay Plus) or Suite Night Upgrades (SNU).",
+        "type": "object",
+        "properties": {
+          "unit": {
+            "$ref": "#/components/schemas/ConcessionUnit"
+          },
+          "value": {
+            "type": "integer",
+            "description": "The number of concession units to apply. Represents how many free nights or upgrades the user wants to use.",
+            "minimum": 1
+          }
+        },
+        "example": {
+          "unit": "STAY_PLUS",
+          "value": 1
+        }
+      },
+      "Currency": {
+        "description": "The currency code in which monetary amounts should be displayed, following the ISO 4217 standard.",
+        "type": "string",
+        "example": "CAD"
+      },
+      "CountryMarket": {
+        "description": "The country code representing the market from which the request originates, following the ISO 3166-1 alpha-2 standard.",
+        "type": "string",
+        "example": "CA"
+      },
+      "Filter": {
+        "description": "\"Filter offers based on specific criteria. Currently supported value is 'PRM' to include offers accessible to persons with reduced mobility.\nNote : PMR is deprecated, use 'PRM' instead.\"\n",
+        "type": "string",
+        "enum": [
+          "PRM",
+          "PMR"
+        ],
+        "example": "PRM"
+      },
+      "SelectionStep": {
+        "description": "An identifier for the current step in the selection process.",
+        "type": "integer",
+        "example": 1
+      },
+      "ProductCodes": {
+        "description": "Filter the offers returned in the response using the product codes provided in the list.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "DFB",
+          "QSB"
+        ]
+      },
+      "Type": {
+        "description": "The type of offer to retrieve.",
+        "type": "string",
+        "enum": [
+          "ROOM",
+          "PACKAGE"
+        ],
+        "example": "PACKAGE"
+      },
+      "IncludeAverageAmount": {
+        "type": "boolean",
+        "default": false,
+        "description": "Display a price per night",
+        "example": false
+      },
+      "PricingContext": {
+        "description": "Specifies the pricing display context.",
+        "type": "string",
+        "enum": [
+          "TOTAL_STAY",
+          "AVERAGE_PER_NIGHT"
+        ],
+        "example": "TOTAL_STAY"
+      },
+      "GroupByCriteria": {
+        "description": "Criteria for grouping offers (e.g., ROOM_CLASS).",
+        "type": "string",
+        "enum": [
+          "ROOM_CLASS"
+        ],
+        "example": "ROOM_CLASS"
+      },
+      "ChildrenAgesAsAdult": {
+        "description": "Returns a list of ages for all the children who are considered adults, according to the sales conditions.",
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 17
+        },
+        "example": [
+          3,
+          12
+        ]
+      },
+      "CancellationPolicyFilter": {
+        "description": "Filter offers based on specific criteria. Currently supported value is 'FREE_CANCELLATION' to include offers with a free cancellation policy for the reservation.",
+        "type": "string",
+        "enum": [
+          "FREE_CANCELLATION"
+        ],
+        "example": "FREE_CANCELLATION"
+      },
+      "MealPlanFilter": {
+        "description": "Filter offers based on specific criteria. Currently supported value is 'BED_AND_BREAKFAST' to include offers with a breakfast encompassed.",
+        "type": "string",
+        "enum": [
+          "BED_AND_BREAKFAST"
+        ],
+        "example": "BED_AND_BREAKFAST"
+      },
+      "Sort": {
+        "description": "Sort offers with a given criteria. Only supported value at the moment is 'DEFAULT'. Not available for a TARS hotel.",
+        "type": "string",
+        "enum": [
+          "DEFAULT"
+        ],
+        "default": "DEFAULT",
+        "example": "DEFAULT"
+      },
+      "HideMemberRate": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to hide member rate offers",
+        "example": false
+      },
+      "TotalRoomInBasket": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Total number of rooms in the client's basket. Optional, integer >= 1. If absent, the value is automatically computed from the number of offerIds (for options) or defaults to 1 (for products/offers). Value 0 is forbidden.\n",
+        "example": 2
+      },
+      "BestOfferResponse": {
+        "type": "object",
+        "description": "Response object containing the best offers for the requested hotels.",
+        "properties": {
+          "metas": {
+            "$ref": "#/components/schemas/Metas"
+          },
+          "bestOffers": {
+            "type": "array",
+            "description": "List of the best available offers for each requested hotel.",
+            "items": {
+              "$ref": "#/components/schemas/BestOfferItem"
+            }
+          },
+          "errors": {
+            "deprecated": true,
+            "type": "array",
+            "description": "List of errors encountered while processing the request, if any.",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          }
+        }
+      },
+      "OfferCategories": {
+        "type": "object",
+        "description": "Details about a specific offer category, including its code and associated deduction percentages.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The code representing the offer category.",
+            "example": "MEMBER_RATE"
+          },
+          "minDeductionPercent": {
+            "type": "number",
+            "description": "The minimum discount percentage available for offers in this category.",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 1
+          },
+          "maxDeductionPercent": {
+            "type": "number",
+            "description": "The maximum discount percentage available for offers in this category.",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 10.1
+          }
+        }
+      },
+      "BestOfferItem": {
+        "type": "object",
+        "description": "Represents the best available offer for a specific hotel, including hotel details, availability status, applicable offer categories, and the offer itself.",
+        "properties": {
+          "hotel": {
+            "$ref": "#/components/schemas/Hotel"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "offersCategories": {
+            "type": "array",
+            "description": "Ordered list of offer categories applicable to the hotel based on the input parameters.",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "example": [
+              {
+                "code": "LOYALTY_ALL_LOYALTY",
+                "description": "Inclut vos avantages Member ALL.",
+                "label": "Cet hébergement propose aussi une offre membre.",
+                "tag": "",
+                "additionalTag": ""
+              }
+            ]
+          },
+          "offer": {
+            "$ref": "#/components/schemas/BestOffer"
+          }
+        }
+      },
+      "Occupancy": {
+        "type": "object",
+        "description": "Details about guest occupancy after applying sales conditions.",
+        "properties": {
+          "adults": {
+            "type": "integer",
+            "description": "Number of adult guests.",
+            "example": 2
+          },
+          "childrenAges": {
+            "$ref": "#/components/schemas/ChildrenAges"
+          },
+          "childrenAgesAsAdult": {
+            "$ref": "#/components/schemas/ChildrenAgesAsAdult"
+          },
+          "babies": {
+            "type": "integer",
+            "description": "Number of babies (aged between 0 and 2 years inclusive) calculated from the 'childrenAges' parameter.",
+            "example": 1
+          }
+        }
+      },
+      "MealPlan": {
+        "type": "object",
+        "description": "Information about the meal plan included with the offer.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "BED_AND_BREAKFAST",
+              "EUROPEAN_PLAN",
+              "HALF_BOARD",
+              "ALL_INCLUSIVE",
+              "FULL_BOARD",
+              "VARYING"
+            ],
+            "description": "Code indicating the type of meal plan included with the offer. If no meal plan is configured, the value returned is 'EUROPEAN_PLAN'.",
+            "example": "BED_AND_BREAKFAST"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label describing the meal plan. If 'code' is 'EUROPEAN_PLAN', this value is an empty string.",
+            "example": "Breakfast included"
+          }
+        }
+      },
+      "Availability": {
+        "type": "object",
+        "description": "Indicates the availability status of the hotel for the given input parameters.",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "UNAVAILABLE",
+              "AVAILABLE",
+              "PARTIAL"
+            ],
+            "description": "Availability status: 'AVAILABLE' if offers are available, 'UNAVAILABLE' if the hotel is closed or no offers are available, 'PARTIAL' if only some requested accommodations are available.",
+            "example": "AVAILABLE"
+          },
+          "reasons": {
+            "type": "array",
+            "description": "List of reasons explaining the unavailability status.",
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            }
+          }
+        }
+      },
+      "Reason": {
+        "type": "object",
+        "description": "Provides details about a specific reason affecting availability.",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Textual explanation for the unavailability.",
+            "example": "This accommodation cannot host that many children without adults in the room. Please adjust your selection."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "RESTRICTED_REGION",
+              "CHILD_OCCUPANCY_MAX",
+              "ADULT_OCCUPANCY_MAX",
+              "OCCUPANCY_MAX",
+              "LOS_NOT_RESPECTED",
+              "IDENT_MISMATCH",
+              "NO_LONGER_AVAILABLE",
+              "CLOSED",
+              "RATE_RESTRICTION",
+              "DEFAULT"
+            ],
+            "description": "Code representing the reason for unavailability.",
+            "example": "RESTRICTED_REGION"
+          }
+        }
+      },
+      "OfferCategory": {
+        "type": "object",
+        "description": "Information about a specific offer category.",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/OfferCategoryCode"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the offer category.",
+            "example": "This accommodation also offers a promotional offer."
+          }
+        }
+      },
+      "Categories": {
+        "type": "array",
+        "description": "Ordered list of offer categories, each with associated tags and descriptions, indicating the deductions applied.",
+        "items": {
+          "$ref": "#/components/schemas/Category"
+        },
+        "example": [
+          {
+            "code": "PROMOTION",
+            "tag": "Promo -5%",
+            "description": "Includes a 5% discount thanks to an ongoing promotion on this rate.",
+            "additionalTag": ""
+          },
+          {
+            "code": "MEMBER_RATE",
+            "tag": "Member Rate",
+            "description": "Includes a {discount}% discount as a member of the ALL loyalty program.",
+            "additionalTag": ""
+          }
+        ]
+      },
+      "Compliance": {
+        "type": "object",
+        "description": "Information about compliance features applicable to the offer.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Compliance code indicating special compliance features.",
+            "example": "DISABILITY_COMPLIANT"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the compliance feature.",
+            "example": "Disability compliance"
+          }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "description": "Details about a specific offer category, including labels and additional tags.",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/OfferCategoryCode"
+          },
+          "tag": {
+            "type": "string",
+            "description": "Label for the offer's category.",
+            "example": "Promo -5%"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the offer's category.",
+            "example": "Includes a 5% discount thanks to an ongoing promotion on this rate."
+          },
+          "label": {
+            "type": "string",
+            "description": "Label for the offer's category.",
+            "example": "Includes a 5% discount by joining the ALL loyalty program for free (combinable offer)."
+          },
+          "additionalTag": {
+            "type": "string",
+            "description": "Additional information for specific contexts (e.g., Suite Night Upgrades, family offers).",
+            "example": "For 2 rooms..."
+          }
+        }
+      },
+      "Match": {
+        "type": "string",
+        "description": "\"Filter used to determine if an offer is a new product best offer.\nNote: PMR is deprecated, use 'PRM' instead.\"\n",
+        "enum": [
+          "PMR",
+          "PRM",
+          "FREE_CANCELLATION",
+          "BED_AND_BREAKFAST"
+        ]
+      },
+      "CalendarBestOffersResponse": {
+        "type": "object",
+        "description": "Response with hotel details, the returned period, and daily best offers for the calendar range",
+        "properties": {
+          "hotel": {
+            "$ref": "#/components/schemas/Hotel"
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "bestOffers": {
+            "type": "array",
+            "description": "List of daily best offers available for the requested period.",
+            "items": {
+              "$ref": "#/components/schemas/CalendarBestOffer"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          }
+        }
+      },
+      "SimpleOffer": {
+        "type": "object",
+        "description": "Basic offer details, including product information, occupancy, and meal plan.",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/OfferType"
+          },
+          "displayPriority": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true,
+            "description": "Offer display priority. Possible values: 1 (Priority 1), 2 (Priority 2).",
+            "example": 1
+          },
+          "offerCategory": {
+            "type": "string",
+            "description": "Category of the offer.",
+            "example": "Room"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "product": {
+            "$ref": "#/components/schemas/Product"
+          },
+          "occupancy": {
+            "$ref": "#/components/schemas/Occupancy"
+          },
+          "dateIn": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "lengthOfStay": {
+            "$ref": "#/components/schemas/LengthOfStay"
+          },
+          "mealPlan": {
+            "$ref": "#/components/schemas/MealPlan"
+          },
+          "categories": {
+            "$ref": "#/components/schemas/Categories"
+          },
+          "compliances": {
+            "type": "array",
+            "description": "List of compliance features applicable to the offer.",
+            "items": {
+              "$ref": "#/components/schemas/Compliance"
+            }
+          },
+          "remaining": {
+            "$ref": "#/components/schemas/Quantity"
+          }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "description": "Information about the product associated with the offer, such as room details.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the product."
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "accessible": {
+            "type": "boolean",
+            "description": "Indicates if the product is accessible (e.g., disability accessible).",
+            "example": true
+          },
+          "hasUpsells": {
+            "type": "boolean",
+            "description": "Indicates if upsells may exist for this product. Does not guarantee availability.",
+            "example": true
+          },
+          "media": {
+            "$ref": "#/components/schemas/Media"
+          },
+          "keyFeatures": {
+            "type": "array",
+            "description": "List of key features of the product.",
+            "items": {
+              "$ref": "#/components/schemas/KeyFeature"
+            }
+          },
+          "classification": {
+            "$ref": "#/components/schemas/Classification"
+          },
+          "bedding": {
+            "$ref": "#/components/schemas/Bedding"
+          },
+          "roomClass": {
+            "$ref": "#/components/schemas/ProductRoomClass"
+          },
+          "remaining": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "updatedRemaining": {
+            "$ref": "#/components/schemas/Quantity"
+          }
+        }
+      },
+      "OffersResponse": {
+        "type": "object",
+        "description": "Response containing offers matching the user's selection.",
+        "properties": {
+          "selection": {
+            "type": "object",
+            "description": "Information about the user's selection.",
+            "properties": {
+              "step": {
+                "type": "integer",
+                "description": "Current step in the selection process.",
+                "example": 0
+              },
+              "input": {
+                "type": "array",
+                "description": "List of selection inputs provided by the user.",
+                "items": {
+                  "$ref": "#/components/schemas/Selection"
+                }
+              }
+            }
+          },
+          "hotel": {
+            "$ref": "#/components/schemas/Hotel"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "offers": {
+            "type": "array",
+            "description": "List of offers matching the user's selection.",
+            "items": {
+              "$ref": "#/components/schemas/AugmentedOffer"
+            }
+          },
+          "groupBy": {
+            "$ref": "#/components/schemas/GroupBy"
+          },
+          "metas": {
+            "$ref": "#/components/schemas/Metas"
+          },
+          "warnings": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          }
+        }
+      },
+      "BestOffer": {
+        "description": "Details about the best offer for a specific hotel.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SimpleOffer"
+          },
+          {
+            "type": "object",
+            "description": "An offer enriched with pricing information.",
+            "properties": {
+              "pricing": {
+                "$ref": "#/components/schemas/Pricing"
+              }
+            }
+          }
+        ]
+      },
+      "GroupBy": {
+        "type": "object",
+        "description": "Represents the grouping criteria used to categorize offers.",
+        "properties": {
+          "roomClasses": {
+            "type": "array",
+            "description": "A list of room classes used for grouping offers.",
+            "items": {
+              "$ref": "#/components/schemas/RoomClass"
+            }
+          }
+        }
+      },
+      "Metas": {
+        "type": "object",
+        "description": "Contains statistics about the offers present in the response.",
+        "properties": {
+          "facets": {
+            "type": "array",
+            "default": [],
+            "description": "A list of facets with statistics about the filters (only for best offer by accommodations and offers).",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          },
+          "offerCategories": {
+            "type": "array",
+            "default": [],
+            "description": "List of offer categories with their associated minimum and maximum deduction percentages.",
+            "items": {
+              "$ref": "#/components/schemas/OfferCategories"
+            }
+          }
+        }
+      },
+      "Facet": {
+        "type": "object",
+        "description": "Contains informations about facet",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Value of a possible filter that can be applied to the returned offers.",
+            "example": "FREE_CANCELLATION"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Number of offers that can be filtered with the given code.",
+            "example": 5
+          }
+        }
+      },
+      "RoomClass": {
+        "type": "object",
+        "description": "Classification of a RoomClass within a hotel.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Room class code.",
+            "example": "DLX"
+          },
+          "offerIds": {
+            "type": "array",
+            "description": "List of offer IDs associated with this room class.",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Y3ff9rb6VPch3WOdDr",
+              "Y3ff9rb6VPcwwddCcg"
+            ]
+          }
+        }
+      },
+      "AugmentedOffer": {
+        "description": "An offer enriched with full pricing details.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SimpleOffer"
+          },
+          {
+            "type": "object",
+            "description": "An offer enriched with full pricing details.",
+            "properties": {
+              "updatedRemaining": {
+                "$ref": "#/components/schemas/Quantity"
+              },
+              "id": {
+                "$ref": "#/components/schemas/OfferId"
+              },
+              "description": {
+                "$ref": "#/components/schemas/Description"
+              },
+              "pricing": {
+                "$ref": "#/components/schemas/FullPricing"
+              },
+              "bestOffer": {
+                "$ref": "#/components/schemas/ProductBestOffer"
+              },
+              "burnable": {
+                "$ref": "#/components/schemas/Burnable"
+              },
+              "matches": {
+                "type": "array",
+                "description": "List of filters used to determine if this offer is a new product best offer",
+                "items": {
+                  "$ref": "#/components/schemas/Match"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "SimplePricing": {
+        "type": "object",
+        "description": "Contains basic pricing details for the offer, including fees, taxes, and deductions.",
+        "properties": {
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "aggregationType": {
+            "$ref": "#/components/schemas/AggregationType"
+          },
+          "formattedAggregationType": {
+            "type": "string",
+            "description": "Human-readable format of the aggregation type.",
+            "example": "Average per night"
+          },
+          "taxType": {
+            "$ref": "#/components/schemas/TaxType"
+          },
+          "formattedTaxType": {
+            "type": "string",
+            "description": "Human-readable format of the tax type.",
+            "example": "All taxes and fees included"
+          },
+          "deduction": {
+            "type": "array",
+            "description": "List of deductions applied to the offer.",
+            "items": {
+              "$ref": "#/components/schemas/Deduction"
+            }
+          },
+          "alternative": {
+            "$ref": "#/components/schemas/Alternative"
+          }
+        }
+      },
+      "AggregationType": {
+        "type": "string",
+        "description": "Indicates how the pricing amounts are aggregated.",
+        "enum": [
+          "AVERAGE_PER_NIGHT",
+          "TOTAL_STAY"
+        ],
+        "example": "AVERAGE_PER_NIGHT"
+      },
+      "TaxType": {
+        "type": "string",
+        "description": "Indicates whether taxes and fees are included or excluded in the pricing.",
+        "enum": [
+          "ALL_TAXES_AND_FEES_INCLUDED",
+          "TAXES_EXCLUDED",
+          "DEFAULT"
+        ],
+        "example": "ALL_TAXES_AND_FEES_INCLUDED"
+      },
+      "OfferType": {
+        "type": "string",
+        "description": "Type of the offer, either a room or a package.",
+        "enum": [
+          "ROOM",
+          "PACKAGE"
+        ],
+        "example": "ROOM"
+      },
+      "Pricing": {
+        "description": "Pricing details including the main pricing amount.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SimplePricing"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "main": {
+                "$ref": "#/components/schemas/MainOfferPricingAmount"
+              }
+            }
+          }
+        ]
+      },
+      "FullPricing": {
+        "description": "Comprehensive pricing details including taxes, commissions, and per-unit pricing.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SimplePricing"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "main": {
+                "$ref": "#/components/schemas/AugmentedMainOfferPricingAmount"
+              }
+            }
+          }
+        ]
+      },
+      "SimpleMainOfferPricingAmount": {
+        "type": "object",
+        "description": "Details of the main pricing amount for the offer, including categories and its formatted display.",
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedAmount": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          },
+          "deltaPrice": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedDeltaPrice": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          },
+          "average": {
+            "$ref": "#/components/schemas/Average"
+          },
+          "averageAfterFees": {
+            "$ref": "#/components/schemas/Average"
+          },
+          "categories": {
+            "type": "array",
+            "description": "List of offer category codes associated with this pricing amount.",
+            "items": {
+              "$ref": "#/components/schemas/OfferCategoryCode"
+            },
+            "example": [
+              "MEMBER_RATE",
+              "PROMOTION"
+            ]
+          },
+          "simplifiedPolicies": {
+            "$ref": "#/components/schemas/SimplifiedPolicies"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Text"
+          }
+        }
+      },
+      "MainOfferPricingAmount": {
+        "description": "Main pricing amount details for the offer.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SimpleMainOfferPricingAmount"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "$ref": "#/components/schemas/MainReference"
+              },
+              "feesTotalAmount": {
+                "$ref": "#/components/schemas/TaxPricingDetails"
+              }
+            }
+          }
+        ]
+      },
+      "AugmentedMainOfferPricingAmount": {
+        "description": "Extended main pricing amount details with additional information.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MainOfferPricingAmount"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "taxesTotalAmount": {
+                "$ref": "#/components/schemas/TaxPricingDetails"
+              },
+              "commission": {
+                "$ref": "#/components/schemas/Commission"
+              },
+              "perUnit": {
+                "type": "array",
+                "description": "Day-by-day pricing details of the offer.",
+                "items": {
+                  "$ref": "#/components/schemas/PricingDetails"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "MainDeduction": {
+        "type": "object",
+        "description": "Deduction applied to the offer, including percentage and type.",
+        "properties": {
+          "percent": {
+            "type": "number",
+            "description": "Deduction percentage.",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 14
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "average": {
+            "deprecated": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Average"
+              }
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of deduction applied.",
+            "enum": [
+              "PREMIUM_AVAILABILITY",
+              "PROMOTION",
+              "STAY_PLUS",
+              "SNU",
+              "FAMILY",
+              "PREFERRED",
+              "LOYALTY",
+              "COBRAND",
+              "CORPORATE",
+              "AGENCY",
+              "MEMBER_RATE",
+              "DAY_USE",
+              "STANDARD"
+            ]
+          }
+        }
+      },
+      "Deduction": {
+        "description": "Details about a specific deduction applied to the offer.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MainDeduction"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "formattedAmount": {
+                "$ref": "#/components/schemas/FormattedAmount"
+              }
+            }
+          }
+        ]
+      },
+      "MainAlternative": {
+        "type": "object",
+        "description": "Alternative pricing if the main offer is not available, including amount, categories.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The alternative offer identifier"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedAmount": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          },
+          "average": {
+            "$ref": "#/components/schemas/Average"
+          },
+          "averageAfterFees": {
+            "$ref": "#/components/schemas/Average"
+          },
+          "categories": {
+            "type": "array",
+            "description": "List of offer category codes associated with this alternative pricing.",
+            "items": {
+              "$ref": "#/components/schemas/OfferCategoryCode"
+            },
+            "example": [
+              "STANDARD",
+              "PROMOTION",
+              "FAMILY"
+            ]
+          },
+          "label": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "bookable": {
+            "$ref": "#/components/schemas/Bookable"
+          },
+          "deduction": {
+            "type": "array",
+            "description": "List of deductions available for the alternative offer.",
+            "items": {
+              "$ref": "#/components/schemas/Deduction"
+            }
+          },
+          "teasing": {
+            "type": "string",
+            "description": "Promotional label displaying potential savings with member rate pricing.",
+            "example": "Save 27,44€ by becoming a member"
+          }
+        }
+      },
+      "Alternative": {
+        "description": "Alternative pricing details if the main offer is not available.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MainAlternative"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "$ref": "#/components/schemas/Reference"
+              }
+            }
+          }
+        ]
+      },
+      "Bookable": {
+        "type": "boolean",
+        "description": "Indicates whether the alternative offer is bookable.",
+        "example": false
+      },
+      "MainReference": {
+        "description": "Reference pricing details for comparison.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Reference"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "categories": {
+                "type": "array",
+                "description": "List of offer category codes associated with the reference pricing.",
+                "items": {
+                  "$ref": "#/components/schemas/OfferCategoryCode"
+                }
+              }
+            },
+            "example": {
+              "categories": [
+                "MEMBER_RATE",
+                "PROMOTION"
+              ]
+            }
+          }
+        ]
+      },
+      "Reference": {
+        "description": "Reference pricing details for comparison.",
+        "type": "object",
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedAmount": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          },
+          "average": {
+            "$ref": "#/components/schemas/Average"
+          },
+          "averageAfterFees": {
+            "$ref": "#/components/schemas/Average"
+          }
+        }
+      },
+      "Tax": {
+        "type": "object",
+        "description": "Details about a specific tax applied to the offer.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Tax code.",
+            "example": "VAT001"
+          },
+          "label": {
+            "type": "string",
+            "description": "Formatted label describing the tax.",
+            "example": "Value added tax: 19.6% (per night/per product)"
+          }
+        }
+      },
+      "Fee": {
+        "type": "object",
+        "description": "Details about a specific fee applied to the offer.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Fee code.",
+            "example": "URBFEE"
+          },
+          "label": {
+            "type": "string",
+            "description": "Formatted label describing the fee.",
+            "example": "Urban Experience Fee: €30.49 (per stay/per person)"
+          }
+        }
+      },
+      "Commission": {
+        "type": "object",
+        "description": "Commission details applicable to the offer.",
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedAmount": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          },
+          "percent": {
+            "$ref": "#/components/schemas/Percent"
+          }
+        }
+      },
+      "ChargesDetails": {
+        "type": "object",
+        "description": "Details about the charges, including taxes and fees.",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Formatted label with the total amount of taxes and fees included in 'amount'.",
+            "example": "Taxes included: $20.60 / Fees included: $10.60"
+          },
+          "breakdown": {
+            "type": "array",
+            "description": "Breakdown of fees and taxes.",
+            "items": {
+              "type": "string",
+              "description": "Label for each fee or tax in the breakdown.",
+              "example": "of which Urban Experience Fees $10.60 / of which taxes $20.60 (per night/per product)"
+            }
+          }
+        }
+      },
+      "TaxesAndFees": {
+        "type": "object",
+        "description": "Comprehensive list of taxes and fees, both included and excluded.",
+        "properties": {
+          "included": {
+            "type": "array",
+            "description": "List of taxes and fees included in the pricing.",
+            "items": {
+              "$ref": "#/components/schemas/Tax"
+            }
+          },
+          "excluded": {
+            "type": "array",
+            "description": "List of taxes and fees excluded from the pricing.",
+            "items": {
+              "$ref": "#/components/schemas/Tax"
+            }
+          }
+        }
+      },
+      "OfferCategoryCode": {
+        "type": "string",
+        "description": "Code representing the offer's category.",
+        "enum": [
+          "PREMIUM_AVAILABILITY",
+          "PROMOTION",
+          "RED_HOT_ROOM",
+          "STAY_PLUS",
+          "SNU",
+          "FAMILY",
+          "PREFERRED",
+          "LOYALTY_ALL_PLUS_IBIS",
+          "LOYALTY_ALL_PLUS_VOYAGEUR",
+          "LOYALTY_ALL_LOYALTY",
+          "LOYALTY_ALL_ACCOR_PLUS_EXPLORER",
+          "LOYALTY_ACCOR_PLUS",
+          "LOYALTY_ALL_PRIVILEGED",
+          "LOYALTY_ACCOR_PLUS_PRIVILEGED",
+          "LOYALTY_RESIDENTIAL_OWNERS",
+          "LOYALTY_PRIVATE_ONE",
+          "LOYALTY_ALL_ACCOR_BUSINESS",
+          "COBRAND",
+          "CORPORATE_NEGOTIATED_RATE",
+          "CORPORATE_CHAIN_DISCOUNT",
+          "CORPORATE_DEDICATED_OFFER",
+          "AGENCY",
+          "MEMBER_RATE",
+          "DAY_USE",
+          "LONG_STAY",
+          "DISABILITY_COMPLIANT",
+          "STANDARD",
+          "HEARTIST"
+        ],
+        "example": "MEMBER_RATE"
+      },
+      "Disability": {
+        "type": "boolean",
+        "description": "Filters offers that are compliant with disability accessibility standards.",
+        "example": true
+      },
+      "SimplifiedPolicies": {
+        "type": "object",
+        "description": "Simplified policies for cancellation and guarantee.",
+        "properties": {
+          "cancellation": {
+            "$ref": "#/components/schemas/CancellationPolicy"
+          },
+          "guarantee": {
+            "$ref": "#/components/schemas/GuaranteePolicy"
+          }
+        }
+      },
+      "CancellationPolicy": {
+        "type": "object",
+        "description": "Simplified cancellation policy details.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "FREE_CANCELLATION",
+              "NO_CANCELLATION",
+              "RESTRICTED_CANCELLATION",
+              "UNDEFINED"
+            ],
+            "description": "Code identifying the cancellation policy.",
+            "example": "FREE_CANCELLATION"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label for the cancellation policy.",
+            "example": "Free cancellation until March 20, 2024, 6:00 PM"
+          }
+        }
+      },
+      "GuaranteePolicy": {
+        "type": "object",
+        "description": "Simplified guarantee policy details.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "PREPAID",
+              "NO_PREPAY"
+            ],
+            "description": "Code identifying the guarantee policy.",
+            "example": "NO_PREPAY"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label for the guarantee policy.",
+            "example": "No prepayment required"
+          }
+        }
+      },
+      "PricingDetails": {
+        "type": "object",
+        "description": "Detailed pricing information for specific dates.",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "formattedDate": {
+            "$ref": "#/components/schemas/FormattedDate"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedAmount": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          }
+        }
+      },
+      "Selection": {
+        "type": "object",
+        "description": "Details of the user's selection, including offer and product identifiers and guest information.",
+        "properties": {
+          "offerId": {
+            "$ref": "#/components/schemas/OfferId"
+          },
+          "productCode": {
+            "$ref": "#/components/schemas/ProductCode"
+          },
+          "childrenAges": {
+            "$ref": "#/components/schemas/ChildrenAges"
+          },
+          "adults": {
+            "type": "integer",
+            "description": "Number of adult guests.",
+            "example": 2
+          }
+        }
+      },
+      "ConcessionUnit": {
+        "type": "string",
+        "description": "Type of concession to apply, indicating the kind of user advantage being used. Possible values are 'STAY_PLUS' for free nights or 'SNU' for Suite Night Upgrades.",
+        "enum": [
+          "STAY_PLUS",
+          "SNU"
+        ]
+      },
+      "ProductCode": {
+        "type": "string",
+        "description": "Identifier for the product or accommodation type.",
+        "example": "QED"
+      },
+      "Hotel": {
+        "type": "object",
+        "description": "Information about the hotel.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the hotel."
+          },
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "brand": {
+            "$ref": "#/components/schemas/Brand"
+          },
+          "localRating": {
+            "$ref": "#/components/schemas/LocalRating"
+          }
+        }
+      },
+      "Name": {
+        "type": "string",
+        "description": "The name of the hotel.",
+        "example": "Novotel Paris Les Halles"
+      },
+      "Brand": {
+        "type": "string",
+        "description": "Brand of the hotel.",
+        "example": "Novotel"
+      },
+      "LocalRating": {
+        "type": "number",
+        "description": "Local rating of the hotel.",
+        "example": 4.5
+      },
+      "Classification": {
+        "type": "object",
+        "description": "Classification details of the product.",
+        "properties": {
+          "type": {
+            "type": "object",
+            "description": "Type classification of the product.",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Code representing the type.",
+                "example": "ROOM"
+              },
+              "label": {
+                "type": "string",
+                "description": "Label for the type.",
+                "example": "Room"
+              }
+            }
+          },
+          "standard": {
+            "type": "object",
+            "description": "Standard classification of the product.",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Code representing the standard.",
+                "example": "SUPERIOR"
+              },
+              "label": {
+                "type": "string",
+                "description": "Label for the standard.",
+                "example": "Superior"
+              }
+            }
+          }
+        }
+      },
+      "Bedding": {
+        "type": "object",
+        "description": "Details about the bedding options for the product.",
+        "properties": {
+          "extra": {
+            "type": "object",
+            "description": "Additional bedding options.",
+            "properties": {
+              "crib": {
+                "type": "string",
+                "description": "Information about crib availability.",
+                "example": "Crib on request"
+              },
+              "childBed": {
+                "type": "string",
+                "description": "Information about child bed availability.",
+                "example": "Child bed on request"
+              }
+            }
+          },
+          "details": {
+            "type": "array",
+            "description": "List of bedding details.",
+            "items": {
+              "$ref": "#/components/schemas/BeddingDetailsItem"
+            }
+          }
+        }
+      },
+      "ProductRoomClass": {
+        "type": "object",
+        "description": "Room class of the product",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Room class code",
+            "example": "STE"
+          },
+          "label": {
+            "type": "string",
+            "description": "Room class translated label",
+            "example": "STE en"
+          },
+          "qualifiers": {
+            "type": "string",
+            "description": "List of qualifiers used for the room class",
+            "nullable": false,
+            "items": {
+              "type": "string",
+              "description": "Qualifier used for the room class",
+              "example": "GOLD"
+            }
+          }
+        }
+      },
+      "BeddingDetailsItem": {
+        "type": "object",
+        "description": "Details about a specific bedding option.",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Label describing the bedding option.",
+            "example": "Double bed"
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/Quantity"
+          }
+        }
+      },
+      "Media": {
+        "type": "object",
+        "description": "Media information related to the product.",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Number of media items available.",
+            "example": 9
+          },
+          "medias": {
+            "type": "array",
+            "description": "List of media items.",
+            "items": {
+              "$ref": "#/components/schemas/Medias"
+            }
+          },
+          "category": {
+            "type": "string",
+            "description": "Media category.",
+            "example": "ROOM",
+            "deprecated": true
+          },
+          "formats": {
+            "type": "array",
+            "description": "Media formats.",
+            "deprecated": true,
+            "items": {
+              "$ref": "#/components/schemas/MediaFormats"
+            }
+          }
+        }
+      },
+      "Medias": {
+        "type": "object",
+        "description": "Details about a specific media item.",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category of the media.",
+            "example": "BEDROOM"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of media (e.g., IMAGE, VIDEO).",
+            "example": "IMAGE"
+          },
+          "formats": {
+            "type": "array",
+            "description": "Available formats for the media.",
+            "items": {
+              "$ref": "#/components/schemas/MediaFormats"
+            }
+          }
+        }
+      },
+      "MediaFormats": {
+        "type": "object",
+        "description": "Details about a specific media format.",
+        "properties": {
+          "format": {
+            "type": "string",
+            "description": "Dimensions or quality of the media format.",
+            "example": "346x260"
+          },
+          "lastUpdate": {
+            "type": "string",
+            "description": "Timestamp of the last update to the media.",
+            "example": "2019-06-30T22:00:00Z"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL to access the media.",
+            "example": "https://www.ahstatic.com/photos/0785v00.jpg"
+          },
+          "generic": {
+            "type": "boolean",
+            "description": "Indicates if the media is generic.",
+            "example": false
+          }
+        }
+      },
+      "KeyFeature": {
+        "type": "object",
+        "description": "Key feature of the product.",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/KeyFeatureCode"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label describing the key feature.",
+            "example": "4 persons max"
+          }
+        }
+      },
+      "KeyFeatureCode": {
+        "type": "string",
+        "description": "Code representing the key feature, ordered by priority.",
+        "enum": [
+          "MAX_PAX",
+          "SURFACE_AREA",
+          "VIEWS",
+          "ADVANTAGES",
+          "BATHROOM_FACILITIES",
+          "SHOWER_FACILITIES",
+          "HIGH_FLOOR",
+          "ACCESSIBILITY",
+          "BABY_BED",
+          "BABY_BATHTUB"
+        ]
+      },
+      "PricingConditionsResponse": {
+        "type": "object",
+        "description": "Response containing the pricing conditions of an offer, including policies and detailed rate information.",
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/PricingConditionsOffer"
+          },
+          "policies": {
+            "type": "array",
+            "description": "List of policies associated with the offer, such as cancellation or guarantee policies.",
+            "items": {
+              "$ref": "#/components/schemas/Policy"
+            }
+          },
+          "perUnit": {
+            "type": "array",
+            "description": "Detailed pricing information per unit, such as per night or per room.",
+            "items": {
+              "$ref": "#/components/schemas/RateDetails"
+            }
+          },
+          "taxesAndFees": {
+            "$ref": "#/components/schemas/TaxesAndFees"
+          },
+          "options": {
+            "type": "array",
+            "description": "List of options.",
+            "items": {
+              "$ref": "#/components/schemas/PricingConditionsOptions"
+            }
+          },
+          "supplements": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Supplement"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          }
+        }
+      },
+      "PricingConditionsOffer": {
+        "type": "object",
+        "description": "Details of the offer for which pricing conditions are provided.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/OfferId"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "hotel": {
+            "$ref": "#/components/schemas/Hotel"
+          },
+          "product": {
+            "type": "object",
+            "description": "Product details associated with the offer.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Product identifier.",
+                "example": "QSB"
+              },
+              "label": {
+                "type": "string",
+                "description": "Name or label of the product.",
+                "example": "Double Room"
+              }
+            }
+          },
+          "type": {
+            "$ref": "#/components/schemas/OfferType"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Description"
+          },
+          "categories": {
+            "$ref": "#/components/schemas/Categories"
+          },
+          "burnable": {
+            "$ref": "#/components/schemas/Burnable"
+          },
+          "mealPlan": {
+            "$ref": "#/components/schemas/MealPlan"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/Pricing"
+          }
+        }
+      },
+      "PricingConditionsOptions": {
+        "description": "Details of the options for which pricing conditions are provided.",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "description": "List of identifiers related to the option.",
+            "items": {
+              "$ref": "#/components/schemas/OptionIds"
+            }
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/OptionPricing"
+          },
+          "product": {
+            "type": "object",
+            "description": "Details of the product associated with an option.",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/OptionProductId"
+              },
+              "policies": {
+                "type": "array",
+                "description": "List of policies associated with the offer, such as cancellation or guarantee policies.",
+                "items": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Policy": {
+        "type": "object",
+        "description": "Policy information related to the offer, such as check-in time or cancellation policy.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Unique code identifying the policy.",
+            "example": "CINPOL"
+          },
+          "label": {
+            "type": "string",
+            "description": "Short label describing the policy.",
+            "example": "Check-in Time"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the policy.",
+            "example": "The room is available from 2:00 PM."
+          },
+          "period": {
+            "$ref": "#/components/schemas/PolicyPeriod"
+          },
+          "publicationLevel": {
+            "type": "string",
+            "description": "Publication level of the policy. HIDE values are filtered server-side and never returned. Known values: <ul>\n  <li>DISPLAY - display on web only</li>\n  <li>DISPLAY_AND_PRINT - display on web and print in confirmation email</li>\n</ul>\n",
+            "example": "DISPLAY_AND_PRINT"
+          }
+        }
+      },
+      "PolicyPeriod": {
+        "type": "object",
+        "description": "Only for CCLOSE policy",
+        "nullable": true,
+        "properties": {
+          "start": {
+            "type": "string",
+            "example": "2025-11-20T14:55:00"
+          },
+          "end": {
+            "type": "string",
+            "example": "2025-11-20T14:55:00"
+          }
+        }
+      },
+      "RateDetails": {
+        "description": "Detailed rate information for specific dates.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PricingDetails"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mealPlan": {
+                "$ref": "#/components/schemas/RateDetailsOfMealPlan"
+              },
+              "commission": {
+                "$ref": "#/components/schemas/Commission"
+              }
+            }
+          }
+        ]
+      },
+      "RateDetailsOfMealPlan": {
+        "type": "object",
+        "deprecated": true,
+        "description": "[Deprecated] Use 'mealPlan' from 'offer' instead. <b>WILL BE REMOVED AS OF MARCH 2025</b>.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "BED_AND_BREAKFAST",
+              "EUROPEAN_PLAN",
+              "HALF_BOARD",
+              "ALL_INCLUSIVE",
+              "FULL_BOARD",
+              "VARYING"
+            ],
+            "deprecated": true,
+            "description": "[Deprecated] Use 'code' from 'offer.mealPlan' instead.",
+            "example": "BED_AND_BREAKFAST"
+          },
+          "label": {
+            "type": "string",
+            "description": "[Deprecated] Use 'label' from 'offer.mealPlan' instead.",
+            "example": "Breakfast included"
+          }
+        }
+      },
+      "Supplement": {
+        "type": "object",
+        "description": "Meal or room additional charges.",
+        "required": [
+          "code",
+          "type",
+          "details",
+          "totalAmount"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Supplement code.",
+            "nullable": false,
+            "example": "CHIMB1"
+          },
+          "type": {
+            "type": "string",
+            "nullable": false,
+            "enum": [
+              "ROOM",
+              "BED_AND_BREAKFAST",
+              "HALF_BOARD",
+              "FULL_BOARD",
+              "ALL_INCLUSIVE"
+            ],
+            "description": "Supplement's type.",
+            "example": "BED_AND_BREAKFAST"
+          },
+          "totalAmount": {
+            "type": "number",
+            "format": "double",
+            "description": "Total supplement amount for the entire stay",
+            "example": 82.5
+          },
+          "formattedAmount": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "details": {
+            "type": "array",
+            "nullable": false,
+            "items": {
+              "$ref": "#/components/schemas/PricingDetails"
+            },
+            "description": "Supplement details."
+          }
+        }
+      },
+      "Options": {
+        "type": "array",
+        "description": "List of available options for selection.",
+        "items": {
+          "$ref": "#/components/schemas/OptionResponse"
+        }
+      },
+      "OptionResponse": {
+        "type": "object",
+        "description": "Response structure containing information about available options and their related offers.",
+        "properties": {
+          "parentOffers": {
+            "type": "array",
+            "description": "List of parent offers related to the option.",
+            "items": {
+              "$ref": "#/components/schemas/ParentOffers"
+            }
+          },
+          "options": {
+            "type": "array",
+            "description": "List of options.",
+            "items": {
+              "$ref": "#/components/schemas/OptionItem"
+            }
+          },
+          "preferences": {
+            "type": "array",
+            "description": "List of preferences.",
+            "items": {
+              "$ref": "#/components/schemas/SimpleOptionItem"
+            }
+          },
+          "upsells": {
+            "type": "array",
+            "description": "List of upsells.",
+            "items": {
+              "$ref": "#/components/schemas/UpsellItem"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          }
+        }
+      },
+      "SimpleOptionItem": {
+        "type": "object",
+        "description": "Represents a simplified version of an option item, including basic details like category, exclusivity, and product information.",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category of the option item.",
+            "example": "STANDARD"
+          },
+          "exclusive": {
+            "type": "boolean",
+            "description": "Indicates if the option is exclusive."
+          },
+          "maxQuantity": {
+            "type": "integer",
+            "description": "Maximum quantity allowed for this option.",
+            "example": 1
+          },
+          "product": {
+            "$ref": "#/components/schemas/OptionProduct"
+          },
+          "ids": {
+            "type": "array",
+            "description": "List of identifiers related to the option.",
+            "items": {
+              "$ref": "#/components/schemas/OptionIds"
+            }
+          }
+        }
+      },
+      "OptionProduct": {
+        "type": "object",
+        "description": "Details of the product associated with an option.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/OptionProductId"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category of the product, such as BREAKFAST.",
+            "example": "BREAKFAST"
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "media": {
+            "$ref": "#/components/schemas/Media"
+          },
+          "policies": {
+            "type": "array",
+            "description": "List of policies associated with the offer, such as cancellation or guarantee policies.",
+            "items": {
+              "$ref": "#/components/schemas/Policy"
+            }
+          }
+        }
+      },
+      "OptionIds": {
+        "type": "object",
+        "description": "Identifiers associated with an option and its parent offer.",
+        "properties": {
+          "offerId": {
+            "$ref": "#/components/schemas/OptionId"
+          },
+          "parentOfferId": {
+            "$ref": "#/components/schemas/OfferId"
+          }
+        }
+      },
+      "OptionItem": {
+        "description": "Detailed version of an option item, extending SimpleOptionItem with pricing and availability details.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SimpleOptionItem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "remaining": {
+                "$ref": "#/components/schemas/Quantity"
+              },
+              "pricingUnit": {
+                "$ref": "#/components/schemas/PricingUnit",
+                "deprecated": true,
+                "description": "To be deleted on 2026-03-01."
+              },
+              "pricing": {
+                "$ref": "#/components/schemas/OptionPricing"
+              },
+              "restrictions": {
+                "type": "array",
+                "description": "Incompatibility restrictions between options",
+                "items": {
+                  "$ref": "#/components/schemas/Restriction"
+                }
+              },
+              "perUnit": {
+                "type": "array",
+                "description": "Per-unit daily price details for the option.",
+                "items": {
+                  "$ref": "#/components/schemas/PricingDetails"
+                }
+              },
+              "burnable": {
+                "$ref": "#/components/schemas/Burnable"
+              }
+            }
+          }
+        ]
+      },
+      "OptionPricing": {
+        "type": "object",
+        "description": "Pricing information for an option.",
+        "properties": {
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "aggregationType": {
+            "$ref": "#/components/schemas/AggregationType"
+          },
+          "formattedAggregationType": {
+            "type": "string",
+            "description": "Human-readable format of the aggregation type.",
+            "example": "Average per night"
+          },
+          "taxType": {
+            "$ref": "#/components/schemas/TaxType"
+          },
+          "formattedTaxType": {
+            "type": "string",
+            "description": "Human-readable format of the tax type.",
+            "example": "All taxes and fees included"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/PricingUnit"
+          },
+          "main": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "feesTotalAmount": {
+            "$ref": "#/components/schemas/TaxPricingDetails"
+          },
+          "taxesTotalAmount": {
+            "$ref": "#/components/schemas/TaxPricingDetails"
+          }
+        }
+      },
+      "ParentOffers": {
+        "type": "object",
+        "description": "Information about offers that serve as the parent context for options.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/OfferId"
+          },
+          "product": {
+            "$ref": "#/components/schemas/SimpleProduct"
+          },
+          "occupancy": {
+            "$ref": "#/components/schemas/Occupancy"
+          }
+        }
+      },
+      "Restriction": {
+        "type": "string",
+        "description": "Incompatibility restriction between options",
+        "example": "MEAL_UPGRADE"
+      },
+      "SimpleProduct": {
+        "type": "object",
+        "description": "Basic product information associated with an offer or option.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/OptionProductId"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Text"
+          }
+        }
+      },
+      "UpsellItem": {
+        "type": "object",
+        "description": "Upsell offer and his link with parent offer.",
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/AugmentedOffer"
+          },
+          "parents": {
+            "type": "array",
+            "description": "List of upsell parents.",
+            "items": {
+              "$ref": "#/components/schemas/UpsellParentItem"
+            }
+          }
+        }
+      },
+      "UpsellParentItem": {
+        "type": "object",
+        "description": "Represents link between upsell and offer and delta prices.",
+        "properties": {
+          "parentOfferId": {
+            "$ref": "#/components/schemas/OfferId"
+          },
+          "deltaPrice": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedDeltaPrice": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          }
+        }
+      },
+      "OfferId": {
+        "type": "string",
+        "description": "Unique identifier representing a specific offer.",
+        "example": "Ykrcky5MhjZo0GPo5V"
+      },
+      "Description": {
+        "type": "string",
+        "description": "Brief description of the offer.",
+        "example": "Pay now to benefit from an exceptional rate"
+      },
+      "OptionId": {
+        "type": "string",
+        "description": "Unique identifier representing a specific option.",
+        "example": "Ykrcky5MhjZo0GPo5V_MBREAK"
+      },
+      "OptionProductId": {
+        "type": "string",
+        "description": "Identifier representing a specific option or preference.",
+        "example": "MBREAK"
+      },
+      "OptionCode": {
+        "type": "string",
+        "description": "Option code to retrieve pricing conditions for a specific option.",
+        "example": "ABC"
+      },
+      "Amount": {
+        "type": "number",
+        "description": "Monetary amount associated with the offer or pricing component.",
+        "example": 520
+      },
+      "FormattedAmount": {
+        "type": "string",
+        "description": "Formatted monetary amount ready for display.",
+        "example": "$520.00"
+      },
+      "Average": {
+        "type": "object",
+        "description": "Price per night",
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Amount"
+          },
+          "formattedAmount": {
+            "$ref": "#/components/schemas/FormattedAmount"
+          }
+        }
+      },
+      "TaxPricingDetails": {
+        "type": "object",
+        "description": "Details about taxes included and excluded in the pricing.",
+        "properties": {
+          "included": {
+            "$ref": "#/components/schemas/ChargesDetails"
+          },
+          "excluded": {
+            "$ref": "#/components/schemas/ChargesDetails"
+          }
+        }
+      },
+      "Percent": {
+        "type": "string",
+        "description": "Percentage value, typically used for tax rates.",
+        "example": "Value added tax: 19.6% (per night/per product)"
+      },
+      "ProductBestOffer": {
+        "type": "boolean",
+        "description": "Indicates whether the offer is classified as a best offer or not.",
+        "default": false,
+        "example": true
+      },
+      "Quantity": {
+        "type": "integer",
+        "description": "Represents a quantity value, such as the number of rooms or options remaining.",
+        "example": 8
+      },
+      "Text": {
+        "type": "string",
+        "description": "Generic text field for labels or descriptions.",
+        "example": "Label content"
+      },
+      "Rate": {
+        "type": "object",
+        "description": "Information about the rate plan associated with the offer.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Natural identifier of the rate plan.",
+            "example": "K03"
+          },
+          "label": {
+            "type": "string",
+            "description": "Name or label of the rate plan.",
+            "example": "Prepaid Rate - Room and Breakfast"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the rate.",
+            "example": "Pay now to benefit from an exceptional rate"
+          },
+          "productBestOffer": {
+            "type": "boolean",
+            "description": "Indicates whether the offer is classified as a best offer or not.",
+            "example": true
+          }
+        }
+      },
+      "Period": {
+        "type": "object",
+        "description": "Defines the period for which offers are returned, specifying the earliest and latest check-in dates",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Date"
+          }
+        }
+      },
+      "CalendarBestOffer": {
+        "type": "object",
+        "description": "Represents the best available offer for a specific hotel, including hotel details, availability status, applicable offer categories, and the offer itself.",
+        "properties": {
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "date": {
+            "$ref": "#/components/schemas/Date"
+          },
+          "bestRate": {
+            "$ref": "#/components/schemas/BestRate"
+          },
+          "offer": {
+            "type": "object",
+            "description": "Details about the calendar offer",
+            "properties": {
+              "rate": {
+                "$ref": "#/components/schemas/Rate"
+              },
+              "lengthOfStay": {
+                "$ref": "#/components/schemas/LengthOfStay"
+              },
+              "categories": {
+                "$ref": "#/components/schemas/Categories"
+              },
+              "pricing": {
+                "$ref": "#/components/schemas/CalendarPricing"
+              }
+            }
+          }
+        }
+      },
+      "CalendarPricing": {
+        "description": "Pricing details including the main pricing amount.",
+        "type": "object",
+        "properties": {
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "aggregationType": {
+            "$ref": "#/components/schemas/AggregationType"
+          },
+          "taxType": {
+            "$ref": "#/components/schemas/TaxType"
+          },
+          "deduction": {
+            "type": "array",
+            "description": "List of deductions applied to the offer.",
+            "items": {
+              "$ref": "#/components/schemas/MainDeduction"
+            }
+          },
+          "alternative": {
+            "$ref": "#/components/schemas/MainAlternative"
+          },
+          "main": {
+            "$ref": "#/components/schemas/SimpleMainOfferPricingAmount"
+          }
+        }
+      },
+      "BestRate": {
+        "description": "Optional details specific to the offer with the lowest price among the offers returned in the response.",
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "A label that highlights this offer as the best rate among those presented.",
+            "type": "string",
+            "example": "Best rate"
+          }
+        }
+      },
+      "Burnable": {
+        "type": "boolean",
+        "description": "Indicates whether the customer is permitted to use their personal loyalty program points to lower the payment amount.",
+        "example": true
+      },
+      "PricingUnit": {
+        "type": "object",
+        "description": "Defines the unit of pricing, such as per unit, per night, or per person.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Code representing the pricing unit.",
+            "example": "PER_UNIT"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label for the pricing unit.",
+            "example": "Per unit"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "description": "Error response body following RFC-7807 recommendations. Messages may not always be in English.",
+        "properties": {
+          "status": {
+            "description": "HTTP status code.",
+            "type": "integer"
+          },
+          "title": {
+            "description": "Short, human-readable summary of the problem type. MAY BE NULL and SHOULD NOT BE USED by your application.",
+            "type": "string"
+          },
+          "detail": {
+            "description": "Detailed description of the error, intended for troubleshooting purposes. MAY BE NULL and SHOULD NOT BE USED by your application.",
+            "type": "string"
+          },
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "fieldErrors": {
+            "description": "Optional list of errors for HTTP status 40x responses.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          }
+        }
+      },
+      "FieldError": {
+        "type": "object",
+        "description": "Detailed information about an invalid input that caused a 40x error.",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "input": {
+            "description": "The input field involved in the error, intended for validation purposes.",
+            "type": "string"
+          },
+          "detail": {
+            "description": "Detailed message about the error, intended for troubleshooting purposes.  MAY BE NULL and SHOULD NOT BE USED by your application.",
+            "type": "string"
+          }
+        },
+        "example": {
+          "code": "INVALID_INPUT",
+          "input": "offerId",
+          "detail": "The 'offerId' parameter is invalid."
+        }
+      },
+      "ErrorCode": {
+        "type": "string",
+        "description": "Error code intended for validation and workflow handling in your application. - UNAUTHORIZED_ACCESS - INVALID_INPUT - INVALID_HOTEL_ID - IDENT_TOKEN_EXPIRED - IDENT_TOKEN_INVALID - IDENT_TOKEN_MISSING - IDENT_PMID_NOT_EQUAL_TO_BEARER_PMID - OOPS - SELECTED_OFFER_UNAVAILABLE - USER_HAS_NOT_ENOUGH_SNUS - USER_HAS_NOT_ENOUGH_STAY_PLUS - DOMAIN_OFFERS - DOMAIN_OFFER_BY_ID - DOMAIN_BEST_OFFER - DOMAIN_CALENDAR - CALENDAR_RANGE_EXCEEDED This list does NOT contain all codes, so your application MUST HANDLE ADDITIONAL UNKNOWN VALUES.\n",
+        "example": "INVALID_INPUT"
+      },
+      "Warning": {
+        "type": "object",
+        "description": "warning in a response that returned partial content. MAY BE NULL and SHOULD NOT BE USED by your application.",
+        "nullable": true,
+        "properties": {
+          "code": {
+            "description": "Warning code.",
+            "type": "string",
+            "example": "INVALID_INPUT"
+          },
+          "message": {
+            "description": "Warning message.",
+            "type": "string",
+            "example": "missing or invalid"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "An authenticated user with a JWT Bearer token can use it on the API to securely access personalized results and prices."
+      },
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apikey",
+        "description": "Mandatory API Key for all public requests."
+      }
+    }
+  }
+}

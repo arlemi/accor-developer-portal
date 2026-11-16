@@ -1,0 +1,434 @@
+---
+title: "Changelog"
+---
+
+#### Changes History
+
+#### [1.0.14] - 2026-06-23
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :
+  - new attribute :
+    - sourceLanguage : Hotel AS contract date (yyyy-mm-dd)
+    - New hotel label:  
+      - ALL\_ACCOR\_PLUS\_EXPLORER
+      - ALL\_ACCOR\_PLUS\_VOYAGER
+      - ALL\_ACCOR\_PLUS\_IBIS
+
+#### [1.0.13] - 2026-05-18
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :
+  - new attribute :
+    - sourceLanguage : Hotel's source language - ISO code - example: en
+
+```json
+{
+    "id": "5309",
+    "name": "London St Pancras (previously Novotel)",
+    "status": "OPEN",
+    "sourceLanguage": "en",
+    "codes": [
+        {
+            "id": "H5309",
+            "source": "ACRS"
+        },
+        {
+            "id": "HO_O2HTLN",
+            "source": "PIM"
+        },
+        {
+            "id": "5309",
+            "source": "TARS"
+        }
+    ],
+    "crs": "ACRS"
+}
+```
+
+#### [1.0.12] - 2025-12-24
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :
+  - Tripadvisor rating will be deprecated and will not be availbale anymore
+  - New hotel label:
+    - DIGITAL\_WELCOME\_DRINK\_REDEEMABLE
+    - DIGITAL\_WELCOME\_DRINK\_NOT\_REDEEMABLE
+    - DIGITAL\_WELCOME\_DRINK\_NOT\_PARTICIPATING
+
+#### [1.0.11] - 2025-11-12
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :
+  - hotel's timezone
+  - online check-in :
+    - maxCheckInHour
+    - program
+  - PMS data
+    - ohip & interfaced
+  - New hotel label:
+    - BILLING\_ADDRESS\_REQUIRED
+    - NO\_CC\_REQUIRED\_FOR\_PUBLIC\_OFFERS
+
+#### 
+
+#### [1.0.9] - 2025-07-22
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - New hotel label:
+    - TOURISM\_AND\_HANDICAP
+    - SKIP\_THE\_CLEAN
+    - BOOKING\_WITH\_POINTS\_LE\_CLUB
+    - ICE\_PORTAL
+    - LEONARDO
+    - WELCOME\_UPSELL
+- hotelMessage
+  - description
+  - period
+    - start
+    - end
+- virtualTourUrl
+- priceRange
+
+#### 
+
+#### [1.0.8] - 2025-04-04
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - New hotel label:
+    - AVAILABLE\_FOR\_CONTRACTING
+  - Address additional information
+    - line1/line2/line3
+    - county
+  - crs of the hotel (TARS,ACRS)
+  - codes
+    - property id in different accor system (PIM & CRS)
+  - pms information
+  - gds information
+  - vat id of the hotel
+
+Example:
+
+```json
+{
+    "id": "5309",
+    "label": [
+        "FASTCOM",
+        "HAOKE",
+        "HIDDEN_MEMBER_RATES",
+        "EXTENDED_STAY",
+        "SUITE_NIGHT_UPGRADE",
+        "DINING_OFFER",
+        "AVAILABLE_FOR_CONTRACTING",
+        "COMPLIMENTARY_BREAKFAST",
+        "PROGRAM_PREFERENCES",
+        "BOOKING_LEISURE_ON_LINE",
+        "CORPORATE_BENEFITS",
+        "DINING_SPA_WITHOUT_STAY",
+        "RESORT",
+        "TRIPADVISOR_CERTIFIED",
+        "MEMORABLE_MOMENT",
+        "ISO_9001",
+        "BEST_PRICE_GUARANTEE",
+        "FLY_AND_STAY",
+        "THALASSO",
+        "SPA",
+        "FAMILY_FRIENDLY"
+    ],
+    "localization": {
+        "address": {
+            "street": "100 - 110 Euston Road, LONDON POSTAL GB, 75015",
+            "line1": "100 - 110 Euston Road",
+            "line2": "LONDON POSTAL GB",
+            "line3": "75015",
+            "zipCode": "NW1 2AJ",
+            "city": "LONDON GB",
+            "country": "United Kingdom",
+            "countryCode": "GB",
+            "stateCode": "DIF",
+            "county": {
+                "code": "NewYork",
+                "label": "New York"
+            }
+        },
+        "environmentCode": "TOW",
+        "gps": {
+            "lng": "-0.127689",
+            "lat": "51.52851"
+        },
+        "geo": {
+            "code": "V2352",
+            "type": "VI"
+        }
+    },
+    "codes": [
+        {
+            "id": "5309",
+            "source": "TARS"
+        },
+        {
+            "id": "HO_O2HTLN",
+            "source": "PIM"
+        }
+    ],
+    "pms": {
+        "interface": {
+            "code": "OXIV1dot0",
+            "label": "INTPMS - OXI V1.0"
+        },
+        "code": "OPERA",
+        "label": "OPERA",
+        "transaction": {
+            "code": "4",
+            "packageCode": "4"
+        }
+    },
+    "crs": "TARS",
+    "accounting": {
+        "vatId": "198502142000"
+    },
+    "gds": [
+        {
+            "id": "amadeus_5309",
+            "source": "AMADEUS"
+        },
+        {
+            "id": "sabre_5309",
+            "source": "SABRE"
+        },
+        {
+            "id": "apollo_5309",
+            "source": "APOLLO_GALILEO"
+        },
+        {
+            "id": "worldspan_5309",
+            "source": "WORLDSPAN"
+        }
+    ]
+}
+```
+
+#### 
+
+#### [1.0.7] - 2025-01-21
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - New hotel label:
+    - CORPORATE\_BENEFITS
+
+Example:
+
+```json
+{
+    "id": "0470",
+    "name": "Novotel Manaus",
+    "label": [
+        "FASTCOM",
+        "DINING_SPA_WITH_STAY",
+        "CORPORATE_BENEFITS"
+    ]
+}
+```
+
+#### 
+
+#### [1.0.6] - 2024-07-23
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - New hotel label:  
+    - IDHAB
+
+Example:
+
+```json
+{
+    "id": "0470",
+    "name": "Novotel Manaus",
+    "label": [
+        "FASTCOM",
+        "DINING_SPA_WITH_STAY",
+        "IDHAB"
+    ]
+}
+```
+
+#### [1.0.5] - 2024-03-12
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - New hotel label:  
+    - HUAZHU
+
+#### [1.0.4] - 2024-02-20
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - New hotel attributes :  
+    - customerRequestAccepted  
+      - indicator to know if the hotel accepts or not customer request
+    - geo object  
+      - geomaj code of the city of the hotel
+
+Example:
+
+```json
+{
+            "hotel": {
+                "id": "0785",
+                "localization": {
+                    "geo": {
+                        "code": "V2996",
+                        "type": "VI"
+                    }
+                },
+                "customerRequestAccepted": true
+            }
+        }
+```
+
+#### [1.0.2] - 2024-02-07
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - New hotel label value added for COMPLIMENTARY\_BREAKFAST hotel program
+
+Example:
+
+```json
+{
+    "id": "5309",
+    "name": "AHREC Pullman London St Pancras (previously Novotel)",
+    "label": [
+        "COMPLIMENTARY_BREAKFAST",
+        "PROGRAM_PREFERENCES",
+        "BOOKING_LEISURE_ON_LINE",
+        "HAOKE",
+        "EXTENDED_STAY",
+        "ASFST",
+        "ALL_SAFE",
+        "PLANET_21_PLATINIUM",
+        "BEST_PRICE_GUARANTEE",
+        "SPA",
+        "THALASSO",
+        "TRIPADVISOR_CERTIFIED",
+        "ISO_9001",
+        "RESORT",
+        "MEMORABLE_MOMENT",
+        "FLY_AND_STAY"
+    ]
+}
+```
+
+#### [1.0.1] - 2024-01-03
+
+### Changed
+
+- GET /v1/hotels & GET /v1/hotels/\{id\}  :  
+  - eco\_certfied value added to amenity[] when a hotel has at least one valid eco certification
+  - environement.ecocertification[] array added to show all hotels' eco certification with various information such as status, name and multiple dates
+  - removal of PLANET\_21 information:  
+    - Amenity : planet\_21
+    - hotel labels :  
+      1. PLANET\_21\_BRONZE
+      2. PLANET\_21\_SILVER
+      3. PLANET\_21\_GOLD
+      4. PLANET\_21\_PLATINIUM
+
+Example:
+
+```json
+{
+    "id": "1300",
+    "name": "Le Louis Versailles Château Hotel-MGallery",
+    "environment": {
+        "ecoCertifications": [
+            {
+                "name": {
+                    "code": "GK",
+                    "label": "Green Key"
+                },
+                "status": {
+                    "code": "CERT",
+                    "label": "Certified"
+                },
+                "registrationDate": "2023-11-21",
+                "paymentDate": "2023-11-21",
+                "expiryDate": "2024-11-21",
+                "awardDate": "2023-11-21"
+            },
+            {
+                "name": {
+                    "code": "GG",
+                    "label": "Green Globe"
+                },
+                "status": {
+                    "code": "REG",
+                    "label": "Registered"
+                },
+                "registrationDate": "2023-10-02",
+                "paymentDate": "2023-10-02",
+                "expiryDate": "2024-10-01",
+                "awardDate": "2023-10-10"
+            },
+            {
+                "name": {
+                    "code": "GK",
+                    "label": "Green Key"
+                },
+                "status": {
+                    "code": "REG",
+                    "label": "Registered"
+                },
+                "registrationDate": "2023-12-29",
+                "paymentDate": "2023-12-29",
+                "expiryDate": "2023-12-29",
+                "awardDate": "2023-12-29"
+            }
+        ]
+    },
+    "amenity": {
+        "free": [
+            "air_conditioning",
+            "baby_sitting",
+            "bar",
+            "breakfast",
+            "child_facilities",
+            "coffee_machine",
+            "fitness",
+            "golf",
+            "iron",
+            "meeting_rooms",
+            "non_smoking",
+            "privative_bathroom",
+            "restaurant",
+            "spa",
+            "tea_machine",
+            "tennis",
+            "wheelchair_access",
+            "wifi",
+            "eco_certified",
+            "sauna",
+            "laundry"
+        ],
+        "paying": [
+            "pet",
+            "parking"
+        ]
+    }
+}
+```

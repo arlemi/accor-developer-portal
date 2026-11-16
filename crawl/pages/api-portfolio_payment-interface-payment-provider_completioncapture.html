@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="This service can be used by the Payment Connector to initiate a Completion/Capture to the Payment Terminals Provider only via an online channel. COMPATIBILITY Type Compatibility Card present (CP) No Card not present (CNP) Yes REQUEST" />
+<link rel="canonical" href="https://developer.accor.com/api-portfolio/payment-interface-payment-provider/completioncapture" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/api-portfolio/payment-interface-payment-provider/completioncapture" />
+
+    <title>Completion/Capture | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_G40Y5r_C9_PSgoaSgbI2FqoxOQIeQKQo4LU_H_HSKWk.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+
+    
+  </head>
+  <body class="path-node page-node-type-api-basic-page">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--hero has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/accorblue.jpeg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-apiheaderblock" class="block block--api-header-block">
+  
+    
+      
+  <div >
+      <h1 class="h1--page-title">Payment interface (Payment Provider)
+  </h1>
+          
+  <ul class="tags">
+                      <li>
+        <span class="tag tag--payment">
+          <a href="/api-portfolio?f%5B0%5D=api_category%3A54" rel="nofollow">Payment</a>
+        </span>
+      </li>
+      </ul>
+
+            
+            <div class="has-button has-list field field--field-api-header-content field--label-hidden field__item"><p>Connect your Payment Terminals Platform to our Payment connector.</p>
+</div>
+      
+      </div>
+
+  </div>
+<div id="block-api-status-block--2" class="block block--api-status-block">
+  
+    
+      
+
+
+
+<div  class="api-reference-status">
+  <div class="state__wrapper">
+        <div class="state__element state--version">
+      <h5 class="text--light text--lead state__element--title">Version</h5>
+      <span>
+        1.0.5
+      </span>
+    </div>
+    <div class="state__element state--lifecycle">
+      <h5 class="text--light text--lead state__element--title">Status</h5>
+      
+            <div class="field field--field-status-tag field--label-hidden field__item">Live</div>
+      
+    </div>
+    <div class="state__element state--status">
+      <h5 class="text--light text--lead state__element--title">Incident</h5>
+              <div class="state__element--content">
+          <span class="health-check-icons--no-incident"></span>
+          No incident
+        </div>
+          </div>
+  </div>
+  </div>
+
+<div class="subscribe-button-wrapper">
+  <div class="switcher__wrapper">
+    <p>Subscribe to API updates</p>
+    <label class="switch">
+              <input  class="subscribe-button" type="checkbox" data-nid=49>
+            <span class="slider"></span>
+    </label>
+    <span class="response-tooltip hidden"></span>
+  </div>
+      <button class="read-more">Learn more and manage your API subscriptions (login required)</button>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+              <section class="zg-page-header__second region region--header-second">
+      <div class="container">
+        <div id="block-apitabblock" class="block block--api-tab-block">
+  
+    
+      
+  <nav  class="tab-navigation" role="navigation" aria-label="Tabs">
+    <h2 class="visually-hidden">API navigation tabs</h2>
+    <ul class="tabs--secondary tabs">
+              <li><a href="/api-portfolio/payment-interface-payment-provider/api-description">API Description</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/105">Swagger</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/payment" hreflang="en">Payment</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/preauthorization" hreflang="en">Preauthorization</a></li>
+              <li class="is-active"><a href="/api-portfolio/payment-interface-payment-provider/completioncapture" hreflang="en">Completion/Capture</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/cancel" hreflang="en">Cancel</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/refund" hreflang="en">Refund</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/cardverification" hreflang="en">CardVerification</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/reconciliation" hreflang="en">Reconciliation</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/token" hreflang="en">Token</a></li>
+              <li><a href="/api-portfolio/payment-interface-payment-provider/how-use-it" hreflang="en">How to use it?</a></li>
+          </ul>
+  </nav>
+
+  </div>
+
+      </div>
+    </section>
+  
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container layout-content">
+                        
+<div  class="grid has-sidebar grid--tablet--2">
+      <div class="col--tablet--4 col--desktop--3">
+                  <aside class="region region--sidebar-first">
+    
+<nav role="navigation" aria-labelledby="block-ipnavigationinpagenavigationblock-menu" class="block--in-page-navigation" id="block-ipnavigationinpagenavigationblock">
+            
+  <h2 class="block-title visually-hidden" id="block-ipnavigationinpagenavigationblock-menu">IP Navigation: In-page navigation block</h2>
+  
+</nav>
+  </aside>
+
+          </div>
+    <div class="col--tablet--8 col--desktop--9">
+              <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="api-basic-page full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--body field--label-hidden field__item"><p>This service can be&nbsp;used by the <strong>Payment Connector</strong>&nbsp;to initiate a <strong>Completion/Capture</strong>&nbsp;to the&nbsp;<strong>Payment Terminals Provider</strong>&nbsp;only via an online channel.</p>
+<p>&nbsp;</p>
+<h4><strong>COMPATIBILITY</strong></h4>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th><strong>Type</strong></th>
+<th><strong>Compatibility</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card present (CP)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Card not present (CNP)</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4><strong>REQUEST</strong></h4>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th><strong>Type</strong></th>
+<th><strong>Endpoint</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td>/payment/v1/interface/terminalprovider/completion</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4><strong>PARAMETERS</strong></h4>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<td>
+<p class="MessageTable"><span><span><strong>Name</strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><span lang="EN-GB">Type</span></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><em><span lang="EN-GB">Description</span></em></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><em><span lang="EN-GB">CP mandatory</span></em></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><em><span lang="EN-GB">CNP mandatory</span></em></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><em><span lang="EN-GB">Example</span></em></strong></span></span></p>
+</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>MessageHeader</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>defined data structure </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Message header of the Sale to POI protocol message </span></span></span></span></span></span></span></p>
+<p class="Tableaudtail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; MessageClass</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Enum</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Class of the message </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Service</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; MessageCategory</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Enum</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Category of message. </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Payment</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; MessageType</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Enum</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Type of message of the Sale to POI protocol </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Request</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; ServiceID</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>TextString </span></span></span></span></span></span></span></p>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>{1,10} </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Identification of a message pair, which processes a transaction </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>H0449FO18082500002PAC</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; SaleID</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>TextString</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Identification of a Sale System or a Sale Terminal for the Sale to POI protocol </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>w-eu-h0416FLS1</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; POIID</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>TextString </span></span></span></span></span></span></span></p>
+<p class="Tableaudtail">&nbsp;</p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Identification of a POI System or a POI Terminal for the Sale to POI protocol </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>CAP</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>PaymentRequest</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>defined data structure </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Content of the Payment Request message </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; SaleData</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>defined data structure</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Data related to the Sale System. </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>OperatorID</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>TextString </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Identification of the Cashier or Operator </span></span></span></span></span></span></span></p>
+<p class="Tableaudtail">Allow to identify the origin of the transaction in the provider extranet</p>
+</td>
+<td>
+<p class="Default">&nbsp;</p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span><span>FOLS</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>SaleTransactionID</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Unique identification of a Sale transaction </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TransactionID</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>TextString </span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Unique identification of a transaction </span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span><span lang="EN-GB"><span>770221118431</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>TimeStamp</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>ISODateTime </span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Date and time of a transaction for the Sale System, the POI System or the Acquirer </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>"2019-07-09T23:18:00-05:00"</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SaleReferenceID</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="DE"><span>TextString</span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>ID provided in the field SaleReferenceID in the Pre authorisation response message</span></span></span></span></span></p>
+<p class="Default">&nbsp;</p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Rule : Mandatory if payment reservation or if CustomerOrder is present.</span></span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Identification of a Sale global transaction for a sequence of related POI transactions</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>770221118431</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span>&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>PaymentTransaction</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>defined data structure </span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Data related to the payment and loyalty transaction </span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AmountsReq</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Rule : Absent only if the maximum amount is unknown.</span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Various amounts related to the payment and loyalty request from the Sale System </span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currency</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>ISOCurrency3A </span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Currency of a monetary amount </span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>EUR</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; RequestedAmount</span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>SimpleAmountType </span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Amount requested by the Sale for the payment </span></span></span></span></span></p>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>If the amount do&nbsp;not the total amount of the pre-authorisation, then the rest of the amount should be released</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>80.00</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; PaymentData</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If one data element is present.</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Data related to the payment transaction.</span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default">&nbsp;</p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="DE"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>PaymentType</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Enum </span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: default Normal.</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Type of payment transaction.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Completion</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; PaymentInstrumentData</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>defined data structure </span></span></span></span></p>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If payment instrument data is read by the Sale System.</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Data related to the instrument of payment for the transaction</span></span><span lang="EN-GB">.</span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; PaymentInstrumentType</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Enum </span></span></span></span></p>
+</td>
+<td>
+<ul class="list">
+<li class="MessageDetail"><span><span><span lang="EN-GB"><span>"Token" – indicates that the current token number is used to initiate the transaction.</span></span></span></span></li>
+<li class="MessageDetail"><span><span><span lang="EN-GB"><span>"Card" indicates that the actual card number is used to initiate the transaction </span></span></span></span></li>
+</ul>
+<p class="MessageDetail">Only token will be send from the ACCOR API</p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span><span>Token</span></span></span></span></p>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>CardData</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>defined data structure </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If PaymentInstrumentType is "Card"</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Information related to the payment card used for the transaction.”</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; EntryMode</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Enumeration </span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Entry mode of the payment instrument information </span></span></span></span></span></p>
+<ul class="list">
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"RFID" indicates that payment instrument information are taken from RFID</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"Keyed" indicates Manual key entry</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"Manual" indicates that reading of embossing or OCR of printed data either at time of transaction or after the event.</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"File" indicates account data on file</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"Scanned" indicates that scanned by a bar code reader.</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"MagStripe" indicates that magnetic stripe card reader.</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"ICC" indicates that contact ICC (asynchronous)</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"SynchronousICC" indicates that contact ICC (synchronous)</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"Tapped" indicates that contactless card reader Magnetic Stripe</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"Contactless" indicates that contactless card reader conform to ISO 14443</span></span></span></span></span></li>
+<li class="Default"><span><span><span><span lang="EN-GB"><span>"Mobile" indicates mobile phone.</span></span></span></span></span></li>
+</ul>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>File</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; SensitiveCardData</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>defined data structure </span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If structure non empty (could be CMS protected EnvelopedData)</span></span></span></span></p>
+<p class="MessageDetail">&nbsp;</p>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Sensitive information related to the payment card, entered or read by the Sale System </span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ExpiryDate</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>DigitString </span></span></span></span></span></p>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>{4,4} </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: if EntryMode is File, Keyed or Manual and data available on the card.</span></span></span></span></p>
+<p class="MessageDetail">&nbsp;</p>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>if EntryMode is File, Keyed or Manual and data available on the card</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>1224</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PAN</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>DigitString </span></span></span></span></span></p>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>if&nbsp; EntryMode &nbsp;is File, Keyed or Manual</span></span></span></span></p>
+<p class="MessageDetail">&nbsp;</p>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Should be populated by the token number</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageDetail"><span><span><span lang="EN-GB"><span>8766778345690119</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4><strong>RESPONSE</strong></h4>
+<table>
+<thead>
+<tr>
+<td>
+<p class="MessageTable"><span><span><strong>PaymentResponse Component</strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><span lang="EN-GB">Type</span></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><span lang="EN-GB">Description</span></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><em><span lang="EN-GB">CP mandatory</span></em></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><em><span lang="EN-GB">CNP mandatory</span></em></strong></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><strong><span lang="EN-GB">Example</span></strong></span></span></p>
+</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>MessageHeader</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>defined data structure </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Message header of the Sale to POI protocol message</span></span><span lang="EN-GB">.</span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; MessageClass</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Enum</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span><span lang="EN-GB"><span>Rule: Copy&nbsp; </span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Class of the message</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Service</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; MessageCategory</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Enum</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: Payment</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Category of message.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Payment</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; MessageType</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>Enum</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: Response</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Type of message of the Sale to POI protocol</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Response</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; ServiceID</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>TextString </span></span></span></span></span></span></span></p>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>{1,10} </span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: Copy</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Identification of a message pair, which processes a transaction</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span lang="EN-US"><span><span>H9732FO20101964276PAC</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; SaleID</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>TextString</span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: Copy</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Identification of a Sale System or a Sale Terminal for the Sale to POI protocol</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>w-eu-h0867FLS1</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; POIID</span></span></span></span></p>
+</td>
+<td>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span>TextString </span></span></span></span></span></span></span></p>
+<p class="Tableaudtail">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: Copy</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Identification of a POI System or a POI Terminal for the Sale to POI protocol</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>CNP: CAP</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>PaymentResponse</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure </span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Content of the Payment Response message </span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; Response</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Result of a message request processing. </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Result</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Enum</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Transaction Result </span></span></span></span></p>
+<ul class="list">
+<li class="MessageTable"><span><span><span lang="EN-GB"><span>Success</span></span></span></span></li>
+<li class="MessageTable"><span><span><span lang="EN-GB"><span>Failure</span></span></span></span></li>
+</ul>
+</td>
+<td>&nbsp;</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span><span>Success</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>ErrorCondition</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Enum</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>If the result is set to Failure then the condition should be part of the message.</span></span></span></span></span></p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>Transaction Result </span></span></span></span></span></span></p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>If Transaction Result = VOICE AUTHORISATION, set ErrorCondition =&nbsp; "Referral"</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable">N</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>DeviceOut</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AdditionnalResponse</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Processing Status, Nok Reason, Terminal Verification Results (TVR) and Transaction Status Information (TSI). </span></span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Set as TLV structure </span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg">N</p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; SaleData</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Data related to the Sale System.</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SaleTransactionID</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Rule: Copy</span></span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Unique identification of a Sale transaction</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TransactionID</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Unique identification of a transaction</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span lang="EN-US"><span>770229891123</span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TimeStamp</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>ISODateTime </span></span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Date and time of a transaction for the Sale System, the POI System or the Acquirer.</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>2020-07-09T09:18:00-05:00</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SaleReferenceID</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: Mandatory if payment reservation or if CustomerOrder is present.</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Identification of a Sale global transaction for a sequence of related POI transactions</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>770229891123</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; POIData</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Data related to the POI System.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; POITransactionID</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Unique identification of a POI transaction for a POI</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TransactionID</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Unique identification of a transaction</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Transaction Sequence Counter </span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Identification of the transaction for the POI</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span lang="EN-US"><span><span>84548739443</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TimeStamp</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>ISODateTime </span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span><span lang="EN-GB"><span>Date and time of a transaction for the Sale System, the POI System or the Acquirer.</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span><span lang="EN-GB"><span><span>Transaction Date Transaction Time</span></span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Local Date and Time of the POI</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span><span lang="EN-GB"><span>2020-07-09T09:18:00-05:00</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; PaymentResult</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If one data element is present.</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Data related to the result of a processed payment transaction.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PaymentType</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Enum</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Rule: Copy, default Normal </span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default">&nbsp;</p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Completion</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; PaymentInstrumentData</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If a payment instrument is analysed by the POI.</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Data related to the instrument of payment for the transaction.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; PaymentInstrumentType</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Enum</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Type of payment instrument.</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Values:</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>-Card</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>-Check</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>-Mobile</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>-StoredValue</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>-Cash</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Token</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CardData</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>defined data structure</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>Rule: If PaymentInstrumentType is "Card"</span></span></span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Information related to the payment card used for the transaction.</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; PaymentBrand</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>TextString</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>Rule: If card PAN is readable.</span></span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Type of payment card.</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>One digit identifier with the meaning below:</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>V - VISA</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>N - VISAElectron</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>P - VPAY</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>M - MasterCard</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>E - Maestro</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>A - Amex</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>V</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span><span>MaskedPAN</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>TextString</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>PAN masked </span></span></span></span></span></p>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>required for the card, instead of clear PAN </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>xxxxxxxxxxxx4121</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; EntryMode</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Enum</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Copy from request</span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Technology selected</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>File</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; SensitiveCardData</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>defined data structure</span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Sensitive information related to the payment card, entered or read by the Sale System </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ExpiryDate </span></span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>DigitString </span></span></span></span></span></p>
+<p class="Tableaudtail"><span><span><span><span><span lang="EN-GB"><span><span><span>{4,4} </span></span></span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Expiration Date </span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>If data available on the card </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>1222</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AmountsResp</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If Result is Success or Partial</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Various amounts related to the payment response from the POI System.</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currency</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>ISOCurrency3A </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: Mandatory for currency conversion.</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Currency of a monetary amount.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>EUR</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; AuthorizedAmount</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>SimpleAmountType </span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>The amount authorized by the Acquirer for the payment transaction.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>100.00</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CurrencyConversion</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>This field could be populated when a DCC transaction will be processed.</span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>If the customer currency is not the same as the hotel currency.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable">N</p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ConvertedAmount</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>AmountType</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Could be populated if CurrencyConversion is present</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable">N</p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; AmountValue</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>SimpleAmountType </span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Could be populated if ConvertedAmount is present</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable">N</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>110.00</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currency</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>ISOCurrency3A</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Could be populated if ConvertedAmount is present</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable">N</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>USD</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PaymentAcquirerData</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If card is analysed and data available</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Data related to the response from the payment Acquirer.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MerchantID</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Identification of the Merchant for the Acquirer</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>64022201</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AcquirerPOIID</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Identification of the POI for the payment Acquirer</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>54017810</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ApprovalCode</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Rule: If available</span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Code assigned to a transaction approval by the Acquirer.</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Y</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>936069</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; PaymentReceipt</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Rule : If Basic profile implementation with no printer on the POI. </span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>Number of occurrences will be controlled by terminal parameters. ECR must support 0, 1 or 2 occurrences of this tag.</span></span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>0 – No receipt will be printed</span></span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>1 – Only one receipt copy will be printed, type will be specified by DocumentQualifier</span></span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>2 – Two receipt copies to be printed, each type specified by DocumentQualifier.</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DocumentQualifier</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Enum</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Rule: SaleReceipt or CashierReceipt </span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Qualification of the document to print to the Cashier or the Customer.</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>Values:</span></span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>-CustomerReceipt (Client Copy)</span></span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>-CashierReceipt – (Merchant Copy)</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>MerchantReceipt</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; RequiredSignatureFlag</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Boolean</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Rule: default False</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Indicate that the <span>cardholder payment receipt</span> requires a physical signature by the Customer.</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>N</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span><span><span>False</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span lang="EN-GB"><span>OutputContent</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="Default"><span><span><span><span lang="EN-GB"><span>Content to display or print </span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; OutputFormat</span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span>Enum</span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>Rule : Text, XHTML </span></span></span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>Format of the content to display or print.</span></span></span></span></span></span></p>
+<p class="NotsupportedMsg">&nbsp;</p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span><span>Always set to “Text” - </span></span></span></span></span></span></span></p>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span><span>Always set to “Text” - </span></span></span></span></span></span></span></p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>The DisplayOutput is then an OutputText data structure.</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg">&nbsp;</p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="NotsupportedMsg"><span><span><span><span lang="EN-GB"><span><span>Text</span></span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; OutputText</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>defined data structure</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Content of text message to display or print.</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>At least one occurrence of this tag will be required when OutputFormat is set to “Text”. Each occurrence will be a formatted receipt line.</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Text</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>TextString</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Content of text message to display, print or play.</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>Formatted receipt line content to be printed. Character set will be Basic Latin.</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>MERCHANT RECEIPT</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; EndOfLineFlag</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span>Boolean</span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Text is at the end of a line.</span></span></span></span></span></p>
+<p class="MessageTable">&nbsp;</p>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span><span>Indicates if the characters of the displayed Text must be terminated by an end of line.</span></span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable">&nbsp;</p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>Y</span></span></span></span></span></p>
+</td>
+<td>
+<p class="MessageTable"><span><span><span lang="EN-GB"><span><span>true</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4 id="example-1"><strong>EXAMPLE 1</strong></h4>
+<p>This example show request/response for a card not present transaction.</p>
+<p><strong><u>Example of request :</u></strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span><span lang="EN-US"><span>{</span></span></span></span></span></span></p>
+<p><span><span><span><span><span lang="EN-US"><span>&nbsp; &nbsp; "SaleToPOIRequest": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; "MessageHeader": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MessageCategory": "Payment",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MessageClass": "Service",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MessageType": "Request",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "POIID": "CAP",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleID": "w-eu-h0416FLS1",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "ServiceID": "H9732FO20101964276PAC"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; "PaymentRequest": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentType": "Completion",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentInstrumentData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentInstrumentType": "Token",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "CardData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EntryMode": "File",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SensitiveCardData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "ExpiryDate": "1222",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PAN": "2879834888340043"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentTransaction": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "AmountsReq": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Currency": "EUR",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "RequestedAmount": "20.00"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "OperatorID": "FOLS",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleReferenceID": "770234303596",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleTransactionID": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "TimeStamp": "2020-10-19T15:05:38+02:00",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "TransactionID": "770234303596"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; }<br><br>
+			}</span></span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong><u>Example of response :</u></strong></p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span><span lang="EN-US"><span>{</span></span></span></span></span></span></p>
+<p><span><span><span><span><span lang="EN-US"><span>{<br><br>
+			&nbsp; &nbsp; "SaleToPOIResponse": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; "MessageHeader": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MessageCategory": "Payment",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MessageClass": "Service",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MessageType": "Response",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "POIID": "CAP",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleID": "w-eu-h0416FLS1",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "ServiceID": "H9732FO20101964276PAC"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; "PaymentResponse": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "POIData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "POITransactionID": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "TimeStamp": "2020-10-19T13:05:41",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "TransactionID": "84548739443"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentReceipt": [<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "DocumentQualifier": "CustomerReceipt",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "OutputContent": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "OutputFormat": "Text",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "OutputText": [<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "APOL MERCURE VALENCIENNES CENTRE"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; Musterstr. 01 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; Musterstadt 90111 &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;GERMANY &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "--------------------------------"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": ""<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "19.10.20 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 15:05"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;KUNDENBELEG &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "--------------------------------"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "TERMINAL: 54094619 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "HÄNDLER: 147777778 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "PAN: XXXXXXXXXXXX0043 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "KARTENTYP: Visa &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "BUCHUNG &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "MANUELLER EINTRAG &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "ENDGÜLTIGER BETRAG: &nbsp; &nbsp;20,00 EUR"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "REFERENZ: 770234303596 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "GENEHMIGUNGS-NR.: 042712 &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;(00) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; AUTORISIERUNG ERFOLGT &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " KEINE KARTENINH. VERIFIZIERUNG "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "BITTE FÜR IHRE UNTERLAG. AUFBEW."<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "RequiredSignatureFlag": ""<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "DocumentQualifier": "CashierReceipt",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "OutputContent": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "OutputFormat": "Text",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "OutputText": [<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "APOL MERCURE VALENCIENNES CENTRE"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; Musterstr. 01 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; Musterstadt 90111 &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;GERMANY &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "--------------------------------"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": ""<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "19.10.20 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 15:05"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;HÄNDLERBELEG &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "--------------------------------"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "TERMINAL: 54094619 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "HÄNDLER: 147777778 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "PAN: XXXXXXXXXXXX0043 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "KARTENTYP: Visa &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "BUCHUNG &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "MANUELLER EINTRAG &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "ENDGÜLTIGER BETRAG: &nbsp; &nbsp;20,00 EUR"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "REFERENZ: 770234303596 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "GENEHMIGUNGS-NR.: 042712 &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;(00) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " &nbsp; &nbsp; AUTORISIERUNG ERFOLGT &nbsp; &nbsp; &nbsp;"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": " KEINE KARTENINH. VERIFIZIERUNG "<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EndOfLineFlag": true,<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Text": "BITTE FÜR IHRE UNTERLAG. AUFBEW."<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "RequiredSignatureFlag": ""<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ],<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentResult": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "AmountsResp": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "AuthorizedAmount": "20.00",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Currency": "EUR"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentAcquirerData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "AcquirerPOIID": "54094619",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "ApprovalCode": "042712",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MerchantID": "147777778"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentInstrumentData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "CardData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "EntryMode": "File",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "MaskedPAN": "XXXXXXXXXXXX0043",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentBrand": "V"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentInstrumentType": "Token"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "PaymentType": "Completion"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Response": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "Result": "Success"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleData": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleReferenceID": "770234303596",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "SaleTransactionID": {<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "TimeStamp": "2020-10-19T15:05:38+02:00",<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "TransactionID": "770234303596"<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+			&nbsp; &nbsp; }<br><br>
+			}</span></span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<ul class="list">
+</ul>
+</div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+      </div>
+  </div>
+              </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/174","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ip_navigation":{"dom_element":"main .block--system-main-block h4","top_offset":-165},"ajaxTrustedUrl":{"\/search\/node":true},"api_reference_version":{"options":{"49":"1.0.5"},"current_node":"174"},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_LCuqyF4wStC-2hMiCejRvDbX7giSmL9rgkgG1qsCz5k.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_L-tR4BP8S2zSHk02GIIXjFNmU3sD8OWx6AvWzLjuGu8.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+
+  </body>
+</html>

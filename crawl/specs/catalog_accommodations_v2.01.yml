@@ -1,0 +1,454 @@
+openapi: 3.0.0
+x-project-id: content-catalog-hotels-accommodations
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  title: Accommodations
+  description: Retrieve all the information you need about the accommodations in Accor properties.
+  version: 1.0.8
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+tags:
+  - name: products accommodations
+paths:
+  '/catalog/v1/hotels/{id}/products/accommodations':
+    get:
+      tags:
+        - products accommodations
+      description: Get product accommodation by hotel code
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Hotel unique identifier also named hotel code at Accor
+          schema:
+            type: string
+        - name: id
+          in: query
+          description: 'A comma-separated list of accommodation IDs ex: QED,KGB'
+          required: false
+          schema:
+            type: string
+        - name: allDistributionChannels
+          in: query
+          description: '
+          A query parameter that forces all types of accommodations to be shown
+          
+          ##### by default (when no param is specified) or when param is equal ==False, only accommodations that were meant to be distributed on all.com are shown.
+          
+          ##### Use this param to show Resaweb accommodations on top of ALL
+          
+          '
+          required: false
+          schema:
+            type: boolean
+        - in: header
+          name: Accept-Language
+          schema:
+            type: string
+            default: en
+        - name: clientId
+          in: header
+          description: clientId
+          required: false
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Returns rooms
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductsAccommodationsDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal error
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: []
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    ProductsAccommodationsDto:
+      type: object
+      properties:
+        accommodations:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccommodationDto'
+        description:
+          type: string
+      required:
+        - accommodations
+    AccommodationDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Hotel unique identifier also named hotel code at Accor
+        pmsCode:
+          type: string
+          description: Hotel code in hotel's PMS
+        rank:
+          type: integer
+        label:
+          type: string
+        shortLabel:
+          type: string
+        title:
+          type: string
+          description: Room's title
+        features:
+          type: string
+          description: Room's descriptive features
+        description:
+          type: string
+        composite:
+          type: boolean
+        extendedStay:
+          type: boolean
+        classification:
+          $ref: '#/components/schemas/ClassificationDto'
+        b2b:
+          $ref: '#/components/schemas/B2b'
+        roomClass:
+          $ref: '#/components/schemas/RoomClass'
+        inventoryCount:
+          type: number
+          format: float
+        floorSpace:
+          deprecated: true
+          description: deprecated use surface instead
+          $ref: '#/components/schemas/MinMaxDto'
+        surface:
+          description: Accommodation surface in meter and feet
+          $ref: '#/components/schemas/SurfaceDto'
+        configuration:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationDto'
+        amenities:
+          $ref: '#/components/schemas/AmenitiesDto'
+        topAmenities:
+          type: array
+          items:
+            type: string
+        upsells:
+          type: array
+          items:
+            type: string
+        smokingRoom:
+          type: boolean
+          example: true
+          description: A flag to describe if smooking is allowed in the accommodation
+        medias:
+          $ref: '#/components/schemas/MediasDto'
+      required:
+        - configuration
+    ClassificationDto:
+      type: object
+      properties:
+        type:
+          type: string
+        standard:
+          type: string
+        group:
+          type: string
+    B2b:
+      type: object
+      description: B2B descriptive section
+      properties:
+        category:
+          type: object
+          description: B2B category of the room/accommodation
+          properties:
+            code:
+              type: string
+              description : Category code of the room
+              example : STND
+            label:
+              type: string
+              description: Category label of the room
+              example: Standard
+    RoomClass:
+      type: object
+      description: room class of the accommodation
+      properties:
+        code:
+          type: string
+          description: Room class code
+          example: 'STE'
+    ConfigurationDto:
+      type: object
+      properties:
+        beddings:
+          type: object
+          properties:
+            singleBed:
+              type: integer
+            doubleBed:
+              type: integer
+            availableSpaceForBabyCot:
+              type: boolean
+              description : Flag to indicate if the room has available space for a baby cot
+            extra:
+              type: object
+              properties:
+                childBed:
+                  type: boolean
+                adultBed:
+                  type: boolean
+                crib:
+                  type: boolean
+            details:
+              type: array
+              items:
+                $ref: '#/components/schemas/DetailsDto'
+          required:
+            - details
+        maxOccupancy:
+          type: object
+          properties:
+            pax:
+              type: integer
+            adult:
+              type: integer
+            children:
+              type: integer
+            maxChildAge:
+              type: integer
+            guest:
+              type: integer
+            baby:
+              type: integer
+        situation:
+          type: object
+          properties:
+            accessibility:
+              type: boolean
+            availableFloors:
+              description: Information related to the floors in which the accommodations are available
+              type: array
+              items:
+                  type: object
+                  properties:
+                    code:
+                      type: string
+                      description: code of the type of floor
+                      example: LOW_FLOOR
+                    label:
+                      type: string
+                      description: label of the type of floor
+                      example: Low floor
+            views:
+              type: array
+              items:
+                type: string
+        assets:
+          type: array
+          items:
+            type: string
+      required:
+        - assets
+    DetailsDto:
+      type: object
+      properties:
+        type:
+          type: string
+        quantity:
+          type: integer
+    AmenitiesDto:
+      type: array
+      items:
+        $ref: '#/components/schemas/AmenitiesCategoryDto'
+    AmenitiesCategoryDto:
+      type: object
+      properties:
+        name:
+          type: string
+          enum:
+            - SERVICE_AND_EQUIPMENT
+            - MEDIA_AND_TECHNOLOGY
+            - BATHROOM
+            - FOOD_AND_BEVERAGE
+        amenities:
+          type: array
+          items:
+            $ref: '#/components/schemas/AmenityDto'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilitiesGroupDto'
+        label:
+          type: string
+        setup:
+          $ref: '#/components/schemas/setup'
+    MediaAndTechnologyDto:
+      allOf:
+        - $ref: '#/components/schemas/AmenitiesCategoryDto'
+        - type: object
+          properties:
+            informationTv:
+              $ref: '#/components/schemas/InformationTvDto'
+    InformationTvDto:
+      type: object
+      properties:
+        minimumSize:
+          $ref: '#/components/schemas/AmenityDto'
+        technologies:
+          type: array
+          items:
+            $ref: '#/components/schemas/AmenityDto'
+
+    FacilitiesGroupDto:
+      type: object
+      properties:
+        name:
+          type: string
+        label:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityDto'
+    AmenityDto:
+      type: object
+      properties:
+        code:
+          type: string
+        value:
+          type: string
+    FacilityDto:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        paying:
+          type: boolean
+    MediasDto:
+      type: object
+      properties:
+        total:
+          type: integer
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/PhotosDto'
+      required:
+        - photos
+    PhotosDto:
+      type: object
+      properties:
+        1024x768:
+          type: string
+        346x260:
+          type: string
+        120x90:
+          type: string
+    MinMaxDto:
+      type: object
+      properties:
+        value:
+          type: integer
+        unit:
+          type: string
+    setup:
+      type: array
+      description: Description of the setup of the amenity. For now, only bathroom setup is available.It shows if a bathroom or a shower is available in the accommodations.
+      items:
+        type:
+          object
+        properties:
+          code:
+            type: string
+            description: Code of the setup. For Bathroom, SHOWER or BATHUB if available in the room
+            example: SHOWER
+          label:
+            type: string
+            description: translated label
+            example: Douche
+          details:
+            type: array
+            description : Array detailing the specifities of each setup
+            items:
+              properties:
+                code:
+                  type: string
+                  example: SHOHYD
+                label:
+                  type: string
+                  example: Hydro-massage shower
+
+    SurfaceDto:
+      type: object
+      properties:
+        squareMeter:
+          type: integer
+        squareFeet:
+          type: integer
+    AmenitiesCategoryName:
+      type: string
+      enum:
+        - SERVICE_AND_EQUIPMENT
+        - MEDIA_AND_TECHNOLOGY
+        - BATHROOM
+        - FOOD_AND_BEVERAGE
+    ErrorListDto:
+      type: object
+      properties:
+        errors:
+          type: array
+          description: error
+          items:
+            $ref: '#/components/schemas/ErrorDto'
+    ErrorDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The code of the error
+        field:
+          type: string
+          description: The field of the error
+        message:
+          type: string
+          description: The error message

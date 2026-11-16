@@ -1,0 +1,342 @@
+---
+title: "How to use it"
+---
+
+## How to use it?
+
+#### HTTP Methods
+
+The API is accessible only through the Https protocol and only accepts **HTTP GET** requests.  
+  
+**It's made to retrieve information only** – and not to modify it in any way.
+
+UAT base URL:   
+  
+"[https://rec-api.accor.com/catalog/v1](https://rec-api.accor.com/catalog/v1)"  
+  
+PRO base URL:   
+  
+"[https://api.accor.com/catalog/](https://api.accor.com/catalog/)"
+
+UAT Example: "[https://rec-api.accor.com/catalog/v1/hotels/0911/facilities](https://rec-api.accor.com/catalog/v1/hotels/0911/facilities)"
+
+#### **HTTP Response codes**
+
+We use conventional HTTP response codes to indicate the success or failure of an API request.
+
+- *Codes in the **2xx** range indicate success.*
+- *Codes in the **4xx** range indicate an error.*
+- *Codes in the **5xx** range indicate an server error.*
+
+Some **4xx** errors that could be handled programmatically include an error code that briefly explains the error reported.
+
+#### Squiggly Filter
+
+Our API supports Squiggly, the Squiggly Filter is a Jackson JSON PropertyFilter, which selects properties of an object/list/map using a subset of the Facebook Graph API filtering syntax.
+
+The easiest way to use this feature is to filter fields on the querystring like so:
+
+- ?fields=type,formats.format
+
+Doc: [https://github.com/bohnman/squiggly](https://github.com/bohnman/squiggly)
+
+#### HTTP ACCEPT-LANGUAGE
+
+Our API supports, with certain qualifications, the ability to specify languages as part of an HTTP request, using the **ACCEPT-LANGUAGE HTTP header**. The REFERENTIAL API honors this header where possible, selecting a language from the ACCEPT-LANGUAGE header and returning messages in that language.
+
+When the ACCEPT-LANGUAGE header contains no language or a language that the API can't support, messages are returned in a default language, in this case it will be English.
+
+## Example
+
+#### Using CATALOG Facilities
+
+This service will provide you with all the information available for all the accommodations of a specific hotel. You can find the labels of the codes used in this service in the ACCOR REFERENTIAL API. The link node will provide you with differents details facilities available.
+
+"[https://rec-api.accor.com/catalog/v1/hotels/](https://rec-api.accor.com/catalog/v1/hotels/)\{\{HotelID\}\}/facilities"
+
+```json
+{
+    "bars": [
+        {
+            "name": "GA KingsX BAR",
+            "photos": [
+                {
+                    "format": "3000x2250",
+                    "url": "https://www.ahstatic.com/photos/5309_bab001_00_p_3000x2250.jpg"
+                }
+            ],
+            "description": "Designed to suit all moods, the GA KingsX Bar welcomes you all day long!",
+            "code": "B001"
+        }
+    ],
+    "caterings": [
+        {
+            "name": "GA KingsX",
+            "photos": [
+                {
+                    "format": "3000x2250",
+                    "url": "https://www.ahstatic.com/photos/5309_rsr001_00_p_3000x2250.jpg"
+                }
+            ],
+            "description": "GA KingsX combines both glamour culture and the contemporary modern era mixed with London's vibrant feel. Offering a creative twist of Modern European and British Food, this is all topped off with an attractive cocktail list and 50 Tastes of Gin.",
+            "code": "R001"
+        }
+    ],
+    "breakfasts": [
+        {
+            "name": "Breakfast",
+            "photos": [],
+            "description": "Because great days always start with a good breakfast. For your health and safety, we have adapted our breakfast offering to the current situation, you can now enjoy a take away breakfast. "
+        },
+        {
+            "name": "Breakfast",
+            "photos": [],
+            "description": "Because great days always start with a good breakfast. For your health and safety, we have adapted our breakfast offering to the current situation, you can now enjoy a take away breakfast. "
+        }
+    ],
+    "pools": [],
+    "fitnessCenters": [
+        {
+            "name": "FIT Lounge",
+            "photos": []
+        }
+    ],
+    "spas": [
+        {
+            "photos": [],
+            "description": "Pool"
+        }
+    ],
+    "meetingRooms": [
+        {
+            "name": "REGENTS PARK 3",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the first floor and it is equipped with airconditioning, internet access (broadband and WiFi), telephones, screen and coat rail. The room is accessible for disabled guests and there is an accessible toilet on the same floor."
+        },
+        {
+            "name": "REGENTS PARK 4",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the first floor and it is equipped with airconditioning, internet access (broadband and WiFi), telephones, screen and wardrobe. The room is accessible for disabled guests and there is an accessible toilet on the same floor."
+        },
+        {
+            "name": "REGENTS PARK 5",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the first floor and it is equipped with airconditioning, internet access (broadband and WiFi), telephones, screen and wardrobe. The room is accessible for disabled guests and there is an accessible toilet on the same floor."
+        },
+        {
+            "name": "REGENTS PARK 6",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the first floor and is equipped with airconditioning, internet access (broadband and WiFi), telephones, screen and wardrobe. The room is accessible for disabled guests and there is an accessible toilet on the same floor."
+        },
+        {
+            "name": "REGENTS PARK 7",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the first floor and is equipped with airconditioning, internet access (broadband and WiFi), telephones, screen and wardrobe. The room is accessible for disabled guests and there is an accessible toilet on the same floor."
+        },
+        {
+            "name": "SHAW THEATRE",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "The Shaw Theatre is a modern tiered 446 seat-auditorium. The theatre is equipped with airconditioning, cloak room, 3 dressing rooms, showers, lockers, control room and adjustable sound systems."
+        },
+        {
+            "name": "BUSINESS PLAYGROUND",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "Unique conference room with stunning views of London from the 15th floor. The room is equipped with airconditioning, internet access (broadband and WiFi), telephone line, screen, coat rail and a separate WC."
+        },
+        {
+            "name": "Nobel Suite",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "350 sqm of contemporary, flexible event space.  200 cabaret style or 350 theatre style.  3 way split with dividing walls - 2 sound proof rooms for 90 cabaret . Versatile staging and set options. Ground floor location with loading access."
+        },
+        {
+            "name": "HYDE PARK 1",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "Located on the lower ground floor of the hotel and newly refurbished including a 60 inch plasma screen."
+        },
+        {
+            "name": "HYDE PARK 2",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "The room is located on the lower ground floor and is equipped with airconditioning, telephone, internet access (broadband and WiFi), projection screen and a wardrobe."
+        },
+        {
+            "name": "HYDE PARK 3",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "The room is located on the lower ground floor and is equipped with airconditioning, telephone, internet access (broadband and WiFi), projection screen and a wardrobe."
+        },
+        {
+            "name": "HYDE PARK 4",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "The room is located on the lower ground floor and is equipped with airconditioning, telephone, internet access (broadband and WiFi), projection screen and a wardrobe."
+        },
+        {
+            "name": "HYDE PARK 5",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "The room is located on the lower ground floor and is equipped with airconditioning, telephone, internet access (broadband and WiFi), projection screen and a wardrobe."
+        },
+        {
+            "name": "HYDE PARK 6",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "The room is located on the lower ground floor and is equipped with airconditioning, telephone, internet access (broadband and WiFi), projection screen and a wardrobe."
+        },
+        {
+            "name": "HYDE PARK 7",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "The room is located on the lower ground floor and is equipped with airconditioning, telephone, internet access (broadband and WiFi), projection screen and a wardrobe."
+        },
+        {
+            "name": "NOBEL SUITE 1",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the ground floor and benefits from its own entrance. The room forms half of the Nobel Suite and is  equipped with airconditioning, internet access (broadband and WiFi), telephones and screen. Fully accessible for disabled guests."
+        },
+        {
+            "name": "NOBEL SUITE 2",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the ground floor and benefits from its own entrance. The room forms half of the Nobel Suite and is  equipped with airconditioning, internet access (broadband and WiFi), telephones and screen. Fully accessible for disabled guests."
+        },
+        {
+            "name": "REGENTS PARK 2",
+            "photos": [
+                {
+                    "format": "751x371",
+                    "url": "https://www.ahstatic.com/photos/gpul_sm_00_p_751x371.jpg"
+                }
+            ],
+            "description": "This room is located on the first floor and is our executive boardroom. The décor is modern  and contemporary and the room is well equipped with 12 leather chairs, airconditioning, internet access (broadband and WiFi), coat rail and drop down screen."
+        }
+    ],
+    "links": [
+        {
+            "method": "GET",
+            "rel": "bar-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/bars"
+        },
+        {
+            "method": "GET",
+            "rel": "catering-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/caterings"
+        },
+        {
+            "method": "GET",
+            "rel": "breakfast-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/breakfasts"
+        },
+        {
+            "method": "GET",
+            "rel": "pool-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/pools"
+        },
+        {
+            "method": "GET",
+            "rel": "fitness-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/fitness-centers"
+        },
+        {
+            "method": "GET",
+            "rel": "spa-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/spas"
+        },
+        {
+            "method": "GET",
+            "rel": "meeting-room-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/meeting-rooms"
+        },
+        {
+            "method": "GET",
+            "rel": "weddings-details",
+            "href": "http://secure.accorhotels.ws/web/catalog/v1/hotels/5309/facilities/details/wedding"
+        }
+    ],
+    "weddings": [
+        {
+            "name": "",
+            "photos": [],
+            "description": "Witness memorable, vibrant and stylish moments at the Pullman London St. Pancras by hiring a private function room. Exclusive style combined with flexible and contemporary facilities set the foundations for the success of your event."
+        }
+    ]
+}
+```

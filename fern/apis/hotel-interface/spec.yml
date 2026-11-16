@@ -1,0 +1,566 @@
+################################################################################
+#                              OPEN API version                                #
+################################################################################
+# Find the full OpenAPI reference at:
+# https://github.com/OAI/OpenAPI-Specification
+openapi: 3.0.3
+################################################################################
+#                              Project ID                                #
+################################################################################
+
+# This is a unique identifier to be used for all the versions of a same API
+x-project-id: hotel-interface
+
+################################################################################
+#                              API Information                                 #
+################################################################################
+
+# This is your document metadata.
+info:
+  title: Hotel Interface
+  description: "Send/Retrieve data to/from hotel tools : PMS, POS,..."
+  version: 1.0.1
+  contact:
+    name: API Support
+    url: https://developer.accor.com/contact
+    email: accor.openapi.support@accor.com
+
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+# Servers where this API is hosted
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+    
+################################################################################
+#          Security applied on all services                                    #
+################################################################################
+# ApiKeyAuth
+# bearerAuth
+security:
+  - ApiKeyAuth: []
+
+################################################################################
+#                        Path of your service                                  #
+################################################################################
+# Describe your paths here
+paths:
+  /hotel-interface/v1/pms-systems/hotels/{hotelCode}/opera-htng:
+    post:
+      tags:
+        - pms-systems-htng
+      summary: Push information to pms-systems htng
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+  /hotel-interface/v1/pms-systems/hotels/{hotelCode}/opera-htng/extended:
+    post:
+      tags:
+        - pms-system-htng-extended
+      summary: Push information to pms-systems htng
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+  /hotel-interface/v1/pms-systems/hotels/{hotelCode}/opera-oxi:
+    get:
+      tags:
+        - pms-systems-oxi
+      summary: Get information from pms-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      tags:
+        - pms-systems-oxi
+      summary: Push information to pms-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+  /hotel-interface/v1/pms-systems/hotels/{hotelCode}/opera-ows:
+    get:
+      tags:
+        - pms-systems-ows
+      summary: Get information from pms-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'         
+    post:
+      tags:
+        - pms-systems-ows
+      summary: Push information to pms-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+          
+          
+  /hotel-interface/v1/key-systems/hotels/{hotelCode}/assa-abloy:
+    get:
+      tags:
+        - key-systems - Assa Abloy
+      summary: Get information from key-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description:  Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      tags:
+        - key-systems - Assa Abloy
+      summary: Push information to key-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: clientid of the partner (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500' 
+    delete:
+      tags:
+        - key-systems - Assa Abloy
+      summary: Delete information from key-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : 9615
+        required : true
+        schema:
+          type: string
+          default: UNKNOWN
+      - name: clientid2
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'          
+  /hotel-interface/v1/key-systems/hotels/{hotelCode}/dormakaba:
+    get:
+      tags:
+        - key-systems - Dormakaba
+      summary: Get information from key-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description:  Your partner clientid (provided by Accor)
+        example : a7x4
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : staymyway
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      tags:
+        - key-systems - Dormakaba
+      summary: Push information to key-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your partner clientid (provided by Accor)
+        example : a7x4
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: clientid of the partner (provided by Accor)
+        example : staymyway
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+# pos-systems
+  /hotel-interface/v1/pos-systems/hotel/{hotelCode}/simphony:
+    post:
+      tags:
+        - pos-systems
+      summary: Push information to pos-systems
+      parameters:
+      - name: hotelCode
+        in: path
+        description: Your hotel code
+        example : 9615
+        required : true
+        schema:
+          type: string
+      - name: clientid
+        in: header
+        description: Your partner clientid (provided by Accor)
+        example : clientid
+        required : true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '405':
+          $ref: '#/components/responses/405'
+        '500':
+          $ref: '#/components/responses/500'
+   
+components:
+  headers:
+    traceIdHeader:
+      description:  End to end correlationID in uuid format. May be included in request, will be provided in response.
+      schema:
+        type: string
+        example: 4f43b076-7dc2-4b83-a21b-057fcf74ec5f
+  parameters:
+    traceIdParam:
+      name: X-TraceId
+      in: header
+      description: End to end correlationID in uuid format. May be included in request, will be provided in response.
+      schema:
+        type: string
+        example: 4f43b076-7dc2-4b83-a21b-057fcf74ec5f
+  responses:
+    '400':
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+      headers:
+        X-TraceId:
+          $ref: '#/components/headers/traceIdHeader'
+    '401':
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+      headers:
+        X-TraceId:
+          $ref: '#/components/headers/traceIdHeader'
+    '403':
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+      headers:
+        X-TraceId:
+          $ref: '#/components/headers/traceIdHeader'
+    '404':
+      description: Resource Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+      headers:
+        X-TraceId:
+          $ref: '#/components/headers/traceIdHeader'
+    '405':
+      description: Method Not Allowed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+      headers:
+        X-TraceId:
+          $ref: '#/components/headers/traceIdHeader'
+    '500':
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GenericError'
+      headers:
+        X-TraceId:
+          $ref: '#/components/headers/traceIdHeader'
+
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  # Schemas is a map of names to Schema hotelCodes
+  schemas:
+    GenericError:
+      type: object
+      properties:
+        title:
+          description: Short description
+          type: string
+        status:
+          description: Technical code that can be used for logical processing
+          type: string
+        detail:
+          description: Human readable error message
+          type: string
+        requestId:
+          description: TraceId (correlationId of the request)
+          type: string

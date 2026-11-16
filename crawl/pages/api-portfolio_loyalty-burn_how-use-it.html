@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<link rel="canonical" href="https://developer.accor.com/api-portfolio/loyalty-burn/how-use-it" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/api-portfolio/loyalty-burn/how-use-it" />
+
+    <title>How to use it? | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_RNVsRQvMniJh0PeQZtXk-PyGzR6A62u3BY57nsJ_at8.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljNEOwyAIRX_I1k8yVFHJLBiwy7qvX9OHrtkebsI9B4AYRX0WHlOGiObgBKXJAm2ysTfi4uIDEw3RcNpEwv6a5qzHNXJyqYc3qoSi8KSx37_-KorC__ReAuRML1ep1HZkhF67X4HYdVA4lno1n3Tr0OYvmTfu29LIKiZnuw1c_QKGHwXhWwU" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljNEOwyAIRX_I1k8yVFHJLBiwy7qvX9OHrtkebsI9B4AYRX0WHlOGiObgBKXJAm2ysTfi4uIDEw3RcNpEwv6a5qzHNXJyqYc3qoSi8KSx37_-KorC__ReAuRML1ep1HZkhF67X4HYdVA4lno1n3Tr0OYvmTfu29LIKiZnuw1c_QKGHwXhWwU" />
+
+    
+  </head>
+  <body class="path-node page-node-type-api-page-builder">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--hero has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/accorblue.jpeg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-apiheaderblock" class="block block--api-header-block">
+  
+    
+      
+  <div >
+      <h1 class="h1--page-title">Loyalty Burn
+  </h1>
+          
+  <ul class="tags">
+                      <li>
+        <span class="tag tag--loyalty">
+          <a href="/api-portfolio?f%5B0%5D=api_category%3A241" rel="nofollow">Loyalty</a>
+        </span>
+      </li>
+      </ul>
+
+            
+            <div class="has-button has-list field field--field-api-header-content field--label-hidden field__item"><p>Use Accor Loyalty Points for payment on Partner platform.</p>
+</div>
+      
+      </div>
+
+  </div>
+<div id="block-api-status-block--2" class="block block--api-status-block">
+  
+    
+      
+
+
+
+<div  class="api-reference-status">
+  <div class="state__wrapper">
+        <div class="state__element state--version">
+      <h5 class="text--light text--lead state__element--title">Version</h5>
+      <span>
+        1.3.3
+      </span>
+    </div>
+    <div class="state__element state--lifecycle">
+      <h5 class="text--light text--lead state__element--title">Status</h5>
+      
+            <div class="field field--field-status-tag field--label-hidden field__item">Live</div>
+      
+    </div>
+    <div class="state__element state--status">
+      <h5 class="text--light text--lead state__element--title">Incident</h5>
+              <div class="state__element--content">
+          <span class="health-check-icons--no-incident"></span>
+          No incident
+        </div>
+          </div>
+  </div>
+  </div>
+
+<div class="subscribe-button-wrapper">
+  <div class="switcher__wrapper">
+    <p>Subscribe to API updates</p>
+    <label class="switch">
+              <input  class="subscribe-button" type="checkbox" data-nid=93>
+            <span class="slider"></span>
+    </label>
+    <span class="response-tooltip hidden"></span>
+  </div>
+      <button class="read-more">Learn more and manage your API subscriptions (login required)</button>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+              <section class="zg-page-header__second region region--header-second">
+      <div class="container">
+        <div id="block-apitabblock" class="block block--api-tab-block">
+  
+    
+      
+  <nav  class="tab-navigation" role="navigation" aria-label="Tabs">
+    <h2 class="visually-hidden">API navigation tabs</h2>
+    <ul class="tabs--secondary tabs">
+              <li><a href="/api-portfolio/loyalty-burn/api-description">API Description</a></li>
+              <li><a href="/api-portfolio/loyalty-burn/133">Swagger</a></li>
+              <li class="is-active"><a href="/api-portfolio/loyalty-burn/how-use-it" hreflang="en">How to use it?</a></li>
+              <li><a href="/api-portfolio/loyalty-burn/changelog" hreflang="en">Changelog</a></li>
+          </ul>
+  </nav>
+
+  </div>
+
+      </div>
+    </section>
+  
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container-fluid layout-content">
+                        <div class="no-sidebar">
+          <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="api-page-builder full">
+
+  
+    
+
+  
+  <div class="content">
+    
+      <div class="page-builder__elements">
+              <div class="page-builder__element">  <div class="container">
+    
+  <h2 class="h1 h1--section">How to use it?</h2>
+
+    <div class="has-border has-left-border has-border-radius paragraph paragraph--grid" style="border-color: rgba(255,255,255,1);background-color: rgba(255,255,255,1);border-left-color: rgba(255,255,255,1);">
+              
+      <div class="grid grid--1 paragraph--grid__elements">
+              <div class="col--12 paragraph--grid__element">  <div class="container">
+    
+    <div class="has-border has-left-border has-border-radius paragraph paragraph--grid" style="border-color: rgba(255,255,255,1);background-color: rgba(255,255,255,1);border-left-color: rgba(255,255,255,1);">
+              
+      <div class="grid grid--1 paragraph--grid__elements">
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;</span>&nbsp;&nbsp;</p>
+<h1>Brand burn - conversion rate</h1>
+<p>The Conversion Rate service will convert euros into points to burn equivalent, you need to call the conversion rate service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/brand/conversionrate/{brandCode}</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_BRAND_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK example:</strong><br><strong>Input:&nbsp;</strong>brandCode=0700<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"burnRatio":</span> <span class="hljs-number">100</span>
+<span class="hljs-string">}</span></code></pre><hr>
+<hr>
+<p><strong>KO example:</strong><br><strong>Input:&nbsp;</strong>brandCode=03399<br><strong>Output:</strong></p>
+<pre><code class="language-apache hljs php">{
+    <span class="hljs-string">"errors"</span>: [
+        {
+            <span class="hljs-string">"code"</span>: <span class="hljs-string">"UNKNOWN_BRAND"</span>,
+            <span class="hljs-string">"message"</span>: <span class="hljs-string">"Rejected for unknown brand"</span>
+        }
+    ]
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p>&nbsp;</p>
+<h1>Brand burn - Burn Points</h1>
+<p>&nbsp;</p>
+<p>The Burn Points service will decalre the amount of points to be burnt for a client, you need to call the burn points service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/brand/burnpoints</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_BRAND_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request body:</strong></p>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"transactionInformation"</span>: {
+    <span class="hljs-string">"pmid"</span>: <span class="hljs-string">"1234567A"</span>,
+    <span class="hljs-string">"paidAmountInCurrency"</span>: <span class="hljs-number">250</span>,
+    <span class="hljs-string">"transactionId"</span>: <span class="hljs-string">"6546546546"</span>,
+    <span class="hljs-string">"transactionType"</span>: <span class="hljs-string">"FNB"</span>,
+    <span class="hljs-string">"transactionAmountOfPoints"</span>: <span class="hljs-number">4000</span>,
+    <span class="hljs-string">"transactionAmountInEuros"</span>: <span class="hljs-number">80</span>,
+    <span class="hljs-string">"transactionAmountInCurrency"</span>: <span class="hljs-number">69.2</span>,
+    <span class="hljs-string">"currencyID"</span>: <span class="hljs-string">"GBP"</span>
+  },
+  <span class="hljs-string">"trackingInformation"</span>: {
+    <span class="hljs-string">"channel"</span>: <span class="hljs-string">"WEB"</span>,
+    <span class="hljs-string">"origin"</span>: <span class="hljs-string">"ALL"</span>
+  },
+  <span class="hljs-string">"bookingInformation"</span>: {
+    <span class="hljs-string">"bookingNumber"</span>: <span class="hljs-string">"777546546546"</span>,
+    <span class="hljs-string">"tarsCode"</span>: <span class="hljs-string">"0382"</span>,
+    <span class="hljs-string">"dateIn"</span>: <span class="hljs-string">"2022-01-16"</span>,
+    <span class="hljs-string">"dateOut"</span>: <span class="hljs-string">"2022-01-16"</span>,
+    <span class="hljs-string">"refundable"</span>: <span class="hljs-keyword">true</span>,
+    <span class="hljs-string">"prepayment"</span>: <span class="hljs-keyword">true</span>
+  }
+}</code></pre><p><strong>&nbsp;Output:</strong></p>
+<pre><code class="language-json hljs php">{
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"burnPoints"</span>:&nbsp;<span class="hljs-string">"Burn&nbsp;points&nbsp;in&nbsp;progress"</span>
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p>&nbsp;</p>
+<h1>Brand burn - Release Points</h1>
+<p>Following a burn operation (via the brand burn points service) by the Accor group brand entities (Hotels, Spas, Restaurants, etc.), points are temporarily blocked while the burn request is processed. In the event of an error on the burn request, it is possible to unblock the blocked points by calling&nbsp;releasepoints service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/brand/releasepoints</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_BRAND_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request body:</strong></p>
+<pre><code class="language-json hljs php">{ 
+    <span class="hljs-string">"pmid"</span>: <span class="hljs-string">"1639710B"</span>,
+    <span class="hljs-string">"transactionId"</span> : <span class="hljs-string">"REC10000220"</span>
+}</code></pre><p><strong>&nbsp;Output:</strong></p>
+<pre><code class="language-json hljs php">{
+   <span class="hljs-string">"transactionId"</span>: <span class="hljs-string">"REC10000220"</span>,
+   <span class="hljs-string">"pointsReleased"</span>: <span class="hljs-number">1000</span>
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p>&nbsp;</p>
+<h1>Currency rate</h1>
+<p>The Conversion Rate service will convert the amount in currency to the Euro, you need to call the currency rate service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/currencyrate/</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output:</strong></p>
+<pre><code class="language-json hljs php">{
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"FJD"</span>:&nbsp;<span class="hljs-number">0.44004402</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MXN"</span>:&nbsp;<span class="hljs-number">0.05076013</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"STD"</span>:&nbsp;<span class="hljs-number">4.0674713E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SCR"</span>:&nbsp;<span class="hljs-number">0.07422362</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LVL"</span>:&nbsp;<span class="hljs-number">1.4295926</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CDF"</span>:&nbsp;<span class="hljs-number">5.093076E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BBD"</span>:&nbsp;<span class="hljs-number">0.51158744</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GTQ"</span>:&nbsp;<span class="hljs-number">0.1305466</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CLP"</span>:&nbsp;<span class="hljs-number">0.0010451177</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"UGX"</span>:&nbsp;<span class="hljs-number">2.689618E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"HNL"</span>:&nbsp;<span class="hljs-number">0.04149102</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ZAR"</span>:&nbsp;<span class="hljs-number">0.05583286</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TND"</span>:&nbsp;<span class="hljs-number">0.3135386</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SDD"</span>:&nbsp;<span class="hljs-number">0.0051103947</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BSD"</span>:&nbsp;<span class="hljs-number">1.0221814</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SLL"</span>:&nbsp;<span class="hljs-number">6.0663562E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SDG"</span>:&nbsp;<span class="hljs-number">0.018656716</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"IQD"</span>:&nbsp;<span class="hljs-number">7.008249E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CUP"</span>:&nbsp;<span class="hljs-number">0.04259089</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GMD"</span>:&nbsp;<span class="hljs-number">0.017412502</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TWD"</span>:&nbsp;<span class="hljs-number">0.03184267</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"RSD"</span>:&nbsp;<span class="hljs-number">0.008535337</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"DOP"</span>:&nbsp;<span class="hljs-number">0.019006709</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KMF"</span>:&nbsp;<span class="hljs-number">0.0020407331</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MYR"</span>:&nbsp;<span class="hljs-number">0.21553582</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"FKP"</span>:&nbsp;<span class="hljs-number">1.1483693</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"XOF"</span>:&nbsp;<span class="hljs-number">0.0015319332</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GEL"</span>:&nbsp;<span class="hljs-number">0.37373397</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"UYU"</span>:&nbsp;<span class="hljs-number">0.024804048</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MAD"</span>:&nbsp;<span class="hljs-number">0.09300509</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CVE"</span>:&nbsp;<span class="hljs-number">0.009076387</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TOP"</span>:&nbsp;<span class="hljs-number">0.42918456</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"PGK"</span>:&nbsp;<span class="hljs-number">0.2979649</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"OMR"</span>:&nbsp;<span class="hljs-number">2.6554782</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"AZN"</span>:&nbsp;<span class="hljs-number">0.60375535</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SEK"</span>:&nbsp;<span class="hljs-number">0.0910581</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KES"</span>:&nbsp;<span class="hljs-number">0.008440956</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BTN"</span>:&nbsp;<span class="hljs-number">0.012368737</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"UAH"</span>:&nbsp;<span class="hljs-number">0.027678903</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GNF"</span>:&nbsp;<span class="hljs-number">1.1928833E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MZN"</span>:&nbsp;<span class="hljs-number">0.016162923</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ERN"</span>:&nbsp;<span class="hljs-number">0.053571045</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SVC"</span>:&nbsp;<span class="hljs-number">0.11682379</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ARS"</span>:&nbsp;<span class="hljs-number">0.0066600298</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"QAR"</span>:&nbsp;<span class="hljs-number">0.28070176</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"IRR"</span>:&nbsp;<span class="hljs-number">2.4337414E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MRO"</span>:&nbsp;<span class="hljs-number">0.0027847397</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"UZS"</span>:&nbsp;<span class="hljs-number">9.172494E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"XPF"</span>:&nbsp;<span class="hljs-number">0.00838223</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"THB"</span>:&nbsp;<span class="hljs-number">0.026766594</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CNY"</span>:&nbsp;<span class="hljs-number">0.14112732</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BDT"</span>:&nbsp;<span class="hljs-number">0.010100602</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LYD"</span>:&nbsp;<span class="hljs-number">0.20359135</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BMD"</span>:&nbsp;<span class="hljs-number">1.0221814</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"PHP"</span>:&nbsp;<span class="hljs-number">0.017318416</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KWD"</span>:&nbsp;<span class="hljs-number">3.2905562</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"RUB"</span>:&nbsp;<span class="hljs-number">0.016853772</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"PYG"</span>:&nbsp;<span class="hljs-number">1.4160095E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"JMD"</span>:&nbsp;<span class="hljs-number">0.0067694127</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ISK"</span>:&nbsp;<span class="hljs-number">0.0070987437</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"COP"</span>:&nbsp;<span class="hljs-number">2.0894274E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"USD"</span>:&nbsp;<span class="hljs-number">1.0192641</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MKD"</span>:&nbsp;<span class="hljs-number">0.016305234</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"DZD"</span>:&nbsp;<span class="hljs-number">0.0072997017</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"PAB"</span>:&nbsp;<span class="hljs-number">1.0221814</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SGD"</span>:&nbsp;<span class="hljs-number">0.7163837</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ETB"</span>:&nbsp;<span class="hljs-number">0.01936671</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ECS"</span>:&nbsp;<span class="hljs-number">4.1050902E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"VUV"</span>:&nbsp;<span class="hljs-number">0.008325307</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SOS"</span>:&nbsp;<span class="hljs-number">0.0018091688</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KGS"</span>:&nbsp;<span class="hljs-number">0.012411567</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"VEF"</span>:&nbsp;<span class="hljs-number">4.9764462E-6</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LAK"</span>:&nbsp;<span class="hljs-number">6.0591665E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BND"</span>:&nbsp;<span class="hljs-number">0.7179782</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ZMK"</span>:&nbsp;<span class="hljs-number">1.4898178E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"XAF"</span>:&nbsp;<span class="hljs-number">0.0015252738</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LRD"</span>:&nbsp;<span class="hljs-number">0.006702862</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"HRK"</span>:&nbsp;<span class="hljs-number">0.13270871</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CHF"</span>:&nbsp;<span class="hljs-number">1.0166734</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"DJF"</span>:&nbsp;<span class="hljs-number">0.0057587666</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ALL"</span>:&nbsp;<span class="hljs-number">0.00856311</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TZS"</span>:&nbsp;<span class="hljs-number">4.396474E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"VND"</span>:&nbsp;<span class="hljs-number">4.167066E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"AUD"</span>:&nbsp;<span class="hljs-number">0.64292145</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ILS"</span>:&nbsp;<span class="hljs-number">0.28773665</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KPW"</span>:&nbsp;<span class="hljs-number">0.0078628715</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GYD"</span>:&nbsp;<span class="hljs-number">0.0049169045</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GHS"</span>:&nbsp;<span class="hljs-number">0.08017124</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MDL"</span>:&nbsp;<span class="hljs-number">0.052966103</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KHR"</span>:&nbsp;<span class="hljs-number">2.4764735E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BOB"</span>:&nbsp;<span class="hljs-number">0.14922255</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"IDR"</span>:&nbsp;<span class="hljs-number">6.557356E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KYD"</span>:&nbsp;<span class="hljs-number">1.2390039</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"AMD"</span>:&nbsp;<span class="hljs-number">0.0025390377</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BWP"</span>:&nbsp;<span class="hljs-number">0.0766636</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TRY"</span>:&nbsp;<span class="hljs-number">0.054867577</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LBP"</span>:&nbsp;<span class="hljs-number">6.78965E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TJS"</span>:&nbsp;<span class="hljs-number">0.1003009</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"JOD"</span>:&nbsp;<span class="hljs-number">1.4438348</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"RWF"</span>:&nbsp;<span class="hljs-number">9.6209353E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"HKD"</span>:&nbsp;<span class="hljs-number">0.12985663</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"AED"</span>:&nbsp;<span class="hljs-number">0.27831894</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"EUR"</span>:&nbsp;<span class="hljs-number">1.0</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LSL"</span>:&nbsp;<span class="hljs-number">0.055895086</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"DKK"</span>:&nbsp;<span class="hljs-number">0.13442847</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ZWD"</span>:&nbsp;<span class="hljs-number">0.0023500957</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CAD"</span>:&nbsp;<span class="hljs-number">0.74288684</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BGN"</span>:&nbsp;<span class="hljs-number">0.5112997</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MMK"</span>:&nbsp;<span class="hljs-number">4.8821766E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"EEK"</span>:&nbsp;<span class="hljs-number">0.06391165</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"NOK"</span>:&nbsp;<span class="hljs-number">0.096135356</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MUR"</span>:&nbsp;<span class="hljs-number">0.022563176</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SYP"</span>:&nbsp;<span class="hljs-number">0.0017204923</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ZWL"</span>:&nbsp;<span class="hljs-number">0.0023500957</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GIP"</span>:&nbsp;<span class="hljs-number">1.1484221</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"RON"</span>:&nbsp;<span class="hljs-number">0.20323963</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LKR"</span>:&nbsp;<span class="hljs-number">0.002823702</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"NGN"</span>:&nbsp;<span class="hljs-number">0.0023438416</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CRC"</span>:&nbsp;<span class="hljs-number">0.0016504101</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"CZK"</span>:&nbsp;<span class="hljs-number">0.040774718</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"PKR"</span>:&nbsp;<span class="hljs-number">0.004630487</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"XCD"</span>:&nbsp;<span class="hljs-number">0.37878788</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"HTG"</span>:&nbsp;<span class="hljs-number">0.008243398</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"ANG"</span>:&nbsp;<span class="hljs-number">0.46015093</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BHD"</span>:&nbsp;<span class="hljs-number">2.7114968</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SZL"</span>:&nbsp;<span class="hljs-number">0.055876847</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SRD"</span>:&nbsp;<span class="hljs-number">0.03601138</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KZT"</span>:&nbsp;<span class="hljs-number">0.0021806445</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TTD"</span>:&nbsp;<span class="hljs-number">0.15181878</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SAR"</span>:&nbsp;<span class="hljs-number">0.27214587</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"LTL"</span>:&nbsp;<span class="hljs-number">0.28962</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"YER"</span>:&nbsp;<span class="hljs-number">0.00408906</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MVR"</span>:&nbsp;<span class="hljs-number">0.06628926</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"AFN"</span>:&nbsp;<span class="hljs-number">0.011731582</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"INR"</span>:&nbsp;<span class="hljs-number">0.012318988</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"NPR"</span>:&nbsp;<span class="hljs-number">0.007719236</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"AWG"</span>:&nbsp;<span class="hljs-number">0.57438254</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"KRW"</span>:&nbsp;<span class="hljs-number">7.141327E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MNT"</span>:&nbsp;<span class="hljs-number">3.0322786E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"JPY"</span>:&nbsp;<span class="hljs-number">0.006803184</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"PLN"</span>:&nbsp;<span class="hljs-number">0.20952062</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"AOA"</span>:&nbsp;<span class="hljs-number">0.0023171748</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SBD"</span>:&nbsp;<span class="hljs-number">0.124533</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"GBP"</span>:&nbsp;<span class="hljs-number">1.1460267</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"HUF"</span>:&nbsp;<span class="hljs-number">0.0024319065</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BYR"</span>:&nbsp;<span class="hljs-number">5.790978E-5</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BIF"</span>:&nbsp;<span class="hljs-number">5.0234975E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MWK"</span>:&nbsp;<span class="hljs-number">0.0010065793</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MGA"</span>:&nbsp;<span class="hljs-number">2.4148756E-4</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BZD"</span>:&nbsp;<span class="hljs-number">0.5115613</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BAM"</span>:&nbsp;<span class="hljs-number">0.51129186</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"MOP"</span>:&nbsp;<span class="hljs-number">0.12642865</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"EGP"</span>:&nbsp;<span class="hljs-number">0.05236611</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"NAD"</span>:&nbsp;<span class="hljs-number">0.05610822</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"SKK"</span>:&nbsp;<span class="hljs-number">0.03319392</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"NIO"</span>:&nbsp;<span class="hljs-number">0.02844141</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"PEN"</span>:&nbsp;<span class="hljs-number">0.2573804</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"WST"</span>:&nbsp;<span class="hljs-number">0.36630037</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"NZD"</span>:&nbsp;<span class="hljs-number">0.5811926</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"TMT"</span>:&nbsp;<span class="hljs-number">0.2538071</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"BRL"</span>:&nbsp;<span class="hljs-number">0.19460174</span>
+}</code></pre><p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/currencyrate/USD</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output:</strong></p>
+<pre><code class="language-apache hljs css">1<span class="hljs-selector-class">.0192641</span>
+</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;</span>&nbsp;&nbsp;</p>
+<h1>Partner eligibility for burning points</h1>
+<p>In order to check the partner eligibility for burning points, you need to call the eligibility service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/burn/isburneligible?pmid=[customer's pmid]&amp;partnercode=[partnercode]</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_PARTNER_BURN_ISELIGIBLE, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK example:</strong><br><strong>Input:&nbsp;</strong>pmid=0019519B, partnerCode=50<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"eligible":</span> <span class="hljs-literal">true</span>
+<span class="hljs-string">}</span></code></pre><hr>
+<hr>
+<p><strong>KO example:</strong><br><strong>Input:&nbsp;</strong>pmid=0019519W, partnerCode=50<br><strong>Output:</strong></p>
+<pre><code class="language-apache hljs php">{
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"errors"</span>:&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"code"</span>:&nbsp;<span class="hljs-string">"UNKNOWN_PMID"</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"message"</span>:&nbsp;<span class="hljs-string">"Rejected&nbsp;for&nbsp;unknown&nbsp;PMID"</span>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;]
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;&nbsp;</span> &nbsp;</p>
+<h1>Partner Earn Burn Rates</h1>
+<p>In order to check the partner's earn and burn ratio, you need to call the earn burn rates service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/earnburnrates/{partnerCode}</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong><br><strong>Input:&nbsp;</strong>partnerCode=52<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"burnRatio":</span> <span class="hljs-number">5000</span><span class="hljs-string">,</span>
+    <span class="hljs-attr">"earnRatio":</span> <span class="hljs-number">50</span>
+<span class="hljs-string">}</span></code></pre></div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;</span>&nbsp;</p>
+<h1>Partner Burn Points</h1>
+<p>The Burn Points service will decalre the amount of points to be burnt for a client, you need to call the burn points service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/burnpoints</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_BURN_POINT, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong><br><strong>Input:</strong><br>&nbsp;</p>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"pointsDebitDate"</span>: <span class="hljs-string">"2022-11-14"</span>,
+  <span class="hljs-string">"partnerCode"</span>: <span class="hljs-string">"511"</span>,
+  <span class="hljs-string">"pmid"</span>: <span class="hljs-string">"1949404A"</span>,
+  <span class="hljs-string">"amountOfPoints"</span>: <span class="hljs-string">"2148"</span>,
+  <span class="hljs-string">"grossAmount"</span>: <span class="hljs-string">"25.50"</span>,
+  <span class="hljs-string">"taxExcludedPrice"</span>: <span class="hljs-string">"18.40"</span>,
+  <span class="hljs-string">"currency"</span>: <span class="hljs-string">"USD"</span>,
+  <span class="hljs-string">"partnerOperationId"</span>: <span class="hljs-string">"transaction_ID"</span>,
+  <span class="hljs-string">"transactionlabel"</span>: <span class="hljs-string">"Burn ALL Activities - Activity Name - Transaction ID number"</span>,
+  <span class="hljs-string">"transactionType"</span>: <span class="hljs-string">"ADJ"</span>
+}</code></pre><p><br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"status":</span> <span class="hljs-literal">true</span><span class="hljs-string">,</span>
+<span class="hljs-string">}</span></code></pre></div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;</span>&nbsp;&nbsp;</p>
+<h1>Partner Refund Burn Points</h1>
+<p>In order to do a refund of burnt points, you need to call the refund burn points service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/burn/refundburnpoints</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_BURN_POINT, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong><br><strong>Input:</strong><br>&nbsp;</p>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"partnerCode"</span>: <span class="hljs-string">"51"</span>,
+  <span class="hljs-string">"pmid"</span>: <span class="hljs-string">"3939268A"</span>,
+  <span class="hljs-string">"requestUniqueId"</span>: <span class="hljs-string">"12eb8ec2-dcc3-4f6b-9fad-8eaed9c1bc23_"</span>,
+  <span class="hljs-string">"transactionId"</span>: <span class="hljs-string">"12eb8ec2-dcc3-4f6b-9fad-8eaed9c1bc23"</span>,
+  <span class="hljs-string">"transactionLabel"</span>: <span class="hljs-string">"12eb8ec2-dcc3-4f6b-9fad-8eaed9c1bc23"</span>
+
+}</code></pre><p><br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"status":</span> <span class="hljs-literal">true</span><span class="hljs-string">,</span>
+<span class="hljs-string">}</span></code></pre></div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;</span>&nbsp;&nbsp;</p>
+<h1>Fnb eligibility for burning points</h1>
+<p>In order to check the FnB eligibility for burning points, you need to call the eligibility service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/fnb/eligibility?brandCode=[brandCode]&amp;pmid=[customer's pmid]</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_FNB_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK example:</strong><br><strong>Input:&nbsp;</strong>brandCode=0341, pmid=0019519B<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"eligible":</span> <span class="hljs-literal">true</span>
+<span class="hljs-string">}</span></code></pre><hr>
+<hr>
+<p><strong>KO example:</strong><br><strong>Input:&nbsp;</strong>brandCode=0341, pmid=0019519W<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs php">{
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"errors"</span>:&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"code"</span>:&nbsp;<span class="hljs-string">"UNKNOWN_PMID"</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"message"</span>:&nbsp;<span class="hljs-string">"Rejected&nbsp;for&nbsp;unknown&nbsp;PMID"</span>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;]
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p>&nbsp;</p>
+<h1>Fnb burn - Burn Points</h1>
+<p>The Fnb Burn Points service will decalre the amount of points to be burnt for a client, you need to call the burn points service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/fnb/burnpoints</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_FNB_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request body:</strong></p>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"transactionInformation"</span>: {
+    <span class="hljs-string">"pmid"</span>: <span class="hljs-string">"1234567A"</span>,
+    <span class="hljs-string">"paidAmountInCurrency"</span>: <span class="hljs-number">250</span>,
+    <span class="hljs-string">"transactionId"</span>: <span class="hljs-string">"6546546546"</span>,
+    <span class="hljs-string">"transactionType"</span>: <span class="hljs-string">"FNB"</span>,
+    <span class="hljs-string">"transactionAmountOfPoints"</span>: <span class="hljs-number">4000</span>,
+    <span class="hljs-string">"transactionAmountInEuros"</span>: <span class="hljs-number">80</span>,
+    <span class="hljs-string">"transactionAmountInCurrency"</span>: <span class="hljs-number">69.2</span>,
+    <span class="hljs-string">"currencyID"</span>: <span class="hljs-string">"GBP"</span>
+  },
+  <span class="hljs-string">"trackingInformation"</span>: {
+    <span class="hljs-string">"channel"</span>: <span class="hljs-string">"RESTAURANT"</span>,
+    <span class="hljs-string">"origin"</span>: <span class="hljs-string">"PAT"</span>
+  },
+  <span class="hljs-string">"restaurantInformation"</span>: {
+    <span class="hljs-string">"restaurantCode"</span>: <span class="hljs-string">"16036"</span>,
+    <span class="hljs-string">"restaurantName"</span>: <span class="hljs-string">"Lobby Lounge"</span>,
+    <span class="hljs-string">"tableId"</span>: <span class="hljs-string">"5"</span>,
+    <span class="hljs-string">"hotelCode"</span>: <span class="hljs-string">"6036"</span>,
+    <span class="hljs-string">"refundable"</span>: <span class="hljs-keyword">true</span>
+  }
+}</code></pre><p><strong>&nbsp;Output:</strong></p>
+<pre><code class="language-json hljs php">{
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"burnPoints"</span>:&nbsp;<span class="hljs-string">"Burn&nbsp;points&nbsp;in&nbsp;progress"</span>
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;&nbsp;</span> &nbsp;</p>
+<h1>Brand eligibility for burning points</h1>
+<p>In order to check the Brand eligibility for burning points, you need to call the eligibility service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/brand/eligibility?brandCode=[brandCode]&amp;pmid=[customer's pmid]</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_BRAND_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK example:</strong><br><strong>Input:&nbsp;</strong>brandCode=0341, pmid=0019519B<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"eligible":</span> <span class="hljs-literal">true</span>
+<span class="hljs-string">}</span></code></pre><hr>
+<hr>
+<p><strong>KO example:</strong><br><strong>Input:&nbsp;</strong>brandCode=0341, pmid=0019519W<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs php">{
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"errors"</span>:&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"code"</span>:&nbsp;<span class="hljs-string">"UNKNOWN_PMID"</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"message"</span>:&nbsp;<span class="hljs-string">"Rejected&nbsp;for&nbsp;unknown&nbsp;PMID"</span>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;]
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><p><span>&nbsp;&nbsp;</span> &nbsp;</p>
+<h1>FNB burn - conversion rate</h1>
+<p>The Conversion Rate service will convert euros into points to burn equivalent, you need to call the conversion rate service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/fnb/conversionrate/{hotelCode}</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_BRAND_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OK example:</strong><br><strong>Input:&nbsp;</strong>hotelCode=0700<br><strong>Output:</strong></p>
+<pre><code class="language-json hljs yaml"><span class="hljs-string">{</span>
+    <span class="hljs-attr">"burnRatio":</span> <span class="hljs-number">100</span>
+<span class="hljs-string">}</span></code></pre><hr>
+<hr>
+<p><strong>KO example:</strong><br><strong>Input:&nbsp;</strong>hotelCode=03399<br><strong>Output:</strong></p>
+<pre><code class="language-apache hljs php">{
+    <span class="hljs-string">"errors"</span>: [
+        {
+            <span class="hljs-string">"code"</span>: <span class="hljs-string">"UNKNOWN_BRAND"</span>,
+            <span class="hljs-string">"message"</span>: <span class="hljs-string">"Rejected for unknown brand"</span>
+        }
+    ]
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary zg-card--quicklink paragraph paragraph--card">
+      <div class="zg-card__body">
+    
+            <div class="has-button has-list field field--field-description field--label-hidden field__item"><h1>Hotel XP burn - Burn Points</h1>
+<p>The Hotel XP Burn Points service <span class="Y2IQFc" lang="en">allows a customer to burn reward points on the ALL Experiences platform</span>, you need to call the burn points service as the following:&nbsp;</p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<td>METHOD</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="http://loyalty-rec.aws.accor.net/">https://api.accor.com</a>/loyalty/v1/hotelxp/burnpoints</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>ROLE_LOYALTY,&nbsp;ROLE_HOTELXP_BURN, ROLE_PARTICIPANT</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>[Bearer Token]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request body:</strong></p>
+<pre><code class="language-json hljs php">{
+  <span class="hljs-string">"transactionInformation"</span>: {
+    <span class="hljs-string">"pmid"</span>: <span class="hljs-string">"1234567A"</span>,
+    <span class="hljs-string">"paidAmountInCurrency"</span>: <span class="hljs-number">250</span>,
+    <span class="hljs-string">"transactionId"</span>: <span class="hljs-string">"20203030030"</span>,
+    <span class="hljs-string">"transactionType"</span>: <span class="hljs-string">"POINTS"</span>,
+    <span class="hljs-string">"transactionAmountOfPoints"</span>: <span class="hljs-number">25926</span>,
+    <span class="hljs-string">"transactionAmountInEuros"</span>: <span class="hljs-number">2592.6</span>,
+    <span class="hljs-string">"transactionAmountInCurrency"</span>: <span class="hljs-number">2592.6</span>,
+    <span class="hljs-string">"currencyID"</span>: <span class="hljs-string">"EUR"</span>
+  },
+  <span class="hljs-string">"trackingInformation"</span>: {
+    <span class="hljs-string">"channel"</span>: <span class="hljs-string">"WEB"</span>,
+    <span class="hljs-string">"origin"</span>: <span class="hljs-string">"ALL"</span>
+  },
+  <span class="hljs-string">"hotelXpInformation"</span>: {
+    <span class="hljs-string">"hotelCode"</span>: <span class="hljs-string">"50"</span>,
+    <span class="hljs-string">"xpDebitDate"</span>: <span class="hljs-string">"2025-12-12"</span>,
+    <span class="hljs-string">"xpType"</span>: <span class="hljs-string">"DREAMSTAY"</span>,
+    <span class="hljs-string">"xpCountryCode"</span>: <span class="hljs-string">"FR"</span>,
+    <span class="hljs-string">"xpDescription"</span>: <span class="hljs-string">"string"</span>
+  }
+}</code></pre><p><strong>&nbsp;Output:</strong></p>
+<pre><code class="language-json hljs php">{
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="hljs-string">"burnPoints"</span>:&nbsp;<span class="hljs-string">"Burn&nbsp;points&nbsp;in&nbsp;progress"</span>
+}</code></pre><p>&nbsp;</p>
+</div>
+      
+  </div>
+  <div class="zg-card--quicklink__target"></div>
+  </div>
+</div>
+          </div>
+  
+          </div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary has-border has-border-radius paragraph paragraph--benefit">
+      <div class="zg-card__body">
+    
+            <div style="color:rgba(255,255,255,1);background-color:rgba(56,50,108,1);" class="icon--content field field--field-icon field--label-hidden field__item"><span class="dp-icon feather-activity"></span></div>
+      
+            <div class="has-button has-list field field--field-text field--label-hidden field__item"><h4>HTTP Methods</h4>
+<p>The API is accessible through the Https protocol and accepts&nbsp;<strong>HTTP GET</strong>&nbsp;and <strong>POST</strong> requests.<br><strong>It's made to retrieve information&nbsp;</strong>&nbsp;– and&nbsp;&nbsp;to modify it in any way.</p>
+<p>UAT base URL:&nbsp;<br>"<a href="https://rec-api.accor.com/loyalty/">https://rec-api.accor.com/loyalty/</a>"<br>PRO&nbsp;base URL:&nbsp;<br>"<a href="https://api.accor.com/loyalty/">https://api.accor.com/loyalty/</a>"</p>
+<p>UAT Example:</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/burn/isburneligible?pmid={pmidValue}&amp;partnercode={partnercodeValue}</span>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><a>/loyalty/v1/burn/brand/eligibility</a><span>?pmid={pmidValue}&amp;partnercode={partnercodeValue}</span><a>"</a></p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><a>/loyalty/v1/burn/fnb/eligibility</a><span>?pmid={pmidValue}&amp;partnercode={partnercodeValue}</span><a>"</a></p>
+<p><span><strong>"</strong></span><a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/currencyrate"</span></p>
+<p><span><strong>"</strong></span><a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/currencyrate/{currency}"</span></p>
+<p><span><strong>"</strong></span><a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/brand/currencyrate"</span></p>
+<p><span><strong>"</strong></span><a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/brand/currencyrate/{currency}"</span></p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/earnburnrates</span>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/burn/burnpoints</span>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/</span><a>loyalty/v1/brand/burnpoints</a>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/</span><a>loyalty/v1/burn/fnb/burnpoints</a>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/burn/refundburnpoints</span>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/burn/releasepoints</span>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/brand/releasepoints</span>"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a><span>/loyalty/v1/fnb/releasepoints</span>"</p>
+<p>&nbsp;"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a>/loyalty/v1/earnburnrates/{partnerCode}"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a>/loyalty/v1/brand/conversionrate/{brandCode}"</p>
+<p>"<a href="https://rec-api.accor.com/"><span><strong>https://rec-api.accor.com</strong></span></a>/loyalty/v1/fnb/conversionrate/{hotelCode}"</p>
+<p>"<a href="https://rec-api.accor.com/loyalty/v1/hotelxp/burnpoints"><span><strong>https://rec-api.accor.com</strong></span>/loyalty/v1/hotelxp/burnpoints</a>"</p>
+</div>
+      
+  </div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary has-border has-border-radius paragraph paragraph--benefit">
+      <div class="zg-card__body">
+    
+            <div style="color:rgba(255,255,255,1);background-color:rgba(56,50,108,1);" class="icon--content field field--field-icon field--label-hidden field__item"><span class="dp-icon feather-alert-triangle"></span></div>
+      
+            <div class="has-button has-list field field--field-text field--label-hidden field__item"><h4><strong>HTTP Response codes</strong></h4>
+<p>We use&nbsp;conventional HTTP response codes to indicate the success or failure of an API request.</p>
+<ul class="list">
+<li><em>Codes in the&nbsp;<strong>2xx</strong>&nbsp;range indicate success.</em></li>
+<li><em>Codes in the&nbsp;<strong>4xx</strong>&nbsp;range indicate an error.</em></li>
+<li><em>Codes in the&nbsp;<strong>5xx</strong>&nbsp;range indicate an server error.</em></li>
+</ul>
+<p>Some&nbsp;<strong>4xx</strong>&nbsp;errors that could be handled programmatically include an&nbsp;error code&nbsp;that briefly explains the error reported.</p>
+<p><span>NOT_ENOUGH_POINTS</span></p>
+<p><span>UNKNOWN_PMID</span></p>
+<p><span>ACCOUNT_STATUS_NOT_OPEN</span></p>
+<p><span>LOYALTY_TERMS_NOT_ACCEPTED</span></p>
+<p><span>REQUEST_UNIQUE_ID_ALREADY_PROCESSED</span></p>
+<p><span>PRICE_VERSUS_POINTS_MISMATCH</span></p>
+<p><span>&nbsp;INVALID_INC_TAX_LOCAL_PRICE</span></p>
+<p><span>INVALID_NB_POINTS</span></p>
+<p><span>INVALID_REQUEST_UNIQUE_ID</span></p>
+<p><span>UNKNOWN_CURRENCY_CODE</span></p>
+<p><span>TRANSACTION_DO_NOT_EXIST</span></p>
+<p><span>TRANSACTION_ALREADY_CANCELLED</span></p>
+<p><span>INVALID_REGULARIZATION_LABEL</span></p>
+<p><span>INVALID_XP_TYPE</span></p>
+<p><span>INVALID_COUNTRY_CODE</span></p>
+<p><span>MISSING_HOTEL_XP_MIN_BURN_AMOUNT</span></p>
+</div>
+      
+  </div>
+  </div>
+</div>
+              <div class="col--12 paragraph--grid__element">  <div class="zg-card zg-card--summary has-border has-border-radius paragraph paragraph--benefit">
+      <div class="zg-card__body">
+    
+            <div style="color:rgba(255,255,255,1);background-color:rgba(56,50,108,1);" class="icon--content field field--field-icon field--label-hidden field__item"><span class="dp-icon feather-pay-hand"></span></div>
+      
+            <div class="has-button has-list field field--field-text field--label-hidden field__item"><p><strong>Use Accor Loyalty Points for payment on Partner platform in two ways:</strong></p>
+<ol class="list">
+<li>
+<p>Instantly or Directly Burn Points payment process using present&nbsp;time date (same as current transaction date) for pointsDebitDate:</p>
+<pre><code class="language-apache hljs php"><span class="hljs-string">"pointsDebitDate"</span>: <span class="hljs-string">"2022-01-16"</span>,</code></pre></li>
+<li>
+<p>Reserve or Block points to be debited later in a Burn Points payment process using future date for&nbsp;pointsDebitDate.&nbsp;&nbsp;</p>
+<pre><code class="language-apache hljs php"><span class="hljs-string">"pointsDebitDate"</span>: <span class="hljs-string">"2022-11-14"</span></code></pre></li>
+</ol>
+</div>
+      
+  </div>
+  </div>
+</div>
+          </div>
+  
+          </div>
+  </div>
+</div>
+          </div>
+  
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+    </div>
+                </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/298","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","ajaxTrustedUrl":{"\/search\/node":true},"api_reference_version":{"options":{"93":"1.3.3"},"current_node":"298"},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_LCuqyF4wStC-2hMiCejRvDbX7giSmL9rgkgG1qsCz5k.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_o2Y2M-ZiVUv6qr9NLrzpTWBE7gWLCgFb5tILRKckbZ4.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+
+  </body>
+</html>

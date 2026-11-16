@@ -1,0 +1,709 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Meetings and Events HUB Search",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Oner ASLAN",
+      "email": "oner.aslan@accor.com"
+    },
+    "description": "Meetings & Events Search product (server app). Exposes the GraphQL endpoint plus the REST surface (property search, referentials, webhooks, healthcheck, version) of the Meetings & Events HUB, a middleware consumed by several back ends (server to server), migrated from the shared Apigee proxy to Accor's APIM gateway. Authentication is unchanged: send your existing apikey in the apikey or x-api-key header."
+  },
+  "security": [
+    {
+      "apikey": []
+    },
+    {
+      "xApiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "GraphQL",
+      "description": "GraphQL endpoint of the Meetings and Events HUB Search product"
+    },
+    {
+      "name": "REST",
+      "description": "REST surface migrated from the shared Apigee proxy"
+    }
+  ],
+  "paths": {
+    "/api/hub/sandbox-2/search/graphql": {
+      "post": {
+        "summary": "GraphQL endpoint",
+        "operationId": "searchGraphql",
+        "tags": [
+          "GraphQL"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "operationName": {
+                    "type": "string"
+                  },
+                  "variables": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "GraphQL response (errors are carried in the body)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/healthcheck": {
+      "get": {
+        "summary": "GET /healthcheck",
+        "operationId": "getHealthcheck",
+        "tags": [
+          "REST"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/list": {
+      "get": {
+        "summary": "GET /property/list",
+        "operationId": "getPropertyList",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/search/bestoffers": {
+      "post": {
+        "summary": "POST /property/search/bestoffers",
+        "operationId": "postPropertySearchBestoffers",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}": {
+      "get": {
+        "summary": "GET /property/{id}",
+        "operationId": "getPropertyById",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}/amenities": {
+      "get": {
+        "summary": "GET /property/{id}/amenities",
+        "operationId": "getPropertyByIdAmenities",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}/facilities": {
+      "get": {
+        "summary": "GET /property/{id}/facilities",
+        "operationId": "getPropertyByIdFacilities",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}/media-details": {
+      "get": {
+        "summary": "GET /property/{id}/media-details",
+        "operationId": "getPropertyByIdMediaDetails",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}/meeting-rooms": {
+      "post": {
+        "summary": "POST /property/{id}/meeting-rooms",
+        "operationId": "postPropertyByIdMeetingRooms",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}/options": {
+      "post": {
+        "summary": "POST /property/{id}/options",
+        "operationId": "postPropertyByIdOptions",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}/reviews": {
+      "get": {
+        "summary": "GET /property/{id}/reviews",
+        "operationId": "getPropertyByIdReviews",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/property/{id}/rooms": {
+      "post": {
+        "summary": "POST /property/{id}/rooms",
+        "operationId": "postPropertyByIdRooms",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/accommodation/assets": {
+      "get": {
+        "summary": "GET /referentials/accommodation/assets",
+        "operationId": "getReferentialsAccommodationAssets",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/accommodation/beddings": {
+      "get": {
+        "summary": "GET /referentials/accommodation/beddings",
+        "operationId": "getReferentialsAccommodationBeddings",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/accommodation/extras": {
+      "get": {
+        "summary": "GET /referentials/accommodation/extras",
+        "operationId": "getReferentialsAccommodationExtras",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/accommodation/views": {
+      "get": {
+        "summary": "GET /referentials/accommodation/views",
+        "operationId": "getReferentialsAccommodationViews",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/amenities": {
+      "get": {
+        "summary": "GET /referentials/amenities",
+        "operationId": "getReferentialsAmenities",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/brands": {
+      "get": {
+        "summary": "GET /referentials/brands",
+        "operationId": "getReferentialsBrands",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/civilities": {
+      "get": {
+        "summary": "GET /referentials/civilities",
+        "operationId": "getReferentialsCivilities",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/countries": {
+      "get": {
+        "summary": "GET /referentials/countries",
+        "operationId": "getReferentialsCountries",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/currencies": {
+      "get": {
+        "summary": "GET /referentials/currencies",
+        "operationId": "getReferentialsCurrencies",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/drinks": {
+      "get": {
+        "summary": "GET /referentials/drinks",
+        "operationId": "getReferentialsDrinks",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/meal-plans": {
+      "get": {
+        "summary": "GET /referentials/meal-plans",
+        "operationId": "getReferentialsMealPlans",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/meeting-room-amenities": {
+      "get": {
+        "summary": "GET /referentials/meeting-room-amenities",
+        "operationId": "getReferentialsMeetingRoomAmenities",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/payment-means": {
+      "get": {
+        "summary": "GET /referentials/payment-means",
+        "operationId": "getReferentialsPaymentMeans",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/phone-validate": {
+      "post": {
+        "summary": "POST /referentials/phone-validate",
+        "operationId": "postReferentialsPhoneValidate",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/referentials/snacks": {
+      "get": {
+        "summary": "GET /referentials/snacks",
+        "operationId": "getReferentialsSnacks",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/version": {
+      "get": {
+        "summary": "GET /version",
+        "operationId": "getVersion",
+        "tags": [
+          "REST"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/webhooks/meeting-package/property/created": {
+      "post": {
+        "summary": "POST /webhooks/meeting-package/property/created",
+        "operationId": "postWebhooksMeetingPackagePropertyCreated",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/search/webhooks/property-referential-app/property/upserted": {
+      "post": {
+        "summary": "POST /webhooks/property-referential-app/property/upserted",
+        "operationId": "postWebhooksPropertyReferentialAppPropertyUpserted",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "ChannelId": {
+        "name": "channelid",
+        "in": "header",
+        "required": true,
+        "description": "Identifier of the calling channel, as registered in the HUB channel configuration.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apikey"
+      },
+      "xApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}

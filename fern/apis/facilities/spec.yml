@@ -1,0 +1,1871 @@
+openapi: 3.0.0
+x-project-id: content-catalog-facilities
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  version: "1.0.5"
+  title: Facilities
+  description: Retrieve all the informations you need about the facilities in Accor properties.
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+tags:
+  - name: facilities
+paths:
+  '/catalog/v1/hotels/{id}/facilities':
+    get:
+      tags:
+        - facilities
+      description: Get facilities by hotel code
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Hotel unique identifier also named hotel code at Accor
+          schema:
+            type: string
+        - in: header
+          name: Accept-Language
+          schema:
+            type: string
+            default: en
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns rooms
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FacilitiesDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal error
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+  '/catalog/v1/hotels/{id}/facilities/unavailable':
+    get:
+      tags:
+        - facilities
+      description: Get temporary unavailable facilities by hotel code
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Hotel unique identifier also named hotel code at Accor
+          schema:
+            type: string
+        - in: header
+          name: Accept-Language
+          schema:
+            type: string
+            default: en
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns rooms
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnavailableFacilitiesDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal error
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+  '/catalog/v1/hotels/{id}/facilities/details/{facilityName}':
+    get:
+      tags:
+        - facilities
+      description: Get facilities by hotel code
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Hotel unique identifier also named hotel code at Accor
+          schema:
+            type: string
+        - in: path
+          name: facilityName
+          required: true
+          description: Name of facility which you want details from
+          schema:
+            type: string
+            enum:
+              - bars
+              - breakfasts
+              - caterings
+              - fitness_centers
+              - meeting_rooms
+              - pools
+              - spas
+              - weddings
+        - in: header
+          name: Accept-Language
+          schema:
+            type: string
+            default: en
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns facilities of selected type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FacilityDetailsDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal error
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+  '/catalog/v1/hotels/{id}/facilities/global':
+    get:
+      tags:
+        - facilities
+      description: Get global facilities by hotel code
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Hotel unique identifier also named hotel code at Accor
+          schema:
+            type: string
+        - in: header
+          name: Accept-Language
+          schema:
+            type: string
+            default: en
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns rooms
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GlobalFacilitiesDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          description: Internal error
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: [ ]
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    FacilitiesDto:
+      type: object
+      properties:
+        bars:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityWithCodeDto'
+        caterings:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityWithCodeAndRankDto'
+        breakfasts:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityDto'
+        pools:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityDto'
+        fitnessCenters:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityDto'
+        spas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpasFacilityDto'
+        meetingRooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityWithCodeDto'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkDto'
+        weddings:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityDto'
+        description:
+          type: object
+          description: common descriptions
+          $ref: '#/components/schemas/CommonDescriptionDto'
+    FacilityWithCodeAndRankDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityWithCodeDto'
+        - type: object
+          properties:
+            factsheetUrl:
+              type: string
+              description: restaurants and bars url of the restaurant
+              example: "https://restaurantsandbars.accor.com/fr/restaurant/0550_R001"
+            resDiaryId:
+              type: string
+              description: resDiary code of the restaurant
+              example: "goldenarrowrestaurantbar"
+    FacilityWithCodeDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - type: object
+          required:
+            - code
+          properties:
+            code:
+              type: string
+            rank:
+              type: number
+              format: integer
+    AccessDto:
+      allOf:
+        - $ref: '#/components/schemas/PayableServiceDto'
+        - properties:
+            location:
+              type: object
+              properties:
+                code:
+                  type: string
+                label:
+                  type: string
+            distance:
+              type: object
+              properties:
+                km:
+                  type: number
+                miles:
+                  type: number
+            heightLimit:
+              type: object
+              properties:
+                meters:
+                  type: number
+                feet:
+                  type: number
+    FacilityDto:
+      type: object
+      properties:
+        name:
+          type: string
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaFormatDto'
+        description:
+          type: string
+    SpasFacilityDto:
+      type: object
+      properties:
+        name:
+          type: string
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaFormatDto'
+        description:
+          type: string
+        factsheetUrl:
+          type: string
+          description: Welness URL
+    MediaFormatDto:
+      type: object
+      properties:
+        format:
+          type: string
+        url:
+          type: string
+
+    LinkDto:
+      type: object
+      properties:
+        method:
+          type: string
+        rel:
+          type: string
+        href:
+          type: string
+
+    FacilityDetailsDto:
+      type: object
+      properties:
+        bars:
+          type: array
+          items:
+            $ref: '#/components/schemas/BarDto'
+        caterings:
+          type: array
+          items:
+            $ref: '#/components/schemas/CateringDto'
+        breakfasts:
+          type: array
+          items:
+            $ref: '#/components/schemas/BreakfastDto'
+        pools:
+          type: array
+          items:
+            $ref: '#/components/schemas/PoolDto'
+        fitnessCenters:
+          type: array
+          items:
+            $ref: '#/components/schemas/FitnessCenterDto'
+        spas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpaDto'
+        meetingRooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/MeetingRoomDto'
+        weddings:
+          type: array
+          items:
+            $ref: '#/components/schemas/WeddingDto'
+        description:
+          type: object
+          description: common descriptions
+          $ref: '#/components/schemas/CommonDescriptionDto'
+
+    BarDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - description: Details for a bar
+          properties:
+            code:
+              type: string
+              description: Bar code
+            rank:
+              type: number
+              format: integer
+              description: bar rank
+            type:
+              type: string
+              description: Bar type code
+            phoneIndex:
+              type: string
+              description: Country calling code
+            phoneNumber:
+              type: string
+              description: Telephone number
+            email:
+              type: string
+              description: Bar's email address
+            seatingCapacity:
+              type: integer
+              description: Bar's seating capacity
+            hasSmokingArea:
+              type: boolean
+              description: Is there a smoking area ? (information exposed in amenities[])
+              deprecated: true
+            hasWheelchairAccess:
+              type: boolean
+              description: Is the bar has a wheelchair access ? (information exposed in amenities[])
+              deprecated: true
+            hasTerrace:
+              type: boolean
+              description: Is the bar has a terrace ? (information exposed in amenities[])
+              deprecated: true
+            hasAirConditioning:
+              type: boolean
+              description: Is the bar has air conditioning ? (information exposed in amenities[])
+              deprecated: true
+            hasWiFi:
+              type: boolean
+              description: Is the bar has Wi-Fi available ? (information exposed in amenities[])
+              deprecated: true
+            petAllowed:
+              type: boolean
+              description: Is a pet friendly bar ? (information exposed in amenities[])
+              deprecated: true
+            accorPlus:
+              $ref: '#/components/schemas/AccorPlus'
+            amenities:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+              description: All bar amenities
+            drinks:
+              type: array
+              items:
+                type: string
+              description: Bar Drinks types
+            menus:
+              type: array
+              items:
+                type: string
+              description: List of all menus
+            snacks:
+              type: array
+              description: Bar Snacks types
+              items:
+                type: string
+            recreationFacilities:
+              type: array
+              description: Bar recreation facilities
+              items:
+                $ref: '#/components/schemas/CodeLabelDto'
+            paymentMeans:
+              $ref: '#/components/schemas/PaymentOptionDto'
+            schedules:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScheduleDto'
+              description: List of all schedules for opening/closing
+            happyHour:
+              $ref: '#/components/schemas/HappyHourDto'
+
+    BreakfastDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - description: Details for a breakfast
+          properties:
+            restaurantName:
+              type: string
+              description: restaurant name
+            type:
+              type: string
+              description: breakfast type
+            hot:
+              type: boolean
+              description: hot breakfast
+            cold:
+              type: boolean
+              description: cold breakfast
+            services:
+              type: array
+              items:
+                type: string
+              description: breakfast services
+            access:
+              description: information about conditions to get the breakfast
+              $ref: '#/components/schemas/PayableServiceDto'
+            schedules:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScheduleDto'
+              description: Opening schedule Shutdown period
+    CommonDescriptionDto:
+      properties:
+        breakfasts:
+          description: breakfasts common description
+          $ref: '#/components/schemas/DescriptionDto'
+        pools:
+          description: pools common description
+          $ref: '#/components/schemas/DescriptionDto'
+        fitnessCenters:
+          description: fitnessCenters common description
+          $ref: '#/components/schemas/DescriptionDto'
+        spas:
+          description: spas common description
+          $ref: '#/components/schemas/DescriptionDto'
+        meetingRooms:
+          description: meetingRooms common description
+          $ref: '#/components/schemas/DescriptionDto'
+    DescriptionDto:
+      properties:
+        marketing:
+          type: string
+          description: breakfast global description
+    CateringDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - description: Details for restaurants
+          properties:
+            code:
+              type: string
+              description: Restaurant id (code)
+            phoneIndex:
+              type: string
+              description: Restaurant Phone index
+            phoneNumber:
+              type: string
+              description: Restaurant Phone
+            email:
+              type: string
+              description: Restaurant email Address
+            rank:
+              type: number
+              format: integer
+              description: Restaurant rank
+            resDiaryId:
+              type: string
+              deprecated: true
+              description: resDiary code of the restaurant
+              example: "goldenarrowrestaurantbar"
+            bookingPartner:
+              type: object
+              description: Restaurant's Booking management systemn
+              properties:
+                id:
+                  type : string
+                  description : Id of the restaurant in the chosen system
+                  example : Sevenrooms_001
+                source:
+                  type: string
+                  description: Booking management system of the restaurant
+                  example: Sevenrooms
+            factsheetUrl:
+              type: string
+              description: Restaurant F&B Accor URL
+            accorPlus:
+              $ref: '#/components/schemas/AccorPlus'
+            brandUrl:
+              type: string
+              description: Restaurant brand URL
+            seatingCapacity:
+              type: integer
+              description: Max seats
+            chef:
+              type: string
+              description: Restaurant Chef
+            cuisineType:
+              type: string
+              description: Type of cuisine
+            awards:
+              type: array
+              items:
+                type: string
+              description: Classifications & Labels Names of Awards and Yeasr Won
+            awardYear:
+              type: string
+              description: Awards year
+            amenities:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+              description: All restaurant amenities
+            drinks:
+              type: array
+              items:
+                type: string
+              description: Caterings Drinks types
+            contact:
+              $ref: '#/components/schemas/ContactDto'
+            localization:
+              $ref: '#/components/schemas/LocalizationDto'
+            averageMealPrice:
+              type: integer
+              description: Average Meal Price
+            menus:
+              type: array
+              items:
+                $ref: '#/components/schemas/RestaurantMenuDto'
+              description: List of all menus
+            paymentMeans:
+              type: array
+              items:
+                $ref: '#/components/schemas/PaymentOptionDto'
+              description: Payments options Credit card
+            schedules:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScheduleDto'
+              description: Opening schedule Shutdown period
+            brunch:
+              $ref: '#/components/schemas/BrunchDto'
+              description: Restaurant brunch
+            services:
+              type: array
+              items:
+                $ref: '#/components/schemas/CodeLabelDto'
+            specialDiets:
+              type: array
+              items:
+                type: string
+    SpaDto:
+      description: Details for a spa
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - type: object
+          properties:
+            description:
+              type: string
+            type:
+              type: object
+              description: Type of wellness center
+              properties:
+                code:
+                  type : string
+                  description: Code of the type of wellness center
+                label:
+                  type: string
+                  description: Label of the type of wellness center
+
+            access:
+              $ref: '#/components/schemas/AccessDto'
+            equipments:
+              type: array
+              items:
+                $ref: '#/components/schemas/SpaEquipmentTypeDto'
+            factsheetUrl:
+              type: string
+              description: Wellness URL
+            contact:
+              $ref: '#/components/schemas/SpaContactDto'
+            products:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            schedules:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScheduleDto'
+    MeetingRoomDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - description: Details for a meeting room
+          properties:
+            code:
+              type: string
+              description: meetingRoom code
+            phone:
+              type: string
+              description: phone
+            email:
+              type: string
+              description: email
+            surfaceArea:
+              type: object
+              $ref: '#/components/schemas/MeasureDto'
+              description: surface area
+            ceillingHeight:
+              type: object
+              $ref: '#/components/schemas/MeasureDto'
+              description: ceilling height
+            roomCapacity:
+              type: object
+              $ref: '#/components/schemas/MeetingRoomCapacityDto'
+              description: room capacity
+            equipments:
+              type: object
+              $ref: '#/components/schemas/MeetingRoomServiceDto'
+              description: equipments
+            withPillars:
+              type: boolean
+              description: Does the meeting room contains pilars?
+            auditorium:
+              type: boolean
+              description: Is the meeting room an auditorium?
+            contact:
+              $ref: '#/components/schemas/ContactDto'
+            combination:
+              $ref: '#/components/schemas/CodeLabelDto'
+            floorCover:
+              $ref: '#/components/schemas/CodeLabelDto'
+            type:
+              $ref: '#/components/schemas/CodeLabelDto'
+            security:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            multimedia:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            furnitures:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            comfort:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            miscellaneous:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            connectivities:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            catering:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+
+    WeddingDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - description: Details for a wedding
+          properties:
+            ceremony:
+              type: string
+              description: ceremony
+            coordinator:
+              type: string
+              description: coordinator
+
+    MeasureDto:
+      type: object
+      properties:
+        metric:
+          type: number
+          description: metric
+        imperial:
+          type: number
+          description: imperial
+    AccorPlus:
+      type : object
+      properties:
+        programs:
+          type: array
+          items:
+            type: string
+            description: Liste des Programs. Actuellement, seulement la valeur EXPLORER est disponible
+        description:
+          type : string
+          description: Accor Plus description
+    MeetingRoomCapacityDto:
+      type: object
+      properties:
+        maxSeats:
+          type: integer
+          description: max seats
+        maxBoardroom:
+          type: integer
+          description: max board room
+        maxInClassroom:
+          type: integer
+          description: max in classroom
+        maxInUShape:
+          type: integer
+          description: max in ushape
+        maxInVShape:
+          type: integer
+          description: max in vshape
+        maxInTheater:
+          type: integer
+          description: max in theater
+        maxInRoundTables:
+          type: integer
+          description: max in round tables
+        maxInRoundTablesAndDancefloor:
+          type: integer
+          description: max in round tables and dancefloor
+        maxInRoundTablesAndOfficial:
+          type: integer
+          description: max in round tables and official
+        maxInRoundTablesAndOfficialAndDancefloor:
+          type: integer
+          description: max in round tables and official and dancefloor
+
+    MeetingRoomServiceDto:
+      type: object
+      properties:
+        wifi:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: wifi
+        highSpeedInternet:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: high speed internet
+        audioVisualEquipment:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: audio visual equipment
+        videoEquipement:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: video equipement
+        overheadProjector:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: overhead projector
+        lcdPlasmaDisplay:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: lcd plasma display
+        remoteControler:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: remote controler
+        screen:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: screen
+        telecall:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: tele call
+        videoCamera:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: video camera
+        videnfervideoconferencing:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: video conferencing
+        slideProjector:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: slide projector
+        inCeilingSpeaker:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: in ceiling speaker
+        soundproof:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: sound proof
+        superiorSoundSystem:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: superior sound system
+        paperBoard:
+          type: object
+          $ref: '#/components/schemas/PayableServiceDto'
+          description: paper board
+
+    FitnessCenterDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - description: Details for a fitness center
+          properties:
+            location:
+              type: object
+              $ref: '#/components/schemas/LocationEnumDto'
+              description: location
+            access:
+              type: object
+              $ref: '#/components/schemas/AccessDto'
+              description: paying access
+            equipments:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            amenities:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            services:
+              type: array
+              items:
+                $ref: '#/components/schemas/FacilityAmenityDto'
+            schedules:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScheduleDto'
+              description: Opening schedule Shutdown period
+            hasFitnessCoach:
+              type: boolean
+
+    ScheduleDto:
+      type: object
+      properties:
+        type:
+          type: string
+          description: Is a closing or an opening schedule
+          enum:
+            - OPEN
+            - CLOSE
+        name:
+          type: string
+          description: A name for this schedule
+        from:
+          type: string
+          description: Schedule's start date
+        to:
+          type: string
+          description: Schedule's end date
+        days:
+          type: array
+          description: Day by day detail
+          items:
+            $ref: '#/components/schemas/ScheduleDayDto'
+
+    UnavailableFacilitiesDto:
+      type: object
+      properties:
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnavailableFacilitiesItemDto'
+
+    UnavailableFacilitiesItemDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - BAR
+            - CATERING
+            - POOL
+            - SHOP
+            - FITNESS
+            - SPORT
+            - AMENITY
+        code:
+          type: string
+        name:
+          type: string
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityAmenityDto'
+        schedules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDto'
+    SpaContactDto:
+      allOf:
+        - $ref: '#/components/schemas/ContactDto'
+        - type: object
+          properties:
+            instituteMessage:
+              type: string
+    ContactDto:
+      type: object
+      description: contact information
+      properties:
+        phonePrefix:
+          type: string
+          description: Contact's phone prefix
+        phone:
+          type: string
+          description: Contact's phone
+        fax:
+          type: string
+          description: Contact's fax
+        mail:
+          type: string
+          description: Contact's mail
+        firstname:
+          type: string
+          description: Contact's firstname
+        lastname:
+          type: string
+          description: Contact's lastname
+    LocalizationDto:
+      type: object
+      description: localization
+      properties:
+        address:
+          $ref: '#/components/schemas/AddressDto'
+        gps:
+          $ref: '#/components/schemas/GpsDto'
+    AddressDto:
+      type: object
+      description: Restaurant address
+      properties:
+        street:
+          type: string
+          description: Address street
+        zipCode:
+          type: string
+          description: Address zip code
+        city:
+          type: string
+          description: Address city
+        country:
+          type: string
+          description: Address country
+        countryCode:
+          type: string
+          description: Address country code
+    GpsDto:
+      type: object
+      description: Gps coordinates
+      properties:
+        lng:
+          type: string
+          description: Longitude
+        lat:
+          type: string
+          description: Latitude
+    RestaurantMenuDto:
+      type: object
+      properties:
+        type:
+          type: string
+          description: Menu type
+        url:
+          type: string
+          description: Menu URL
+
+    ScheduleDayDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 'An enum representing the 7 day of week + special days'
+          $ref: '#/components/schemas/DayOfWeekDto'
+        label:
+          type: string
+          description: 'name of the day'
+        timeslots:
+          type: array
+          description: Opening or closing hours
+          items:
+            $ref: '#/components/schemas/TimeSlotDto'
+    TimeSlotDto:
+      type: object
+      properties:
+        from:
+          type: string
+          description: Time slot's start hour
+        to:
+          type: string
+          description: Time slot's end hour
+
+    PayableServiceDto:
+      type: object
+      properties:
+        free:
+          type: boolean
+          description: Is this service free or not ?
+        cost:
+          type: number
+          description: Price (in EUR)
+        pricingUnit:
+          type: string
+          description: Rate base on a unit / day / hour
+          enum:
+            - PER_UNIT
+            - PER_DAY
+            - PER_HOUR
+
+    LocationEnumDto:
+      type: string
+      enum:
+        - ON_SITE
+        - OFF_SITE
+
+    SpaEquipmentTypeDto:
+      type: string
+      enum:
+        - NUTRITION_CONFERENCES
+        - SHOP
+        - TEA_ROOM
+        - SPA_TREATMENT
+        - REDUCED_MOBILITY_FACILITIES
+        - FRESH_WHOLE
+        - WHEELCHAIR_ACCESSIBLE
+
+    FitnessCenterEquipmentTypeDto:
+      type: string
+      enum:
+        - FREE_WEIGHT
+        - LESSON_AVAILABLE
+        - ROWING_MACHINE
+        - EXERCICE_BIKE
+        - TREADMILL
+        - STRENGTH_EQUIPMENT
+        - FITNESS_MACHINE
+        - FITNESS_MACHINE_WITH_SCREEN
+        - WEIGHT_MACHINE
+        - CORE_TRAINING
+        - CARDIO_TRAINING
+        - AQUA_AEROBIC
+        - STATIONARY_BIKE
+        - CROSS_TRAINER
+        - TV_IN_ROOM
+        - TOWEL_AVAILABLE
+
+    PaymentOptionDto:
+      type: object
+      description: Payments means available
+      properties:
+        cash:
+          type: boolean
+          description: Is cash accepted ?
+        creditCard:
+          type: boolean
+          description: Is credit card accepted ?
+        acceptedCreditCards:
+          type: array
+          items:
+            type: string
+            description: accepted credit cards
+        cheque:
+          type: boolean
+          description: Is cheque accepted ?
+        voucher:
+          type: boolean
+          description: Is voucher accepted ?
+        luncheonVoucher:
+          type: boolean
+          description: Is Luncheon voucher accepted ?
+        holidayVoucher:
+          type: boolean
+          description: Is holiday voucher accepted ?
+        applePay:
+          type: boolean
+          description: Is Apple Pay accepted ?
+        contactless:
+          type: boolean
+          description: Is contactless accepted ?
+        other:
+          type: boolean
+          description: Is another payment option (different from above) is accepted ?
+    HappyHourDto:
+      type: object
+      description: bar happy-hour
+      properties:
+        paying:
+          type: boolean
+        schedules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDto'
+          description: List of all schedules for bar happy-hour
+    BrunchDto:
+      type: object
+      description: restaurant Brunch
+      properties:
+        description:
+          type: string
+          description: brunch description
+        averagePrice:
+          type: number
+          format: double
+        labels:
+          type: array
+          items:
+            type: string
+          description: Brunch types
+        schedules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDto'
+          description: List of all schedules for brunch
+    PoolDto:
+      allOf:
+        - $ref: '#/components/schemas/FacilityDto'
+        - description: Details for a pool
+          properties:
+            access:
+              $ref: '#/components/schemas/AccessDto'
+            type:
+              type: string
+              enum:
+                - INDOOR
+                - OUTDOOR
+            waterType:
+              type: string
+            heated:
+              type: boolean
+              description: Is this heated pool or not ?
+            size:
+              $ref: '#/components/schemas/PoolMeasureDto'
+            depth:
+              $ref: '#/components/schemas/PoolMeasureDto'
+            overflowing:
+              type: boolean
+            services:
+              type: array
+              items:
+                $ref: '#/components/schemas/PoolServiceDto'
+            schedules:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScheduleDto'
+              description: List of all schedules for opening/closing
+            security:
+              type: array
+              items:
+                properties:
+                  code:
+                    type: string
+                  label:
+                    type: string
+            swimmingLessons:
+              type: boolean
+
+    PoolMeasureDto:
+      type: object
+      properties:
+        minMeters:
+          type: number
+          format: double
+        maxMeters:
+          type: number
+          format: double
+        minFeet:
+          type: number
+          format: double
+        maxFeet:
+          type: number
+          format: double
+
+    GlobalFacilitiesDto:
+      type: object
+      properties:
+        generalInformation:
+          $ref: '#/components/schemas/HotelGeneralInformationDto'
+        catering:
+          $ref: '#/components/schemas/CateringServiceDto'
+        event:
+          $ref: '#/components/schemas/EventServiceDto'
+        family:
+          $ref: '#/components/schemas/FamilyServiceDto'
+        wellbeing:
+          $ref: '#/components/schemas/WellBeingServiceDto'
+        sports:
+          type: array
+          items:
+            $ref: '#/components/schemas/SportActivityDto'
+
+    CateringServiceDto:
+      type: object
+      properties:
+        inventory:
+          $ref: '#/components/schemas/CateringInventoryDto'
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/CateringAmenityDto'
+
+    CateringInventoryDto:
+      type: object
+      properties:
+        restaurants:
+          type: integer
+          description: Number of restaurants
+        bars:
+          type: integer
+          description: Number of bars
+
+    CateringAmenityDto:
+      type: object
+      description: Catering amenities
+      properties:
+        code:
+          $ref: '#/components/schemas/CateringAmenityCode'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityAmenityDto'
+
+    EventServiceDto:
+      type: object
+      properties:
+        inventory:
+          $ref: '#/components/schemas/EventInventoryDto'
+        services:
+          items:
+            type: array
+            $ref: '#/components/schemas/EventAmenityDto'
+        information:
+          type: object
+          properties:
+            hybrid:
+              type : boolean
+              example: true
+              description: Flag to know wether the meeting-rooms might be used in a hybrid setup (visio & teleconference) or not
+
+
+    EventInventoryDto:
+      type: object
+      properties:
+        meetingRooms:
+          type: integer
+          description: Number of meeting rooms
+
+    FamilyServiceDto:
+      type: object
+      properties:
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/FamilyAmenityDto'
+
+    FamilyAmenityDto:
+      type: object
+      description: Family amenities
+      properties:
+        code:
+          $ref: '#/components/schemas/FamilyAmenityCode'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityAmenityDto'
+
+    WellBeingServiceDto:
+      type: object
+      properties:
+        pools:
+          type: array
+          items:
+            $ref: '#/components/schemas/WellBeingPoolDto'
+        fitnessCenters:
+          type: array
+          items:
+            $ref: '#/components/schemas/WellBeingFitnessDto'
+
+    WellBeingPoolDto:
+      type: object
+      properties:
+        name:
+          type: string
+        paying:
+          type: boolean
+        location:
+          $ref: '#/components/schemas/LocationEnumDto'
+        type:
+          type: string
+          enum:
+            - INDOOR
+            - OUTDOOR
+
+    WellBeingFitnessDto:
+      type: object
+      properties:
+        name:
+          type: string
+        paying:
+          type: boolean
+        location:
+          $ref: '#/components/schemas/LocationEnumDto'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FitnessAmenityDto'
+
+    FitnessAmenityDto:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/FitnessCode'
+        label:
+          type: string
+        paying:
+          type: boolean
+
+    SportActivityDto:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/SportCode'
+        label:
+          type: string
+        location:
+          $ref: '#/components/schemas/LocationEnumDto'
+        paying:
+          type: boolean
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/CodeLabelDto'
+
+    HotelGeneralInformationDto:
+      type: object
+      properties:
+        hotel:
+          $ref: '#/components/schemas/HotelGeneralServiceDto'
+        desk:
+          $ref: '#/components/schemas/DeskServiceDto'
+        shops:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShopDto'
+        parkings:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParkingDto'
+
+    DeskServiceDto:
+      type: object
+      properties:
+        staffLanguages:
+          type: array
+          items:
+            type: string
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskAmenityDto'
+
+    HotelGeneralServiceDto:
+      type: object
+      properties:
+        inventory:
+          $ref: '#/components/schemas/HotelRoomsInventoryDto'
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelGeneralAmenityDto'
+        contacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelContactDto'
+        accessibilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/HotelAccessibilitiesDto'
+
+    HotelRoomsInventoryDto:
+      type: object
+      properties:
+        roomApartments:
+          type: integer
+        bungalowsOrVillas:
+          type: integer
+        reducedMobilityRooms:
+          type: integer
+        connectingRooms:
+          type: integer
+        familyRooms:
+          type: integer
+        nonSmokingRooms:
+          type: integer
+        floors:
+          type: integer
+
+    HotelGeneralAmenityDto:
+      type: object
+      description: General amenities
+      properties:
+        code:
+          $ref: '#/components/schemas/HotelGeneralAmenityCode'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityAmenityDto'
+
+    HotelAccessibilitiesDto:
+      type: object
+      description : hotel accessibility information
+      properties:
+        category:
+          type : object
+          properties:
+            code:
+              type : string
+              example : "AVAILABLE_AREA"
+              enum:
+                - AVAILABLE_AREA
+                - UNAVAILABLE_AREA
+                - AVAILABLE_SERVICES
+            label:
+              type : string
+              description : translated label of the category
+              example: "Available accessible services"
+        facilities:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                example : "AHF28"
+              label:
+                type: string
+                example: "Service animals are welcome"
+
+
+
+    HotelContactDto:
+      type: object
+      description: Hotel contact
+      properties:
+        phonePrefix:
+          type: string
+          description: Prefix of the contact phone number
+          example: "33"
+        phone:
+          type: string
+          description: phone number of the hotels' contact
+          example: "0667788990"
+        mail:
+          type: string
+          description: email address of the hotels' contact
+          example: "reservation@accor.com"
+        firstname:
+          type: string
+          description: firstname of the hotels' contact
+        lastname:
+          type: string
+          description: lastname of the hotels' contact
+        code:
+          type: string
+          enum:
+            - GROUP_RESERVATION
+            - FRONT_OFFICE
+            - RESERVATION_MANAGER
+            - GENERAL_MANAGER
+          description: Hotels' contact type code
+          example: "GROUP_RESERVATION"
+        label:
+          type: string
+          description: Hotels' contact type label
+          example: "Responsable des réservations groupe"
+    DeskAmenityDto:
+      type: object
+      description: Desk amenities
+      properties:
+        code:
+          $ref: '#/components/schemas/DeskAmenityCode'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityAmenityDto'
+
+    ShopDto:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/ShopCode'
+        label:
+          type: string
+
+    ParkingDto:
+      type: object
+      properties:
+        name:
+          type: string
+        paying:
+          type: boolean
+        places:
+          type: integer
+        accessType:
+          $ref: '#/components/schemas/CodeLabelDto'
+        location:
+          $ref: '#/components/schemas/CodeLabelDto'
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParkingAmenityDto'
+        localization:
+          $ref: '#/components/schemas/LocalizationDto'
+        access:
+          allOf:
+            - $ref: '#/components/schemas/AccessDto'
+            - type: object
+              properties:
+                wayFromHotel:
+                  $ref: '#/components/schemas/CodeLabelDto'
+        reducedMobilityPlaces:
+          type: number
+        type:
+          $ref: '#/components/schemas/CodeLabelDto'
+        duration:
+          type: array
+          items:
+            $ref: '#/components/schemas/DurationDto'
+
+
+
+    ParkingAmenityDto:
+      type: object
+      description: Parking amenities
+      properties:
+        code:
+          $ref: '#/components/schemas/ParkingAmenityCode'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityAmenityDto'
+
+    EventAmenityDto:
+      type: object
+      description: Event amenities
+      properties:
+        code:
+          $ref: '#/components/schemas/EventAmenityCode'
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacilityAmenityDto'
+
+    CateringAmenityCode:
+      type: string
+      enum:
+        - ROOM_SERVICE
+        - BREAKFAST
+        - BEVERAGE_MACHINE
+        - BBQ
+        - RESTAURANT
+        - BAR
+
+    EventAmenityCode:
+      type: string
+      enum:
+        - BUSINESS_CENTER
+        - MEETING_ROOMS
+
+    FamilyAmenityCode:
+      type: string
+      enum:
+        - BABYSITTING
+        - CHILD_FACILITIES
+        - CHILD_EQUIPMENTS
+
+    HotelGeneralAmenityCode:
+      type: string
+      enum:
+        - LAUNDRY
+        - WIFI
+        - ENTERTAINMENT
+        - LOUNGE
+        - PET
+        - WHEELCHAIR_ACCESS
+        - REDUCED_MOBILITY_FACILITIES
+        - NON_SMOKING
+        - ELEVATOR
+        - AIR_CONDITIONING
+
+    DeskAmenityCode:
+      type: string
+      enum:
+        - CHECKIN_CHECKOUT_FACILITIES
+        - PORTER
+        - LUGGAGE_STORAGE
+        - CAR_LOAN_SERVICE
+        - LIMOUSINE
+        - DESK_EQUIPMENTS
+        - CONCIERGE
+        - IRON
+        - SAFE_DEPOSIT
+        - CURRENCY_EXCHANGE
+        - SHUTTLE
+
+    ShopCode:
+      type: string
+      enum:
+        - ART_GALLERY
+        - BEAUTY_SALON
+        - HAIR_SALON
+        - GIFT_NEWS_SHOP
+        - BOOK_STORE
+        - CLOTHING_STORE
+        - SAFE_DEPOSIT
+        - PHARMACY
+        - SHOPPING_MALL
+        - GOURMET_SHOP
+
+    FitnessCode:
+      type: string
+      enum:
+        - HAMMAM
+        - JACUZZI
+        - MASSAGE
+        - SAUNA
+        - SPA
+        - THALASSO
+        - TURKSTEAMBATH
+        - SOLARIUM
+        - THERMALSPA
+        - TANNINGSALON
+
+    ParkingAmenityCode:
+      type: string
+      enum:
+        - SECURITY
+        - PARKING_INFORMATION
+
+    SportCode:
+      type: string
+      enum:
+        - ATHLETICS_STADIUM
+        - BADMINTON
+        - POOL_TABLE
+        - PETANQUE
+        - CROQUET
+        - CROSS_COUNTRY_SKIING
+        - DART
+        - HORSEBACK_RIDING
+        - SEA_FISHING
+        - FOOTBALL
+        - MINI_GOLF
+        - GYMNASTICS_COURSE
+        - JET_SKI
+        - JOGGING_TRACK
+        - KARTING
+        - KAYAKING
+        - BODYBUILDING
+        - PARASAILING
+        - SKATING_RINK
+        - PEDAL_BOAT
+        - SCUBA_DIVING
+        - DOWNHILL_SKIING
+        - QUAD_BIKES
+        - RIVER_RAFTING
+        - RAFTING
+        - SWIMMING
+        - ROLLER_SKATING
+        - ROWING
+        - WATER_SKIING
+        - BASKETBALL_COURT
+        - BIKE_RACKS
+        - BOAT_TOURS
+        - BOWLING
+        - GLASS_BOTTOM_BOAT
+        - GYM
+        - PRIVATE_BEACH
+        - SAILING
+        - SNORKELLING
+        - VOLLEYBALL
+        - WIND_SURFING
+        - SQUASH_COURT
+        - TABLE_TENNIS
+        - ARCHERY
+        - GOLF
+        - TENNIS
+    DayOfWeekDto:
+      type: string
+      enum:
+        - MONDAY
+        - TUESDAY
+        - WEDNESDAY
+        - THURSDAY
+        - FRIDAY
+        - SATURDAY
+        - SUNDAY
+        - WEEKEND
+        - BANK_HOLIDAYS
+        - WEEKEND_AND_BANK_HOLIDAYS
+        - EVERYDAY
+    DurationDto:
+      type: string
+      enum:
+        - MONTHLY
+        - WEEKLY
+    CodeLabelDto:
+      type: object
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+
+    FacilityAmenityDto:
+      type: object
+      properties:
+        code:
+          type: string
+        paying:
+          type: boolean
+        label:
+          type: string
+
+    PoolServiceDto:
+      type: object
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+
+    ErrorListDto:
+      type: object
+      properties:
+        errors:
+          type: array
+          description: error
+          items:
+            $ref: '#/components/schemas/ErrorDto'
+    ErrorDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The code of the error
+        field:
+          type: string
+          description: The field of the error
+        message:
+          type: string
+          description: The error message

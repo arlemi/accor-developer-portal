@@ -1,0 +1,47 @@
+---
+title: "How to use it"
+---
+
+## How to use it?
+
+#### HTTP Methods
+
+The API is accessible only through the Https protocol and only accepts **HTTP POST** requests.  
+  
+**It's made to modify information**.
+
+UAT base URL:   
+  
+"[https://rec-api.accor.com/loyalty/](https://rec-api.accor.com/loyalty/)"  
+  
+PRO base URL:   
+  
+"[https://api.accor.com/loyalty/](https://api.accor.com/loyalty/)"
+
+UAT Example:
+
+"[https://rec-api.accor.com/loyalty/v1/members/](https://rec-api.accor.com/loyalty/v1/members/)\{pmid\}/link"
+
+"[https://rec-api.accor.com/loyalty/v1/members/](https://rec-api.accor.com/loyalty/v1/members/)\{pmid\}/unlink"
+
+#### **HTTP Response codes**
+
+We use conventional HTTP response codes to indicate the success or failure of an API request.
+
+- *Codes in the **2xx** range indicate success.*
+- *Codes in the **4xx** range indicate an error.*
+- *Codes in the **5xx** range indicate an server error.*
+
+Some **4xx** errors that could be handled programmatically include an error code that briefly explains the error reported.
+
+LOYALTY\_ACCOUNT\_ERROR
+
+ANOTHER\_ONGOING\_LINK\_ACCOUNT
+
+ELIGIBLE\_CHANGE\_FOR\_ONGOING\_LINK\_ACCOUNT
+
+LOYALTY\_ACCOUNT\_UNLINKED\_COMMITTED
+
+LOYALTY\_ACCOUNT\_UNICITY\_ERROR
+
+LOYALTY\_ACCOUNT\_EVENT\_ERROR

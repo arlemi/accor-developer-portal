@@ -1,0 +1,37 @@
+---
+title: "How to use it"
+---
+
+## How to use
+
+## Base URL
+
+Call the product under `/api/hub/<label>/search` on the gateway host of the target
+environment. The label is fixed per environment and unchanged by the migration:
+`dev` (dev), `sandbox-2` (rec), `oat` (preprod), `pro` (prod) — for example
+`/api/hub/pro/search` in production. GraphQL is at `…/search/graphql`; REST operations
+sit directly under the basePath, for example `GET …/search/healthcheck` or
+`GET …/search/property/{id}`.
+
+## Required headers
+
+- **`apikey`** (or **`x-api-key`**) — your existing application key, on every
+  operation. It is unchanged by the migration and one application key works across
+  both Meetings & Events products — no re-subscription is required.
+- **`channelid`** — the identifier of your calling channel, on every operation
+  except `healthcheck` and `version` (GraphQL included). Missing: `400`;
+  unknown channel: `401`.
+
+```http
+POST /api/hub/pro/search/graphql
+apikey: <your-api-key>
+channelid: <your-channel-id>
+Content-Type: application/json
+```
+
+## Notes
+
+- Only the declared paths (listed in the description) are routed; any other path
+  returns a `404` with the standard not-found body.
+- Dev only: the optional `x-target-env` header selects the backend sub-environment
+  (`dev`, `qa`, `sandbox`, `uat`); absent or unknown, `dev` is used.

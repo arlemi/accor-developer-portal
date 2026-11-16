@@ -1,0 +1,24 @@
+---
+title: "Overview"
+---
+
+## Travelpros LGO BFF for ME HUB
+
+GraphQL back for front (BFF) of the new LGO (Leisure Online) front.
+
+It exposes the same BFF as `Travelpros LOL BFF` (hotel search, rooms, options, bookings and RFP requests)
+behind a single GraphQL endpoint, on a path of its own.
+
+## Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/api/lgo/v1/graphql` | GraphQL endpoint |
+
+The path is the same on every environment; the gateway host selects the backend.
+
+## Consumers
+
+This API is dedicated to the new LGO front (Nuxt), browser side.
+
+TODO: complete with the business description validated by the LGO team.

@@ -1,0 +1,50 @@
+---
+title: "How to use it"
+---
+
+## How to use it
+
+#### HTTP Methods
+
+The API is accessible only through the HTTPS protocol and only accepts **HTTP GET** requests. It's made to retrieve information only, not to modify it.
+
+UAT base URL: `https://rec-api.accor.com/catalog/`
+
+PRO base URL: `https://api.accor.com/catalog/`
+
+UAT example: `https://rec-api.accor.com/catalog/v1/inventory/hotels`
+
+#### HTTP response codes
+
+We use conventional HTTP response codes to indicate the success or failure of an API request.
+
+- Codes in the **2xx** range indicate success.
+- Codes in the **4xx** range indicate an error.
+- Codes in the **5xx** range indicate a server error.
+
+Some **4xx** errors that could be handled programmatically include an error code that briefly explains the error reported.
+
+#### Squiggly filter
+
+Our API supports Squiggly, a Jackson JSON PropertyFilter which selects properties of an object, list or map using a subset of the Facebook Graph API filtering syntax. Filter fields on the query string like so: `?fields=type,formats.format`. See [Squiggly on GitHub](https://github.com/bohnman/squiggly).
+
+#### HTTP Accept-Language
+
+The API supports the `Accept-Language` HTTP header. When the header contains no language, or one the API can't support, messages are returned in the default language (English).
+
+## Example
+
+#### Using CATALOG Hotel inventory
+
+This service provides the status and last update date of every hotel listed.
+
+```json
+[
+  {
+    "lastUpdate": "2022-06-13T15:44:39.172+02:00",
+    "code": "5544",
+    "status": "OPEN",
+    "crs": "TARS"
+  }
+]
+```

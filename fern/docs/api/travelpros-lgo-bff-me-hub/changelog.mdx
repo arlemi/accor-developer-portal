@@ -1,0 +1,12 @@
+---
+title: "Changelog"
+---
+
+## Changelog
+
+## 1.0.0
+
+- Second API of the LGO BFF for the new LGO front, on its own path `/api/lgo/v1/graphql` (the first one, `Travelpros LOL BFF`, keeps `/api/hub/<instance>/v1/graphql`).
+- Same behavior as the Apigee `graphql` route of `MEETINGS_AND_EVENTS_Graphql_v1`: `POST`, backend path `/leisure/graphql/x`.
+- CORS: `allowedHeaders` left unset, so the front's custom headers (`locale`, `user`, `tgll-token`, `tgllhb-token`, `identification`) are not refused in the pre-flight response.
+- Only the routes declared in the contract are exposed.

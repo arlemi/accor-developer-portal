@@ -1,0 +1,26 @@
+---
+title: "Overview"
+---
+
+## Asset Contracts API
+
+## Responsibility
+
+The Asset Contracts API provides the **contracts that govern the use of Accor digital assets** (images, videos and other media): who owns the rights, which brands, territories and media channels are covered, and for what period.
+
+It is the reference entry point to publish contract data from a source system and to consult it from any application that needs to know whether an asset can be used.
+
+## What it covers
+
+- Searching and browsing contracts, filtered by contract number, workflow status or record type.
+- Retrieving the full detail of a contract: identification, validity period, rights scope (brands, territories, media) and the usage scope computed by Accor.
+- Creating a contract or updating it from a source system, an existing contract being only replaced by more recent data.
+
+## What it does not cover
+
+- It does not store or deliver the assets themselves, only the contracts attached to them.
+- It does not decide on the usage of an asset: it supplies the contract scope, the decision is left to the consuming application.
+
+## Access
+
+Calls must be authenticated with a token issued by Accor's identity provider. Available to partners through the Accor Developer Hub. Support: accor.openapi.support@accor.com.

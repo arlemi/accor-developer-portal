@@ -1,0 +1,12 @@
+---
+title: "Changelog"
+---
+
+## Changelog
+
+## 1.0.0
+
+- Migration of the `MEETINGS_AND_EVENTS_BFF` Apigee proxy to the APIM platform (CI v2).
+- The BFF sub-environment is now selected with the `x-target-env` header instead of a path segment.
+- New basepath: `/bff/meeting-and-events/v1` (was `/bff/meeting-and-events/{env}/v1`).
+- Only the routes declared in the contract are exposed.

@@ -1,0 +1,2677 @@
+openapi: 3.0.3
+x-project-id: loyalty-burn
+info:
+  version: 1.3.3
+  title: Loyalty Burn
+  description: Loyalty Burn Apis for Partners, Brands, FnB, Hotels et Partners Experiences.
+servers:
+  - url: 'https://rec-api.accor.com'
+  - url: 'https://api.accor.com'
+security:
+  - ApiKeyAuth: []
+  - bearerAuth: []
+paths:
+
+  /loyalty/v1/burn/burnpoints:
+    post:
+      tags:
+        - Partner Burn Points
+      summary: >-
+        Provide a payment service using ALL Loyalty Points. Use for payment on
+        Partner platform in two ways; 1.Instantly or Directly Burn Points
+        payment process using present time date (same as current transaction
+        date) for pointsDebitDate. 2.Reserve or Block points to be debited later
+        in a Burn Points payment process using future date for
+        pointsDebitDate.You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee
+        API key. You are calling with a Basic Auth.Use Accor
+        Loyalty.
+      operationId: burnPointsUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: Idempotencykey
+          in: header
+          description: Request unique ID / Unique UUID key for each request.
+          example: request_unique_ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: PartnerBurnPointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerBurnPointRequest'
+            example:
+              pointsDebitDate: '2022-11-14'
+              partnerCode: '511'
+              pmid: '1949404A'
+              amountOfPoints: '2148'
+              grossAmount: '25.50'
+              taxExcludedPrice: '18.40'
+              currency: 'USD'
+              partnerOperationId: 'transaction_ID'
+              transactionlabel: 'Burn ALL Activities - Activity Name - Transaction ID number'
+              transactionType: ADJ
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/PartnerBurnPointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected
+            for account status not
+            open.</td><td></td></tr><tr><td>TRANSACTION_ALREADY_PROCESSED</td><td>Rejected
+            for a payment transaction already processed or used. Partner
+            Operation ID provided has been already
+            used.</td><td></td></tr><tr><td>AMOUNT_VERSUS_POINTS_MISMATCH</td><td>
+            Rejected for a mismatch convertion between gross amount provided and
+            number of
+            points.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted by the member, hence ineligible for
+            burn.</td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Rejected
+            for unknown or invalid
+            PMID</td><td></td></tr><tr><td>INVALID_PMID</td><td>Rejected for
+            invalid PMID
+            format.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid local amount including VAT
+            format.</td><td></td></tr><tr><td>INVALID_NB_POINTS</td><td>Rejected
+            for invalid format of number of points non Integer
+            value.</td><td></td></tr><tr><td>INVALID_TRANSACTION_LABEL</td><td>Rejected
+            for invalid Transaction
+            Label.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid gross amount (VAT
+            included)</td><td></td></tr><tr><td>INVALID_ATTRIBUTE_FOR_ADJUSTMENT</td><td>When
+            a field other than amountOfPoints, grossAmount or transactionType
+            has changed when requesting adjustement for a
+            transaction.</td><td></td></tr><tr><td>OUT_OF_DELAY_POINT_DEBIT_DATE</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_TRANSACTION_ID</td><td>If for an
+            adjustment the partnerOperationId provided doesn’t match an existing
+            one previously submitted for blocking
+            points.</td></tr><tr><td>NOT_ENOUGH_POINTS_FOR_ADJUSTMENT</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_ATTRIBUTE</td><td>One of the
+            attributes doesn’t match the expected format</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BurnPointsFunctionalError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'  
+  /loyalty/v1/burn/refundburnpoints:
+    post:
+      tags:
+        - Refund Burn Points
+      summary: >-
+        Full Accor Loyalty Points reimbursement. You are calling with a Bearer Token
+        (OIDC JWT with PMID claim) and an Apigee API key. You are calling with a
+        Basic Auth.
+      operationId: refundBurnPointsUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: PartnerRefundBurnPointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerRefundBurnPointRequest'
+            example:
+              partnerCode: "512"
+              pmid: 0883662A
+              requestUniqueId: 12eb8ec2-dcc3-4f6b-9fad-8eaed9c1bc2b
+              transactionId: D9C1-BC2B
+              transactionLabel: >-
+                Burn Regularization ALL Mobility services or Burn Regularization
+                ALL Experiences= SupplierName or FleetName or ActivityName –
+                Trip ID or OrderID= Partner Display TripID or OrderID.
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/PartnerBurnPointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>TRANSACTION_DO_NOT_EXIST</td><td>Rejected
+            because transaction do not
+            exist.</td><td></td></tr><tr><td>TRANSACTION_ALREADY_CANCELLED</td><td>Rejected
+            because transaction has been already
+            cancelled.</td><td></td></tr><tr><td>INVALID_REGULARIZATION_LABEL</td><td>
+            Rejected for invalid Regularization
+            Label.</td><td></td></tr><tr><td>UNKNOWN_PMID</td><td>Rejected for
+            unknown
+            PMID.</td><td></td></tr><tr><td>INVALID_PMID</td><td>Rejected for
+            invalid PMID
+            format.</td><td></td></tr><tr><td>INVALID_REQUEST_UNIQUE_ID</td><td>Rejected
+            for invalid requestUnique ID.</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  /loyalty/v1/burn/releasepoints:
+    post:
+      tags:
+        - Partner Release Points
+      summary: >-
+        Retrieve Burn eligibility to redeem Accor Loyalty Points in a payment
+        service. You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee API
+        key. You are calling with a Basic Auth.
+      operationId: releasePointsPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: PartnerReleasePointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerReleasePointRequest'
+            example:
+              partnerCode: "512"
+              partnerOperationid: D9C1-BC2B
+              transactionType: RLS
+              cancellationRate: 50
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/PartnerBurnPointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>UNKNOWN_PMID</td><td>Rejected
+            for unknown
+            PMID.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected
+            for account status not
+            open.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted.</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  /loyalty/v1/burn/isburneligible:
+    get:
+      tags:
+        - Partner Burn Eligibility
+      summary: >-
+        Retrieve Burn eligibility to redeem Accor Loyalty Points in a payment
+        service.You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee API
+        key
+      operationId: isEligibleUsingGET
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: pmid
+          in: query
+          description: The ALL Loyalty Personal Member ID
+          example: 0883662A
+          required: true
+          schema:
+            type: string
+        - name: partnerCode
+          in: query
+          description: The partner code
+          example: 50
+          required: true
+          schema:
+            type: string    
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/IsEligibleResponseEntity'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><td>UNKNOWN_PMID</td><td>Rejected
+            for unknown
+            PMID.</td></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '412' :
+          description: >-
+            Precondition failed<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected for account status not open.
+            PMID.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted.</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  /loyalty/v1/currencyrate/:
+    get:
+      tags:
+        - Currency Rate
+      summary: >-
+        Retrieve a currency list of exchange rate information for payment
+        service. You are calling with a Basic Auth.
+      operationId: currencyRateListUsingGET_11
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CurrencyRateListResponseEntity'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  '/loyalty/v1/currencyrate/{currency}':
+    get:
+      tags:
+        - Currency Rate
+      summary: >-
+        Retrieve a currency exchange rate for payment service. You are calling
+        with a Basic Auth.
+      operationId: currencyRateUsingGET_11
+      parameters:
+        - name: currency
+          in: path
+          description: >-
+            The ISO4217 code for currency used. There is three-digit code number
+            assigned to each currency. The rate at which one currency will be
+            exchanged for another.
+          example: COP
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CurrencyRateResponseEntity'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError' 
+  /loyalty/v1/earnburnrates/{partnerCode}:
+    get:
+      tags:
+        - Partner Conversion Rate
+      summary: >-
+        Retrieve a conversion rates information in order to convert euro
+        currency value to points.You are calling with a Basic Auth.
+      operationId: conversionRateUsingGET
+      parameters:
+        - name: partnerCode
+          in: path
+          description: The partner code
+          example: 50
+          required: true
+          schema:
+            type: string 
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/EarnBurnPointsRatio'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+  
+
+  /loyalty/v1/brand/burnpoints:
+    post:
+      tags:
+        - Brand Burn Points
+      summary: >-
+        Provide a payment service using ALL Loyalty Points. Use for payment on
+        Brand platform.You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee
+        API key. You are calling with a Basic Auth.Use Accor
+        Loyalty.
+      operationId: brandBurnUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: Idempotencykey
+          in: header
+          description: Request unique ID / Unique UUID key for each request.
+          example: request_unique_ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: BrandBurnPointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrandBurnPointRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BrandBurnPointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected
+            for account status not
+            open.</td><td></td></tr><tr><td>TRANSACTION_ALREADY_PROCESSED</td><td>Rejected
+            for a payment transaction already processed or used. Partner
+            Operation ID provided has been already
+            used.</td><td></td></tr><tr><td>AMOUNT_VERSUS_POINTS_MISMATCH</td><td>
+            Rejected for a mismatch convertion between gross amount provided and
+            number of
+            points.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted by the member, hence ineligible for
+            burn.</td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Rejected
+            for unknown or invalid
+            PMID</td><td></td></tr><tr><td>INVALID_PMID</td><td>Rejected for
+            invalid PMID
+            format.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid local amount including VAT
+            format.</td><td></td></tr><tr><td>INVALID_NB_POINTS</td><td>Rejected
+            for invalid format of number of points non Integer
+            value.</td><td></td></tr><tr><td>INVALID_TRANSACTION_LABEL</td><td>Rejected
+            for invalid Transaction
+            Label.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid gross amount (VAT
+            included)</td><td></td></tr><tr><td>INVALID_ATTRIBUTE_FOR_ADJUSTMENT</td><td>When
+            a field other than amountOfPoints, grossAmount or transactionType
+            has changed when requesting adjustement for a
+            transaction.</td><td></td></tr><tr><td>OUT_OF_DELAY_POINT_DEBIT_DATE</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_TRANSACTION_ID</td><td>If for an
+            adjustment the partnerOperationId provided doesn’t match an existing
+            one previously submitted for blocking
+            points.</td></tr><tr><td>NOT_ENOUGH_POINTS_FOR_ADJUSTMENT</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_ATTRIBUTE</td><td>One of the
+            attributes doesn’t match the expected format</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BurnPointsFunctionalError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  /loyalty/v1/burn/brand/eligibility:
+    get:
+      tags:
+        - Brand Burn Eligibility
+      summary: >-
+        Retrieve a Brand Burn eligibility to redeem Accor Loyalty Points in a
+        payment service.You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee
+        API key
+      operationId: checkEligibilityUsingGET
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: pmid
+          in: query
+          description: The ALL Loyalty Personal Member ID
+          example: 0883662A
+          required: true
+          schema:
+            type: string
+        - name: brandCode
+          in: query
+          description: The brand code
+          example: NOV
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>UNKNOWN_PMID</td><td>Rejected
+            for unknown
+            PMID.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected
+            for account status not
+            open.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted.</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  '/loyalty/v1/brand/conversionrate/{brandCode}':
+    get:
+      tags:
+        - Brand Conversion Rate
+      summary: >-
+        Retrieve a conversion rates information in order to convert euro
+        currency value to points.You are calling with a Basic Auth.
+      operationId: burnRatesUsingGET
+      parameters:
+        - name: brandCode
+          in: path
+          description: The brand code
+          example: NOV
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnPointsRatio'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  /loyalty/v1/brand/releasepoints:
+    post:
+      tags:
+        - Brand Release Points
+      summary: >-
+        Following a burn operation (via the brand burn points service) by the Accor group brand entities (Hotels, Spas, Restaurants, etc.), points are temporarily blocked while the burn request is processed. In the event of an error on the burn request, and thanks to this service, it is possible to unblock the blocked points. 
+        You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee API key. 
+        You are calling with a Basic Auth.
+      operationId: releasePointsUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: brandReleasePointRequest
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrandReleasePointRequest'
+            example:
+              pmid: 1856096A
+              transactionId: TRANSA10000220
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BrandReleasePointResponse'
+              example:
+                transactionId: TRANSA10000220
+                pointsReleased: 1000
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>EMPTY_PMID</td><td>Parameter PMID is empty.
+            </td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Malformated pmid.</td><td></td></tr>
+            <tr><td>EMPTY_TRANSACTION_ID</td><td>Empty transaction Id.</td><td></td></tr>
+            <tr><td>UNKNOWN_PMID</td><td>Rejected for unknown PMID.</td></tr>
+            <tr><td>INVALID_TRANSACTION_ID</td><td>Invalid transaction Id.</td></tr>
+            <tr><td>INVALID_TRANSACTION_STATUS</td><td>Invalid transaction status.</td></tr>
+            </table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+  /loyalty/v1/burn/fnb/eligibility:
+    get:
+      tags:
+        - FnB Burn Eligibility
+      summary: Get burn eligibility for given brandCode and pmid. You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee API key
+      operationId: checkEligibilityFnBUsingGET
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: pmid
+          in: query
+          description: The ALL Loyalty Personal Member ID
+          example: 0883662A
+          required: true
+          schema:
+            type: string
+        - name: brandCode
+          in: query
+          description: The brand code
+          example: NOV
+          required: true
+          schema:
+            type: string        
+        - name: currency
+          in: query
+          description: the currency
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>UNKNOWN_PMID</td><td>Rejected
+            for unknown
+            PMID.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected
+            for account status not
+            open.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted.</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+             
+    
+ 
+  '/loyalty/v1/fnb/conversionrate/{hotelCode}':
+    get:
+      tags:
+        - FnB Conversion Rate
+      summary: >-
+        Retrieve a conversion rates information in order to convert euro
+        currency value to points.You are calling with a Basic Auth.
+      operationId: burnRatesFnBUsingGET
+      parameters:
+        - name: hotelCode
+          in: path
+          description: The hotel code
+          example: NOV
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnPointsRatio'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'      
+  /loyalty/v1/burn/fnb/burnpoints:
+    post:
+      tags:
+        - FNB Burn Points
+      summary: >-
+        Provide a payment service using ALL Loyalty Points. Use for payment on
+        FNB platform.You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee
+        API key. You are calling with a Basic Auth.Use Accor
+        Loyalty.
+      operationId: fnbBurnUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: Idempotencykey
+          in: header
+          description: Request unique ID / Unique UUID key for each request.
+          example: request_unique_ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: FnbBurnPointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FnbBurnPointRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/FnbBurnPointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected
+            for account status not
+            open.</td><td></td></tr><tr><td>TRANSACTION_ALREADY_PROCESSED</td><td>Rejected
+            for a payment transaction already processed or used. Partner
+            Operation ID provided has been already
+            used.</td><td></td></tr><tr><td>AMOUNT_VERSUS_POINTS_MISMATCH</td><td>
+            Rejected for a mismatch convertion between gross amount provided and
+            number of
+            points.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted by the member, hence ineligible for
+            burn.</td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Rejected
+            for unknown or invalid
+            PMID</td><td></td></tr><tr><td>INVALID_PMID</td><td>Rejected for
+            invalid PMID
+            format.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid local amount including VAT
+            format.</td><td></td></tr><tr><td>INVALID_NB_POINTS</td><td>Rejected
+            for invalid format of number of points non Integer
+            value.</td><td></td></tr><tr><td>INVALID_TRANSACTION_LABEL</td><td>Rejected
+            for invalid Transaction
+            Label.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid gross amount (VAT
+            included)</td><td></td></tr><tr><td>INVALID_ATTRIBUTE_FOR_ADJUSTMENT</td><td>When
+            a field other than amountOfPoints, grossAmount or transactionType
+            has changed when requesting adjustement for a
+            transaction.</td><td></td></tr><tr><td>OUT_OF_DELAY_POINT_DEBIT_DATE</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_TRANSACTION_ID</td><td>If for an
+            adjustment the partnerOperationId provided doesn’t match an existing
+            one previously submitted for blocking
+            points.</td></tr><tr><td>NOT_ENOUGH_POINTS_FOR_ADJUSTMENT</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_ATTRIBUTE</td><td>One of the
+            attributes doesn’t match the expected format</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BurnPointsFunctionalError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'        
+  /loyalty/v1/fnb/releasepoints:
+    post:
+      tags:
+        - FnB Release Points
+      summary: >-
+        Following a burn operation (via the fnb burn points service) by the Accor group restaurant entities, points are temporarily blocked while the burn request is processed. In the event of an error on the burn request, and thanks to this service, it is possible to unblock the blocked points. 
+        You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee API key. 
+        You are calling with a Basic Auth.
+      operationId: releasePointsFnBUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: releasePointRequest
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleasePointRequest'
+            example:
+              pmid: 1856096A
+              transactionId: TRANSA10000220
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ReleasePointResponse'
+              example:
+                transactionId: TRANSA10000220
+                pointsReleased: 1000
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>EMPTY_PMID</td><td>Parameter PMID is empty.
+            </td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Malformated pmid.</td><td></td></tr>
+            <tr><td>EMPTY_TRANSACTION_ID</td><td>Empty transaction Id.</td><td></td></tr>
+            <tr><td>UNKNOWN_PMID</td><td>Rejected for unknown PMID.</td></tr>
+            <tr><td>INVALID_TRANSACTION_ID</td><td>Invalid transaction Id.</td></tr>
+            <tr><td>INVALID_TRANSACTION_STATUS</td><td>Invalid transaction status.</td></tr>
+            </table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+  /loyalty/v1/burn/hotelxp/eligibility:
+    get:
+      tags:
+        - Burn Hotel Experiences Eligibility
+      summary: Get burn eligibility for given hotelCode and pmid
+      description: Get burn eligibility for given hotelCode and pmid
+      operationId: checkEligibility
+      parameters:
+        - name: hotelCode
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: pmid
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: currency
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: XPType
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ok
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '400':
+          description: Bad request
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '404':
+          description: Not found
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '412':
+          description: Precondition failed
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+  '/loyalty/v1/burn/hotelxp/conversionrate/{hotelCode}':
+    get:
+      tags:
+        - Hotel Experiences Conversion Rate
+      summary: >-
+        get the Burn Conversion Rate for hotel experiences
+      operationId: burnRatesHotelXpUsingGET
+      parameters:
+        - name: hotelCode
+          in: path
+          description: The hotel code
+          example: NOV
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnPointsRatio'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError' 
+  '/loyalty/v1/burn/hotelxp/burnpoints':
+    post:
+      tags:
+        - Hotel Experiences Burn points
+      summary: >-
+        allows a customer to burn reward points on the ALL Experiences
+        platform. You are calling with a Bearer Token (OIDC JWT with PMID
+        claim) and an Apigee API key.
+      operationId: hotelXpBurn
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HotelXpBurnPointRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/HotelXpBurnPointResponse'
+        '400':
+          description: Bad request
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/HotelXpBurnPointResponse'
+        '404':
+          description: Not found
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/HotelXpBurnPointResponse'
+        '500':
+          description: Technical error
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/HotelXpBurnPointResponse'
+
+  '/loyalty/v1/burn/hotelxp/burnpoints/{transactionId}':
+    patch:
+      tags:
+        - Hotel Experiences Burn points
+      summary: >-
+        Update the consumption date (newXpDebitDate) of an existing Hotel
+        Experiences burn transaction. You are calling with a Bearer Token
+        (OIDC JWT with PMID claim) and an Apigee API key.
+      operationId: updateHotelXpBurnDebitDate
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: transactionId
+          in: path
+          description: Id of the Hotel Experiences burn transaction to update
+          example: TR_BURN_APIGEE_20260722_100000
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: UpdateDebitDateRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDebitDateRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UpdateDebitDateResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: Technical error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+  '/loyalty/v1/burn/partnerxp/eligibility':
+    get:
+      tags:
+        - Partner Experiences Burn Eligibility
+      summary: Get burn eligibility for given partnerCode and pmid
+      description: >-
+        Retrieve a Partner Experiences Burn eligibility to redeem Accor Loyalty
+        Points in a payment service. You are calling with a Bearer Token
+        (OIDC JWT with PMID claim) and an Apigee API key.
+      operationId: checkEligibilityPartnerXpUsingGET
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: pmid
+          in: query
+          description: The ALL Loyalty Personal Member ID
+          example: 0883662A
+          required: true
+          schema:
+            type: string
+        - name: currency
+          in: query
+          description: The currency code
+          example: EUR
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ok
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '400':
+          description: Bad request
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '404':
+          description: Not found
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+        '412':
+          description: Precondition failed
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnEligibleResponse'
+  '/loyalty/v1/burn/partnerxp/conversionrate':
+    get:
+      tags:
+        - Partner Experiences Conversion Rate
+      summary: >-
+        get the Burn Conversion Rate for partner experiences
+      operationId: burnRatesPartnerXpUsingGET
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/BurnPointsRatio'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+  '/loyalty/v1/burn/partnerxp/burnpoints':
+    post:
+      tags:
+        - Partner experiences Burn Points
+      summary: >-
+        Provide a payment service using ALL Loyalty Points. Use for payment on
+        partner experiences platform. You are calling with a Bearer Token
+        (OIDC JWT with PMID claim) and an Apigee API key. Use Accor Loyalty.
+      operationId: partnerxpBurnUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: Idempotencykey
+          in: header
+          description: Request unique ID / Unique UUID key for each request.
+          example: request_unique_ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: PartnerXpBurnPointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerXpBurnPointRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/PartnerXpBurnPointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>NOT_ENOUGH_POINTS</td><td>Rejected
+            for not enough minimal
+            threshold.</td><td></td></tr><tr><td>ACCOUNT_STATUS_NOT_OPEN</td><td>Rejected
+            for account status not
+            open.</td><td></td></tr><tr><td>TRANSACTION_ALREADY_PROCESSED</td><td>Rejected
+            for a payment transaction already processed or used. Partner
+            Operation ID provided has been already
+            used.</td><td></td></tr><tr><td>AMOUNT_VERSUS_POINTS_MISMATCH</td><td>
+            Rejected for a mismatch convertion between gross amount provided and
+            number of
+            points.</td><td></td></tr><tr><td>LOYALTY_TERMS_NOT_ACCEPTED</td><td>Rejected
+            for loyalty terms not accepted by the member, hence ineligible for
+            burn.</td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Rejected
+            for unknown or invalid
+            PMID</td><td></td></tr><tr><td>INVALID_PMID</td><td>Rejected for
+            invalid PMID
+            format.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid local amount including VAT
+            format.</td><td></td></tr><tr><td>INVALID_NB_POINTS</td><td>Rejected
+            for invalid format of number of points non Integer
+            value.</td><td></td></tr><tr><td>INVALID_TRANSACTION_LABEL</td><td>Rejected
+            for invalid Transaction
+            Label.</td><td></td></tr><tr><td>INVALID_INC_TAX_LOCAL_PRICE</td><td>Rejected
+            for invalid gross amount (VAT
+            included)</td><td></td></tr><tr><td>INVALID_ATTRIBUTE_FOR_ADJUSTMENT</td><td>When
+            a field other than amountOfPoints, grossAmount or transactionType
+            has changed when requesting adjustement for a
+            transaction.</td><td></td></tr><tr><td>OUT_OF_DELAY_POINT_DEBIT_DATE</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_TRANSACTION_ID</td><td>If for an
+            adjustment the partnerOperationId provided doesn’t match an existing
+            one previously submitted for blocking
+            points.</td></tr><tr><td>NOT_ENOUGH_POINTS_FOR_ADJUSTMENT</td><td>If
+            a request for adjustment is sent after the point Debit
+            Date.</td></tr><tr><td>INVALID_ATTRIBUTE</td><td>One of the
+            attributes doesn’t match the expected format</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BurnPointsFunctionalError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+  '/loyalty/v1/burn/partnerxp/burnpoints/{transactionId}':
+    patch:
+      tags:
+        - Partner experiences Burn Points
+      summary: >-
+        Update the consumption date (newXpDebitDate) of an existing Partner
+        Experiences burn transaction. You are calling with a Bearer Token
+        (OIDC JWT with PMID claim) and an Apigee API key.
+      operationId: updatePartnerXpBurnDebitDate
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: transactionId
+          in: path
+          description: Id of the Partner Experiences burn transaction to update
+          example: TR_BURN_APIGEE_20260722_100000
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: UpdateDebitDateRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDebitDateRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UpdateDebitDateResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: Technical error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+  '/loyalty/v1/burn/hotelxp/releasepoints':
+    post:
+      tags:
+        - Hotel Experiences Release points
+      summary: >-
+        Retrieve Burn eligibility to redeem Accor Loyalty Points in a payment
+        service. You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee API
+        key. You are calling with a Basic Auth.
+      operationId: hotelxpReleasepointsUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: Idempotencykey
+          in: header
+          description: Request unique ID / Unique UUID key for each request.
+          example: request_unique_ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: ReleasePointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleasePointRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ReleasePointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>EMPTY_PMID</td><td>Parameter PMID is empty.
+            </td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Malformated pmid.</td><td></td></tr>
+            <tr><td>EMPTY_TRANSACTION_ID</td><td>Empty transaction Id.</td><td></td></tr>
+            <tr><td>UNKNOWN_PMID</td><td>Rejected for unknown PMID.</td></tr>
+            <tr><td>INVALID_TRANSACTION_ID</td><td>Invalid transaction Id.</td></tr>
+            <tr><td>INVALID_TRANSACTION_STATUS</td><td>Invalid transaction status.</td></tr>
+            </table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+  '/loyalty/v1/burn/partnerxp/releasepoints':
+    post:
+      tags:
+        - Partner Experiences Release Points
+      summary: >-
+        Provide a payment service using ALL Loyalty Points. Use for payment on
+        partner experiences platform.You are calling with a Bearer Token (OIDC JWT with PMID claim) and an Apigee
+        API key. You are calling with a Basic Auth.Use Accor
+        Loyalty.
+      operationId: partnerxReleasepointsUsingPOST
+      parameters:
+        - name: x-origin
+          in: header
+          description: use a recognizable name - for debugging purposes
+          example: APP_NAME_BOOKING_FUNNEL
+          required: true
+          schema:
+            type: string
+            default: UNKNOWN
+        - name: x-traceid
+          in: header
+          description: >-
+            use a recognizable, unique id from your own system - for debugging
+            purposes
+          example: GUID
+          required: true
+          schema:
+            type: string
+        - name: Idempotencykey
+          in: header
+          description: Request unique ID / Unique UUID key for each request.
+          example: request_unique_ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: ReleasePointRequest
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleasePointRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ReleasePointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>EMPTY_PMID</td><td>Parameter PMID is empty.
+            </td><td></td></tr><tr><td>MALFORMATED_PMID</td><td>Malformated pmid.</td><td></td></tr>
+            <tr><td>EMPTY_TRANSACTION_ID</td><td>Empty transaction Id.</td><td></td></tr>
+            <tr><td>UNKNOWN_PMID</td><td>Rejected for unknown PMID.</td></tr>
+            <tr><td>INVALID_TRANSACTION_ID</td><td>Invalid transaction Id.</td></tr>
+            <tr><td>INVALID_TRANSACTION_STATUS</td><td>Invalid transaction status.</td></tr>
+            </table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '401':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        '403':
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '404':
+          description: NOT FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        '500':
+          description: TECHNICAL_ERROR
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+
+
+components:
+  schemas:
+    IsEligibleResponseEntity:
+      title: IsEligibleResponseEntity
+      type: object
+      properties:
+        eligible:
+          type: string
+          example: 'true'
+    CurrencyRateListResponseEntity:
+      title: CurrencyRateListResponseEntity
+      type: object
+      example: >-
+        FJD: 0.41856766  MXN: 0.041277625, STD: 4.0674713E-5, SCR: 0.041340422,
+        LVL: 1.4295926, CDF: 4.318498E-4, BBD: 0.42724088, GTQ: 0.1108672, CLP:
+        0.0011711385, UGX: 2.3337222E-4, HNL: 0.035578832, ZAR: 0.057013843,
+        TND: 0.30520374, SDD: 0.0042679706, BSD: 0.85367936, SLL: 8.427241E-5,
+        SDG: 0.018656716, IQD: 5.8551435E-4, COP: 1.1712619,
+    CurrencyRateResponseEntity:
+      title: CurrencyRateResponseEntity
+      type: object
+      example: '1.1712619'
+    EarnBurnPointsRatio:
+      title: EarnBurnPointsRatio
+      type: object
+      example: 'burnRatio: 100, earnRatio: 100'
+    BurnPointsRatio:
+      title: BurnPointsRatio
+      type: object
+      example: 'burnRatio: 100'
+    PartnerBurnPointRequest:
+      title: PartnerBurnPointRequest
+      type: object
+      required:
+        - pointsDebitDate
+        - partnerCode
+        - pmid
+        - amountOfPoints
+        - grossAmount
+        - taxExcludedPrice
+        - currency
+        - partnerOperationId
+        - transactionLabel
+        - transactionType
+      properties:
+        pointsDebitDate:
+          type: string
+          example: >-
+            2021-12-09 (mandatory => 1. using present date to Direct transaction
+            Burn or 2. using future date to block points ))
+        partnerCode:
+          type: string
+          example: >-
+            511 (mandatory => partner code)  
+        pmid:
+          type: string
+          minLength: 8
+          maxLength: 8
+          example: >-
+            1949404A (mandatory => The PMID is Accor’s ID of a Member across all
+            systems.)
+        amountOfPoints:
+          type: number
+          minimum: 0
+          example: >-
+            2148 (mandatory => Integer number of points to 1. reserve or to
+            block for an immediately or 2. future Burn process)
+        grossAmount:
+          type: number
+          format: float
+          minimum: 0
+          example: >-
+            25,50 (mandatory => Total TTC (inc-VAT) price of the transaction in
+            the local currency with maximum two significant digits after the
+            decimal point greater rounded. Amount with TAXES.)
+        taxExcludedPrice:
+          type: number
+          format: float
+          minimum: 0
+          example: >-
+            18.40 (mandatory => Total HT (exc-VAT) price of the transaction in
+            the local currency with maximum two significant digits after the
+            decimal point greater rounded. Amount without TAXES.)
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+          example: >-
+            USD (mandatory => The ISO 4217 code for currency used. There is
+            three-digit code number assigned to each currency. )
+        partnerOperationId:
+          type: string
+          maxLength: 250
+          example: D9C1-BC2B (mandatory => Transaction ID Number)
+        transactionLabel:
+          type: string
+          maxLength: 164
+          example: >-
+            Burn ALL Mobility services or Burn ALL Experiences= SupplierName or
+            FleetName or ActivityName – Trip ID or OrderID= Partner Display
+            TripID or OrderID.(mandatory => Description of the transaction made
+            by the ALL member. Max 164 characters.)
+        transactionType:
+          type: string
+          enum:
+            - BLK
+            - ADJ
+          example: >-
+            BLK (mandatory only to dentify 2. Blocking Burn Points Transaction
+            => BLK  Block Burn Points transactions. ADJ To adjust or modify
+            transaction keeping the same pointsDebitDate,partnerOperationId,
+            transactionLabel, currency, pmid. )
+    
+    PartnerRefundBurnPointRequest:
+      title: RefundBurnPointsRequest
+      type: object
+      required: 
+        - transactionId
+        - partnerCode
+        - pmid
+      properties:
+        partnerCode:
+          type: string
+          example: "512"
+        pmid:
+          type: string
+          example: 0883662A (mandatory)
+          maxLength: 8
+          minLength: 8
+        requestUniqueId:
+          type: string
+          example: 12eb8ec2-dcc3-4f6b-9fad-8eaed9c1bc2b (mandatory)
+        transactionId:
+          type: string
+          example: D9C1-BC2B (mandatory)
+        transactionLabel:
+          type: string
+          example: >-
+            Burn Regularization ALL Mobility services or Burn Regularization ALL
+            Experiences= SupplierName or FleetName or ActivityName – Trip ID or
+            OrderID= Partner Display TripID or OrderID.(mandatory)
+    RefundBurnPointsResponseEntity:
+      title: RefundBurnPointsResponseEntity
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'true'
+    PartnerReleasePointRequest:
+      title: PartnerReleasePointRequest
+      type: object
+      required:
+        - partnerCode
+        - partnerOperationid
+      properties:
+        partnerCode:
+          type: string
+          example: 512
+        partnerOperationid:
+          type: string
+          example: D9C1-BC2B (mandatory)
+        transactionType:
+          type: string
+          example: RLS (mandatory)
+        cancellationRate:
+          type: number
+          example: 50
+    PartnerBurnPointResponse:
+      title: PartnerBurnPointResponse
+      type: object
+      properties:
+        status:
+          type: string
+          example: 'true'
+    AuthorizationError:
+      properties:
+        title:
+          description: Undefined
+          type: string
+        status:
+          description: status's code
+          type: string
+        detail:
+          description: Full authentication is required to access this resource
+          type: string
+    GenericError:
+      type: object
+      properties:
+        title:
+          description: error's title
+          type: string
+        status:
+          description: Field of error
+          type: string
+        detail:
+          description: error's detailed message
+          type: string
+        requestId:
+          description: traceId
+          type: string
+    BurnPointsFunctionalError:
+      title: BurnPointsResponseEntity
+      type: object
+      properties:
+        code:
+          type: string
+          example: TRANSACTION_ALREADY_PROCESSED
+        message:
+          type: string
+          example: transaction already processed
+    TechnicalError:
+      properties:
+        title:
+          description: Undefined
+          type: string
+        status:
+          description: status's code
+          type: string
+        detail:
+          description: Full authentication is required to access this resource
+          type: string
+    BurnEligibleResponse:
+      properties:
+        eligible:
+          description: Eligibility result
+          type: boolean
+    BookingInformation:
+      type: object
+      required:
+        - bookingNumber
+        - tarsCode
+        - dateIn
+        - dateOut
+        - prepayment
+      properties:
+        bookingNumber:
+          type: string
+          maxLength: 15
+        tarsCode:
+          type: string
+          maxLength: 31
+        dateIn:
+          type: string
+        dateOut:
+          type: string
+        refundable:
+          type: boolean
+        prepayment:
+          type: boolean
+      description: Booking Information
+    BrandBurnPointRequest:
+      type: object
+      properties:
+        transactionInformation:
+          $ref: '#/components/schemas/TransactionInformation'
+        trackingInformation:
+          $ref: '#/components/schemas/TrackingInformation'
+        bookingInformation:
+          $ref: '#/components/schemas/BookingInformation'
+    BrandBurnPointResponse:
+      title: BrandBurnPointResponse
+      type: object
+      properties:
+        burnPoints:
+          type: string
+    BrandReleasePointRequest:
+      type: object
+      properties:
+        pmid:
+          type: string
+          description: Personal Member IDentification
+          example: 0883662A (mandatory)
+        transactionId:
+          type: string
+          description: Brand transaction ID
+      title: BrandReleasePointRequest
+    BrandReleasePointResponse:
+      type: object
+      properties:
+        pointsReleased:
+          type: integer
+          format: int32
+          description: Number of points unlocked
+        transactionId:
+          type: string
+          description: Brand transaction ID
+      title: BrandReleasePointResponse
+    FnbBurnPointRequest:
+      type: object
+      properties:
+        transactionInformation:
+          $ref: '#/components/schemas/FnbTransactionInformation'
+        trackingInformation:
+          $ref: '#/components/schemas/TrackingInformation'
+        restaurantInformation:
+          $ref: '#/components/schemas/RestaurantInformation'
+    RestaurantInformation:
+      type: object
+      properties:
+        restaurantCode:
+          type: string
+          description: Code  du restaurant
+          example: '16036'
+        restaurantName:
+          type: string
+          description: Nom du restaurant
+          example: Lobby Lounge
+        tableId:
+          type: string
+          description: Id de la table
+          example: '5'
+        hotelCode:
+          type: string
+          description: Code de l entité du groupe Accor (Tarscode)
+          example: '6036'
+        refundable:
+          type: boolean
+          description: Remboursable ou non
+          example: true
+      description: Restaurant Information
+    TrackingInformation:
+      type: object
+      required:
+        - channel
+        - origin
+      properties:
+        channel:
+          type: string
+          description: channel
+          example: RESTAURANT
+        origin:
+          type: string
+          description: Application à l origine de la demande de burn
+          example: PAT
+      description: Tracking Information
+    FnbTransactionInformation:
+      type: object
+      required: 
+        - pmid
+        - paidAmountInCurrency
+        - transactionId
+        - transactionType
+        - transactionAmountOfPoints
+        - transactionAmountInEuros
+        - transactionAmountInCurrency
+        - currencyID
+      properties:
+        pmid:
+          type: string
+          description: Personal Member IDentification
+          example: 1234567A
+        paidAmountInCurrency:
+          type: number
+          description: Montant de l’addition en devise
+          format: float
+          example: 250
+        transactionId:
+          type: string
+          description: ID de la transaction de burn
+          example: '6546546546'
+          maxLength: 64
+        transactionType:
+          type: string
+          description: Burn type
+          example: FNB
+          maxLength: 128
+        transactionAmountOfPoints:
+          type: integer
+          description: Montant de point à burner
+          format: int32
+          example: 4000
+          minimum: 1
+          maximum: 99999
+        transactionAmountInEuros:
+          type: number
+          description: Montant à burner en Euros
+          format: float
+          example: 80
+          minimum: 0
+          exclusiveMinimum: true
+        transactionAmountInCurrency:
+          type: number
+          description: Montant à burner en devise de la transaction
+          format: float
+          example: 69.2
+          minimum: 0
+          exclusiveMinimum: true
+          maximum: 99999999
+          
+        currencyID:
+          type: string
+          description: transaction Currency
+          example: GBP
+          maxLength: 3
+      description: Transaction Information
+      
+    PartnerXpTransactionInformation:
+      type: object
+      required:
+        - pmid
+        - transactionId
+        - transactionType
+        - transactionAmountOfPoints
+        - currencyID
+      properties:
+        pmid:
+          type: string
+          description: Personal Member IDentification
+          example: 1234567A
+          minLength: 8
+          maxLength: 8
+        paidAmountInCurrency:
+          type: number
+          description: Montant de l’addition en devise
+          format: float
+          example: 250
+        transactionId:
+          type: string
+          description: ID de la transaction de burn
+          example: '6546546546'
+          maxLength: 64
+        transactionType:
+          type: string
+          description: Burn type
+          example: FNB
+          maxLength: 128
+        transactionAmountOfPoints:
+          type: integer
+          description: Montant de point à burner
+          format: int32
+          example: 4000
+          minimum: 1
+          maximum: 99999
+        transactionAmountInEuros:
+          type: number
+          description: Montant à burner en Euros
+          format: float
+          example: 80
+          minimum: 0
+          exclusiveMinimum: true
+        transactionAmountInCurrency:
+          type: number
+          description: Montant à burner en devise de la transaction
+          format: float
+          example: 69.2
+          minimum: 0
+          exclusiveMinimum: true
+          maximum: 99999999
+          
+        currencyID:
+          type: string
+          description: transaction Currency
+          example: GBP
+          maxLength: 3
+    
+    TransactionInformation:
+      type: object
+      required:
+        - pmid
+        - transactionId
+        - transactionType
+        - transactionAmountOfPoints
+        - transactionAmountInEuros
+        - transactionAmountInCurrency
+        - currencyID
+      properties:
+        pmid:
+          type: string
+          description: Personal Member IDentification
+          example: 1234567A
+          minLength: 8
+          maxLength: 8
+        paidAmountInCurrency:
+          type: number
+          description: Montant de l’addition en devise
+          format: float
+          example: 250
+        transactionId:
+          type: string
+          description: ID de la transaction de burn
+          example: '6546546546'
+          maxLength: 64
+        transactionType:
+          type: string
+          description: Burn type
+          example: FNB
+          maxLength: 128
+        transactionAmountOfPoints:
+          type: integer
+          description: Montant de point à burner
+          format: int32
+          example: 4000
+          minimum: 1
+          maximum: 99999
+        transactionAmountInEuros:
+          type: number
+          description: Montant à burner en Euros
+          format: float
+          example: 80
+          minimum: 0
+          exclusiveMinimum: true
+        transactionAmountInCurrency:
+          type: number
+          description: Montant à burner en devise de la transaction
+          format: float
+          example: 69.2
+          minimum: 0
+          exclusiveMinimum: true
+          maximum: 99999999
+          
+        currencyID:
+          type: string
+          description: transaction Currency
+          example: GBP
+          maxLength: 3
+      description: Transaction Information
+    FnbBurnPointResponse:
+      type: object
+      properties:
+        burnPoints:
+          type: string
+    ReleasePointRequest:
+      type: object
+      required:
+        - pmid
+        - transactionId
+      properties:
+        pmid:
+          type: string
+          description: Personal Member IDentification
+          example: 0883662A (mandatory)
+          minLength: 8
+          maxLength: 8
+        transactionId:
+          type: string
+          description: Brand transaction ID
+          maxLength: 64
+      title: ReleasePointRequest
+    ReleasePointResponse:
+      type: object
+      properties:
+        pointsReleased:
+          type: integer
+          format: int32
+          description: Number of points unlocked
+        transactionId:
+          type: string
+          description: Brand transaction ID
+      title: ReleasePointResponse
+    HotelXpBurnPointRequest:
+      type: object
+      properties:
+        transactionInformation:
+          $ref: '#/components/schemas/TransactionInformation'
+        trackingInformation:
+          $ref: '#/components/schemas/TrackingInformation'
+        hotelXpInformation:
+          $ref: '#/components/schemas/HotelXpInformation'
+    HotelXpInformation:
+      type: object
+      required:
+        - hotelCode
+        - xpDebitDate
+        - xpType
+        - xpCountryCode
+        - xpMechanism
+      properties:
+        hotelCode:
+          type: string
+          description: Hotel code that owns the experience
+          example: 50
+          maxLength: 32
+        xpDebitDate:
+          type: string
+          description: Date of transaction debit (yyyy-MM-dd HH:mm:ss)
+          example: 2026-07-06 09:00:00
+        xpType:
+          type: string
+          description: Type of experience
+          example: DREAMSTAY, ALL PLUS EXPLORER, MAINSTREAM
+        xpCountryCode:
+          type: string
+          description: Country of experience
+          example: FR
+        xpDescription:
+          type: string
+          description: description of experience
+          example: burn hotel XP description
+        xpMechanism:
+          type: string
+          description: can take the following values (AUCTION,PRIZE DRAWS,REDEMPTION)
+          example: AUCTION,PRIZE DRAWS,REDEMPTION
+      description: hotel XP Information
+    HotelXpBurnPointResponse:
+      title: HotelXpBurnPointResponse
+      type: object
+      properties:
+        burnPoints:
+          type: string
+
+    PartnerXpBurnPointRequest:
+      type: object
+      required:
+        - transactionInformation
+        - trackingInformation
+        - partnerXpInformation
+      properties:
+        transactionInformation:
+          $ref: '#/components/schemas/TransactionInformation'
+        trackingInformation:
+          $ref: '#/components/schemas/TrackingInformation'
+        partnerXpInformation:
+          $ref: '#/components/schemas/PartnerXpInformation'
+    PartnerXpBurnPointResponse:
+      title: PartnerXpBurnPointResponse
+      type: object
+      properties:
+        burnPoints:
+          type: string
+          
+    PartnerXpInformation:
+      type: object
+      required:
+        - xpDebitDate
+        - xpType
+        - xpCountryCode
+        - xpMechanism
+      properties:
+        xpDebitDate:
+          type: string
+          description: Date of transaction debit (yyyy-MM-dd HH:mm:ss)
+          example: 2026-07-06 09:00:00
+        xpType:
+          type: string
+          example:  NO LIMITLESS - THIRD PARTY
+        xpCountryCode:
+          type: string
+          example: BR
+        xpDescription:
+          type: string
+          example: Concert + popcorn
+        xpMechanism:
+          type: string
+          description: can take the following values (AUCTION,PRIZE DRAWS,REDEMPTION)
+          example: AUCTION,PRIZE DRAWS,REDEMPTION
+        xpPartner:
+          type: string
+          description: Final partner providing the experience (e.g. PSG)
+      description: Partner experiences Information
+
+    UpdateDebitDateRequest:
+      title: UpdateDebitDateRequest
+      type: object
+      required:
+        - newXpDebitDate
+      properties:
+        newXpDebitDate:
+          type: string
+          description: New event date (format yyyy-MM-dd HH:mm:ss)
+          example: 2026-07-25 19:00:00
+        reason:
+          type: string
+          description: Reason for the date update
+          example: test ok
+
+    UpdateDebitDateResponse:
+      title: UpdateDebitDateResponse
+      type: object
+      properties:
+        transactionId:
+          type: string
+          description: Id of the transaction that has been updated
+          example: TR_BURN_APIGEE_20260722_100000
+        oldXpDebitDate:
+          type: string
+          description: Previous event date (format yyyy-MM-dd HH:mm:ss)
+          example: 2026-07-06 09:00:00
+        newXpDebitDate:
+          type: string
+          description: New event date (format yyyy-MM-dd HH:mm:ss)
+          example: 2026-07-25 19:00:00
+        status:
+          type: string
+          description: Update status
+          example: UPDATED
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apikey
+      

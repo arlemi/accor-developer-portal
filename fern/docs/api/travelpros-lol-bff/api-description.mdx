@@ -1,0 +1,25 @@
+---
+title: "Overview"
+---
+
+## Travelpros LOL BFF
+
+GraphQL back for front (BFF) of the LGO (Leisure Online) front.
+
+It aggregates the data used by the front (hotel search, rooms, options, bookings and RFP requests)
+behind a single GraphQL endpoint.
+
+## Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/api/hub/<instance>/v1/graphql` | GraphQL endpoint |
+
+`<instance>` is the BFF instance of the environment: `hub-sandbox` (dev), `hub-sandbox2` (rec), `hub-oat`
+(preprod) and `pro` (prod). Each environment publishes its own literal path; the gateway host selects the backend.
+
+## Consumers
+
+This API is dedicated to the LGO front (Nuxt), browser side.
+
+TODO: complete with the business description validated by the LGO team.

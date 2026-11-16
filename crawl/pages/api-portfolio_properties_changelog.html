@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="Changes History [1.0.14] - 2026-06-23 ### Changed GET /v1/hotels &amp; GET /v1/hotels/{id} : new attribute : sourceLanguage : Hotel AS contract date (yyyy-mm-dd) New hotel label: ALL_ACCOR_PLUS_EXPLORER ALL_ACCOR_PLUS_VOYAGER ALL_ACCOR_PLUS_IBIS [1.0.13] - 2026-05-18 ### Changed" />
+<link rel="canonical" href="https://developer.accor.com/api-portfolio/properties/changelog" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/api-portfolio/properties/changelog" />
+
+    <title>changeLog | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_ORfl9bJ0dfagA3SKTTV_6YLl6WS1AMSSC337JVp16BY.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEOwyAMQy-UjiOhFAJEowmCqBo7_ap-TFX7Ycl-lo0haHdJxZaEgQbgCXLVFesybFaWDOFNkU27P9vIKu7vXqkfa5IIsfkvdfW54842r6_3ioPKk16Dx5T4A4VzqYfMt9Lchiww5jDa3IqDfrV1StE" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEOwyAMQy-UjiOhFAJEowmCqBo7_ap-TFX7Ycl-lo0haHdJxZaEgQbgCXLVFesybFaWDOFNkU27P9vIKu7vXqkfa5IIsfkvdfW54842r6_3ioPKk16Dx5T4A4VzqYfMt9Lchiww5jDa3IqDfrV1StE" />
+
+    
+  </head>
+  <body class="path-node page-node-type-api-basic-page">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--hero has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/accorblue.jpeg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-apiheaderblock" class="block block--api-header-block">
+  
+    
+      
+  <div >
+      <h1 class="h1--page-title">Properties
+  </h1>
+          
+  <ul class="tags">
+                      <li>
+        <span class="tag tag--content--referential">
+          <a href="/api-portfolio?f%5B0%5D=api_category%3A238" rel="nofollow">Content &amp; referential</a>
+        </span>
+      </li>
+      </ul>
+
+            
+            <div class="has-button has-list field field--field-api-header-content field--label-hidden field__item"><p>Retrieve all the information you need about the&amp;nbsp;Accor properties.</p>
+</div>
+      
+      </div>
+
+  </div>
+<div id="block-api-status-block--2" class="block block--api-status-block">
+  
+    
+      
+
+
+
+<div  class="api-reference-status">
+  <div class="state__wrapper">
+        <div class="state__element state--version">
+      <h5 class="text--light text--lead state__element--title">Version</h5>
+      <span>
+        1.0.16
+      </span>
+    </div>
+    <div class="state__element state--lifecycle">
+      <h5 class="text--light text--lead state__element--title">Status</h5>
+      
+            <div class="field field--field-status-tag field--label-hidden field__item">Live</div>
+      
+    </div>
+    <div class="state__element state--status">
+      <h5 class="text--light text--lead state__element--title">Incident</h5>
+              <div class="state__element--content">
+          <span class="health-check-icons--no-incident"></span>
+          No incident
+        </div>
+          </div>
+  </div>
+  </div>
+
+<div class="subscribe-button-wrapper">
+  <div class="switcher__wrapper">
+    <p>Subscribe to API updates</p>
+    <label class="switch">
+              <input  class="subscribe-button" type="checkbox" data-nid=234>
+            <span class="slider"></span>
+    </label>
+    <span class="response-tooltip hidden"></span>
+  </div>
+      <button class="read-more">Learn more and manage your API subscriptions (login required)</button>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+              <section class="zg-page-header__second region region--header-second">
+      <div class="container">
+        <div id="block-apitabblock" class="block block--api-tab-block">
+  
+    
+      
+  <nav  class="tab-navigation" role="navigation" aria-label="Tabs">
+    <h2 class="visually-hidden">API navigation tabs</h2>
+    <ul class="tabs--secondary tabs">
+              <li><a href="/api-portfolio/properties/properties">API Description</a></li>
+              <li><a href="/api-portfolio/properties/1016">Swagger</a></li>
+              <li><a href="/api-portfolio/properties/how-use-it" hreflang="en">How to use it?</a></li>
+              <li class="is-active"><a href="/api-portfolio/properties/changelog" hreflang="en">changeLog</a></li>
+          </ul>
+  </nav>
+
+  </div>
+
+      </div>
+    </section>
+  
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container layout-content">
+                        
+<div  class="grid has-sidebar grid--tablet--2">
+      <div class="col--tablet--4 col--desktop--3">
+                  <aside class="region region--sidebar-first">
+    
+<nav role="navigation" aria-labelledby="block-ipnavigationinpagenavigationblock-menu" class="block--in-page-navigation" id="block-ipnavigationinpagenavigationblock">
+            
+  <h2 class="block-title visually-hidden" id="block-ipnavigationinpagenavigationblock-menu">IP Navigation: In-page navigation block</h2>
+  
+</nav>
+  </aside>
+
+          </div>
+    <div class="col--tablet--8 col--desktop--9">
+              <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="api-basic-page full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--body field--label-hidden field__item"><h4>Changes History&nbsp;</h4>
+<h4>[1.0.14] - 2026-06-23</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:
+<ul>
+<li>new attribute :
+<ul>
+<li>sourceLanguage : Hotel AS contract date (yyyy-mm-dd)</li>
+<li>New hotel label:<br>
+<ul class="ak-ul">
+<li>ALL_ACCOR_PLUS_EXPLORER</li>
+<li>ALL_ACCOR_PLUS_VOYAGER</li>
+<li>ALL_ACCOR_PLUS_IBIS</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4>[1.0.13] - 2026-05-18</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:
+<ul>
+<li>new attribute :
+<ul>
+<li>sourceLanguage : Hotel's source language - ISO code - example: en</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-json hljs php">{
+    <span class="hljs-string">"id"</span>: <span class="hljs-string">"5309"</span>,
+    <span class="hljs-string">"name"</span>: <span class="hljs-string">"London St Pancras (previously Novotel)"</span>,
+    <span class="hljs-string">"status"</span>: <span class="hljs-string">"OPEN"</span>,
+    <span class="hljs-string">"sourceLanguage"</span>: <span class="hljs-string">"en"</span>,
+    <span class="hljs-string">"codes"</span>: [
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"H5309"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"ACRS"</span>
+        },
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"HO_O2HTLN"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"PIM"</span>
+        },
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"5309"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"TARS"</span>
+        }
+    ],
+    <span class="hljs-string">"crs"</span>: <span class="hljs-string">"ACRS"</span>
+}</code></pre><h4>[1.0.12] - 2025-12-24</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:
+<ul>
+<li>Tripadvisor rating will be deprecated and will not be availbale anymore</li>
+<li>New hotel label:
+<ul>
+<li>DIGITAL_WELCOME_DRINK_REDEEMABLE</li>
+<li>DIGITAL_WELCOME_DRINK_NOT_REDEEMABLE</li>
+<li>DIGITAL_WELCOME_DRINK_NOT_PARTICIPATING</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4>[1.0.11] - 2025-11-12</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:
+<ul>
+<li>hotel's timezone</li>
+<li>online check-in :
+<ul>
+<li>maxCheckInHour</li>
+<li>program</li>
+</ul>
+</li>
+<li>PMS data
+<ul>
+<li>ohip &amp; interfaced</li>
+</ul>
+</li>
+<li>New hotel label:
+<ul>
+<li>BILLING_ADDRESS_REQUIRED</li>
+<li>NO_CC_REQUIRED_FOR_PUBLIC_OFFERS<br>&nbsp;</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4>&nbsp;</h4>
+<h4>[1.0.9] - 2025-07-22</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>New hotel label:
+<ul>
+<li>TOURISM_AND_HANDICAP</li>
+<li>SKIP_THE_CLEAN</li>
+<li>BOOKING_WITH_POINTS_LE_CLUB</li>
+<li>ICE_PORTAL</li>
+<li>LEONARDO</li>
+<li>WELCOME_UPSELL</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>hotelMessage
+<ul>
+<li>description</li>
+<li>period
+<ul>
+<li>start</li>
+<li>end</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>virtualTourUrl</li>
+<li>priceRange</li>
+</ul>
+<h4>&nbsp;</h4>
+<h4>[1.0.8] - 2025-04-04</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>New hotel label:
+<ul>
+<li>AVAILABLE_FOR_CONTRACTING</li>
+</ul>
+</li>
+<li>Address additional information
+<ul>
+<li>line1/line2/line3</li>
+<li>county</li>
+</ul>
+</li>
+<li>crs of the hotel (TARS,ACRS)</li>
+<li>codes
+<ul>
+<li>property id in different accor system (PIM &amp; CRS)</li>
+</ul>
+</li>
+<li>pms information</li>
+<li>gds information</li>
+<li>vat id of the hotel</li>
+</ul>
+</li>
+</ul>
+<p>Example:&nbsp;</p>
+<pre><code class="language-json hljs php">{
+    <span class="hljs-string">"id"</span>: <span class="hljs-string">"5309"</span>,
+    <span class="hljs-string">"label"</span>: [
+        <span class="hljs-string">"FASTCOM"</span>,
+        <span class="hljs-string">"HAOKE"</span>,
+        <span class="hljs-string">"HIDDEN_MEMBER_RATES"</span>,
+        <span class="hljs-string">"EXTENDED_STAY"</span>,
+        <span class="hljs-string">"SUITE_NIGHT_UPGRADE"</span>,
+        <span class="hljs-string">"DINING_OFFER"</span>,
+        <span class="hljs-string">"AVAILABLE_FOR_CONTRACTING"</span>,
+        <span class="hljs-string">"COMPLIMENTARY_BREAKFAST"</span>,
+        <span class="hljs-string">"PROGRAM_PREFERENCES"</span>,
+        <span class="hljs-string">"BOOKING_LEISURE_ON_LINE"</span>,
+        <span class="hljs-string">"CORPORATE_BENEFITS"</span>,
+        <span class="hljs-string">"DINING_SPA_WITHOUT_STAY"</span>,
+        <span class="hljs-string">"RESORT"</span>,
+        <span class="hljs-string">"TRIPADVISOR_CERTIFIED"</span>,
+        <span class="hljs-string">"MEMORABLE_MOMENT"</span>,
+        <span class="hljs-string">"ISO_9001"</span>,
+        <span class="hljs-string">"BEST_PRICE_GUARANTEE"</span>,
+        <span class="hljs-string">"FLY_AND_STAY"</span>,
+        <span class="hljs-string">"THALASSO"</span>,
+        <span class="hljs-string">"SPA"</span>,
+        <span class="hljs-string">"FAMILY_FRIENDLY"</span>
+    ],
+    <span class="hljs-string">"localization"</span>: {
+        <span class="hljs-string">"address"</span>: {
+            <span class="hljs-string">"street"</span>: <span class="hljs-string">"100 - 110 Euston Road, LONDON POSTAL GB, 75015"</span>,
+            <span class="hljs-string">"line1"</span>: <span class="hljs-string">"100 - 110 Euston Road"</span>,
+            <span class="hljs-string">"line2"</span>: <span class="hljs-string">"LONDON POSTAL GB"</span>,
+            <span class="hljs-string">"line3"</span>: <span class="hljs-string">"75015"</span>,
+            <span class="hljs-string">"zipCode"</span>: <span class="hljs-string">"NW1 2AJ"</span>,
+            <span class="hljs-string">"city"</span>: <span class="hljs-string">"LONDON GB"</span>,
+            <span class="hljs-string">"country"</span>: <span class="hljs-string">"United Kingdom"</span>,
+            <span class="hljs-string">"countryCode"</span>: <span class="hljs-string">"GB"</span>,
+            <span class="hljs-string">"stateCode"</span>: <span class="hljs-string">"DIF"</span>,
+            <span class="hljs-string">"county"</span>: {
+                <span class="hljs-string">"code"</span>: <span class="hljs-string">"NewYork"</span>,
+                <span class="hljs-string">"label"</span>: <span class="hljs-string">"New York"</span>
+            }
+        },
+        <span class="hljs-string">"environmentCode"</span>: <span class="hljs-string">"TOW"</span>,
+        <span class="hljs-string">"gps"</span>: {
+            <span class="hljs-string">"lng"</span>: <span class="hljs-string">"-0.127689"</span>,
+            <span class="hljs-string">"lat"</span>: <span class="hljs-string">"51.52851"</span>
+        },
+        <span class="hljs-string">"geo"</span>: {
+            <span class="hljs-string">"code"</span>: <span class="hljs-string">"V2352"</span>,
+            <span class="hljs-string">"type"</span>: <span class="hljs-string">"VI"</span>
+        }
+    },
+    <span class="hljs-string">"codes"</span>: [
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"5309"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"TARS"</span>
+        },
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"HO_O2HTLN"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"PIM"</span>
+        }
+    ],
+    <span class="hljs-string">"pms"</span>: {
+        <span class="hljs-string">"interface"</span>: {
+            <span class="hljs-string">"code"</span>: <span class="hljs-string">"OXIV1dot0"</span>,
+            <span class="hljs-string">"label"</span>: <span class="hljs-string">"INTPMS - OXI V1.0"</span>
+        },
+        <span class="hljs-string">"code"</span>: <span class="hljs-string">"OPERA"</span>,
+        <span class="hljs-string">"label"</span>: <span class="hljs-string">"OPERA"</span>,
+        <span class="hljs-string">"transaction"</span>: {
+            <span class="hljs-string">"code"</span>: <span class="hljs-string">"4"</span>,
+            <span class="hljs-string">"packageCode"</span>: <span class="hljs-string">"4"</span>
+        }
+    },
+    <span class="hljs-string">"crs"</span>: <span class="hljs-string">"TARS"</span>,
+    <span class="hljs-string">"accounting"</span>: {
+        <span class="hljs-string">"vatId"</span>: <span class="hljs-string">"198502142000"</span>
+    },
+    <span class="hljs-string">"gds"</span>: [
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"amadeus_5309"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"AMADEUS"</span>
+        },
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"sabre_5309"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"SABRE"</span>
+        },
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"apollo_5309"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"APOLLO_GALILEO"</span>
+        },
+        {
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"worldspan_5309"</span>,
+            <span class="hljs-string">"source"</span>: <span class="hljs-string">"WORLDSPAN"</span>
+        }
+    ]
+}</code></pre><h4>&nbsp;</h4>
+<h4>[1.0.7] - 2025-01-21</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>New hotel label:
+<ul>
+<li>CORPORATE_BENEFITS</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Example:&nbsp;</p>
+<pre><code class="language-json hljs php">{
+    <span class="hljs-string">"id"</span>: <span class="hljs-string">"0470"</span>,
+    <span class="hljs-string">"name"</span>: <span class="hljs-string">"Novotel Manaus"</span>,
+    <span class="hljs-string">"label"</span>: [
+        <span class="hljs-string">"FASTCOM"</span>,
+        <span class="hljs-string">"DINING_SPA_WITH_STAY"</span>,
+        <span class="hljs-string">"CORPORATE_BENEFITS"</span>
+    ]
+}</code></pre><h4>&nbsp;</h4>
+<h4>[1.0.6] - 2024-07-23</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>New hotel label:<br>
+<ul class="list">
+<li>IDHAB</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Example:&nbsp;</p>
+<pre><code class="language-json hljs php">{
+    <span class="hljs-string">"id"</span>: <span class="hljs-string">"0470"</span>,
+    <span class="hljs-string">"name"</span>: <span class="hljs-string">"Novotel Manaus"</span>,
+    <span class="hljs-string">"label"</span>: [
+        <span class="hljs-string">"FASTCOM"</span>,
+        <span class="hljs-string">"DINING_SPA_WITH_STAY"</span>,
+        <span class="hljs-string">"IDHAB"</span>
+    ]
+}</code></pre><h4>[1.0.5] - 2024-03-12</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>New hotel label:<br>
+<ul class="list">
+<li>HUAZHU</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4>[1.0.4] - 2024-02-20</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>New hotel attributes :<br>
+<ul class="list">
+<li>customerRequestAccepted<br>
+<ul class="list">
+<li>indicator to know if the hotel accepts or not customer request</li>
+</ul>
+</li>
+<li>geo object<br>
+<ul class="list">
+<li>geomaj code of the city of the hotel</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Example:&nbsp;</p>
+<pre><code class="language-json hljs php">{
+            <span class="hljs-string">"hotel"</span>: {
+                <span class="hljs-string">"id"</span>: <span class="hljs-string">"0785"</span>,
+                <span class="hljs-string">"localization"</span>: {
+                    <span class="hljs-string">"geo"</span>: {
+                        <span class="hljs-string">"code"</span>: <span class="hljs-string">"V2996"</span>,
+                        <span class="hljs-string">"type"</span>: <span class="hljs-string">"VI"</span>
+                    }
+                },
+                <span class="hljs-string">"customerRequestAccepted"</span>: <span class="hljs-keyword">true</span>
+            }
+        }</code></pre><h4>[1.0.2] - 2024-02-07</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>New hotel label value added for COMPLIMENTARY_BREAKFAST hotel program</li>
+</ul>
+</li>
+</ul>
+<p>Example:&nbsp;</p>
+<pre><code class="language-json hljs php">{
+    <span class="hljs-string">"id"</span>: <span class="hljs-string">"5309"</span>,
+    <span class="hljs-string">"name"</span>: <span class="hljs-string">"AHREC Pullman London St Pancras (previously Novotel)"</span>,
+    <span class="hljs-string">"label"</span>: [
+        <span class="hljs-string">"COMPLIMENTARY_BREAKFAST"</span>,
+        <span class="hljs-string">"PROGRAM_PREFERENCES"</span>,
+        <span class="hljs-string">"BOOKING_LEISURE_ON_LINE"</span>,
+        <span class="hljs-string">"HAOKE"</span>,
+        <span class="hljs-string">"EXTENDED_STAY"</span>,
+        <span class="hljs-string">"ASFST"</span>,
+        <span class="hljs-string">"ALL_SAFE"</span>,
+        <span class="hljs-string">"PLANET_21_PLATINIUM"</span>,
+        <span class="hljs-string">"BEST_PRICE_GUARANTEE"</span>,
+        <span class="hljs-string">"SPA"</span>,
+        <span class="hljs-string">"THALASSO"</span>,
+        <span class="hljs-string">"TRIPADVISOR_CERTIFIED"</span>,
+        <span class="hljs-string">"ISO_9001"</span>,
+        <span class="hljs-string">"RESORT"</span>,
+        <span class="hljs-string">"MEMORABLE_MOMENT"</span>,
+        <span class="hljs-string">"FLY_AND_STAY"</span>
+    ]
+}</code></pre><h4>[1.0.1] - 2024-01-03</h4>
+<p>### Changed</p>
+<ul class="list">
+<li>GET /v1/hotels&nbsp;&amp;&nbsp;GET /v1/hotels/{id}&nbsp;&nbsp;:<br>
+<ul class="list">
+<li>eco_certfied value added to amenity[] when a hotel has at least one valid eco certification</li>
+<li>environement.ecocertification[] array added to show all hotels' eco certification with various information such as status, name and multiple dates</li>
+<li>removal of PLANET_21 information:<br>
+<ul class="list">
+<li>Amenity : planet_21</li>
+<li>hotel labels :<br>
+<ol class="list">
+<li>PLANET_21_BRONZE</li>
+<li>PLANET_21_SILVER</li>
+<li>PLANET_21_GOLD</li>
+<li>PLANET_21_PLATINIUM</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Example:&nbsp;</p>
+<pre><code class="language-json hljs php">{
+    <span class="hljs-string">"id"</span>: <span class="hljs-string">"1300"</span>,
+    <span class="hljs-string">"name"</span>: <span class="hljs-string">"Le Louis Versailles Château Hotel-MGallery"</span>,
+    <span class="hljs-string">"environment"</span>: {
+        <span class="hljs-string">"ecoCertifications"</span>: [
+            {
+                <span class="hljs-string">"name"</span>: {
+                    <span class="hljs-string">"code"</span>: <span class="hljs-string">"GK"</span>,
+                    <span class="hljs-string">"label"</span>: <span class="hljs-string">"Green Key"</span>
+                },
+                <span class="hljs-string">"status"</span>: {
+                    <span class="hljs-string">"code"</span>: <span class="hljs-string">"CERT"</span>,
+                    <span class="hljs-string">"label"</span>: <span class="hljs-string">"Certified"</span>
+                },
+                <span class="hljs-string">"registrationDate"</span>: <span class="hljs-string">"2023-11-21"</span>,
+                <span class="hljs-string">"paymentDate"</span>: <span class="hljs-string">"2023-11-21"</span>,
+                <span class="hljs-string">"expiryDate"</span>: <span class="hljs-string">"2024-11-21"</span>,
+                <span class="hljs-string">"awardDate"</span>: <span class="hljs-string">"2023-11-21"</span>
+            },
+            {
+                <span class="hljs-string">"name"</span>: {
+                    <span class="hljs-string">"code"</span>: <span class="hljs-string">"GG"</span>,
+                    <span class="hljs-string">"label"</span>: <span class="hljs-string">"Green Globe"</span>
+                },
+                <span class="hljs-string">"status"</span>: {
+                    <span class="hljs-string">"code"</span>: <span class="hljs-string">"REG"</span>,
+                    <span class="hljs-string">"label"</span>: <span class="hljs-string">"Registered"</span>
+                },
+                <span class="hljs-string">"registrationDate"</span>: <span class="hljs-string">"2023-10-02"</span>,
+                <span class="hljs-string">"paymentDate"</span>: <span class="hljs-string">"2023-10-02"</span>,
+                <span class="hljs-string">"expiryDate"</span>: <span class="hljs-string">"2024-10-01"</span>,
+                <span class="hljs-string">"awardDate"</span>: <span class="hljs-string">"2023-10-10"</span>
+            },
+            {
+                <span class="hljs-string">"name"</span>: {
+                    <span class="hljs-string">"code"</span>: <span class="hljs-string">"GK"</span>,
+                    <span class="hljs-string">"label"</span>: <span class="hljs-string">"Green Key"</span>
+                },
+                <span class="hljs-string">"status"</span>: {
+                    <span class="hljs-string">"code"</span>: <span class="hljs-string">"REG"</span>,
+                    <span class="hljs-string">"label"</span>: <span class="hljs-string">"Registered"</span>
+                },
+                <span class="hljs-string">"registrationDate"</span>: <span class="hljs-string">"2023-12-29"</span>,
+                <span class="hljs-string">"paymentDate"</span>: <span class="hljs-string">"2023-12-29"</span>,
+                <span class="hljs-string">"expiryDate"</span>: <span class="hljs-string">"2023-12-29"</span>,
+                <span class="hljs-string">"awardDate"</span>: <span class="hljs-string">"2023-12-29"</span>
+            }
+        ]
+    },
+    <span class="hljs-string">"amenity"</span>: {
+        <span class="hljs-string">"free"</span>: [
+            <span class="hljs-string">"air_conditioning"</span>,
+            <span class="hljs-string">"baby_sitting"</span>,
+            <span class="hljs-string">"bar"</span>,
+            <span class="hljs-string">"breakfast"</span>,
+            <span class="hljs-string">"child_facilities"</span>,
+            <span class="hljs-string">"coffee_machine"</span>,
+            <span class="hljs-string">"fitness"</span>,
+            <span class="hljs-string">"golf"</span>,
+            <span class="hljs-string">"iron"</span>,
+            <span class="hljs-string">"meeting_rooms"</span>,
+            <span class="hljs-string">"non_smoking"</span>,
+            <span class="hljs-string">"privative_bathroom"</span>,
+            <span class="hljs-string">"restaurant"</span>,
+            <span class="hljs-string">"spa"</span>,
+            <span class="hljs-string">"tea_machine"</span>,
+            <span class="hljs-string">"tennis"</span>,
+            <span class="hljs-string">"wheelchair_access"</span>,
+            <span class="hljs-string">"wifi"</span>,
+            <span class="hljs-string">"eco_certified"</span>,
+            <span class="hljs-string">"sauna"</span>,
+            <span class="hljs-string">"laundry"</span>
+        ],
+        <span class="hljs-string">"paying"</span>: [
+            <span class="hljs-string">"pet"</span>,
+            <span class="hljs-string">"parking"</span>
+        ]
+    }
+}</code></pre></div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+      </div>
+  </div>
+              </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/559","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ip_navigation":{"dom_element":"main .block--system-main-block h4","top_offset":-165},"ajaxTrustedUrl":{"\/search\/node":true},"api_reference_version":{"options":{"234":"1.0.16"},"current_node":"559"},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_LCuqyF4wStC-2hMiCejRvDbX7giSmL9rgkgG1qsCz5k.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_L-tR4BP8S2zSHk02GIIXjFNmU3sD8OWx6AvWzLjuGu8.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+
+  </body>
+</html>

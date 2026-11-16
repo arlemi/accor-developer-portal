@@ -1,0 +1,241 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Referential POS",
+    "version": "1.0.0",
+    "contact": {
+      "email": "raphael.gauvain@consulting-for.accor.com"
+    }
+  },
+  "paths": {
+    "/referential/v1/pos/countries": {
+      "get": {
+        "operationId": "getCountries",
+        "summary": "List of countries grouped by continent for a site",
+        "parameters": [
+          {
+            "name": "siteCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/referential/v1/pos/currencies": {
+      "get": {
+        "operationId": "getCurrencies",
+        "summary": "List of currencies, grouped by continent or flat",
+        "parameters": [
+          {
+            "name": "groupByContinent",
+            "in": "query",
+            "required": true,
+            "description": "\"true\" to group currencies by continent, \"false\" for a flat, deduplicated, alphabetically sorted list.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/referential/v1/pos/countryLanguageAuto": {
+      "get": {
+        "operationId": "getCountryLanguageAuto",
+        "summary": "Automatic resolution of the country/language/currency for a page",
+        "description": "The exact behaviour depends on `usecase`. `languageCodeFromPage` is only required for `usecase=pageWithPointOfSaleAndOrLanguage`. The `rootDomain` use case may return a reduced body (redirection only) when resolution fails. Sets the displayZone, userLocalization, contribZone, userLang, userCurrency and x-aem-variant cookies, except when resolution fails for `rootDomain`.",
+        "parameters": [
+          {
+            "name": "usecase",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rootDomain",
+                "externalLink",
+                "pageWithPointOfSaleAndOrLanguage"
+              ]
+            }
+          },
+          {
+            "name": "isoCountryCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "languageCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siteCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accorCountryCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pointOfSaleCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "languageCodeFromPage",
+            "in": "query",
+            "description": "Required only for usecase=pageWithPointOfSaleAndOrLanguage.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pointOfSaleCodeFromPage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "currencyCode",
+            "in": "query",
+            "description": "Overrides the currency resolved for the country (e.g. \"EUR\").",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/referential/v1/pos/countryLanguageManual": {
+      "get": {
+        "operationId": "getCountryLanguageManual",
+        "summary": "Manual resolution of the country/language from explicit codes",
+        "description": "Sets the displayZone, userLocalization, contribZone, userLang, userCurrency and x-aem-variant cookies.",
+        "parameters": [
+          {
+            "name": "accorCountryCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "languageCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "siteCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/referential/v1/pos/currencyManual": {
+      "get": {
+        "operationId": "getCurrencyManual",
+        "summary": "Details of a currency from its ISO code (sets the userCurrency cookie)",
+        "parameters": [
+          {
+            "name": "currencyCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/referential/v1/pos/warReferential": {
+      "get": {
+        "operationId": "getWarReferential",
+        "summary": "Exhaustive country/language/cookies referential extract for a site (WAR usage)",
+        "parameters": [
+          {
+            "name": "siteCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    }
+  }
+}

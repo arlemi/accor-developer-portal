@@ -1,0 +1,15 @@
+---
+title: "Changelog"
+---
+
+## Changelog
+
+## 1.0.1
+
+- CORS: `allowedHeaders` left unset instead of the platform's closed list, so the front's custom headers (`locale`, `user`, `tgll-token`, `tgllhb-token`, `identification`) are no longer refused in the pre-flight response.
+
+## 1.0.0
+
+- Migration of the `graphql` route of the `MEETINGS_AND_EVENTS_Graphql_v1` Apigee proxy to the APIM platform (CI v2).
+- Same behavior as Apigee: `POST /api/hub/{instance}/v1/graphql`, backend path `/leisure/graphql/x`.
+- Only the routes declared in the contract are exposed.

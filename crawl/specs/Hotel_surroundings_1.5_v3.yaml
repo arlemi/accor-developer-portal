@@ -1,0 +1,338 @@
+openapi: 3.0.0
+x-project-id: content-catalog-surroundings
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  version: "1.0.0"
+  title: Hotel surroundings
+  description: Retrieve hotel surroundings information (for example transportation information).
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+tags:
+  - name: surroundings
+    description: Hotel surroundings
+paths:
+  '/catalog/v1/hotels/{id}/surroundings':
+    get:
+      tags:
+        - surroundings
+      summary: Get hotel's surroundings
+      description: Find hotel's medias
+      parameters:
+        - name: id
+          in: path
+          description: Hotel identifier
+          required: true
+          schema:
+            type: string
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+            default: all.accor
+        - in: header
+          name: Accept-Language
+          schema:
+            type: string
+            default: en
+      responses:
+        '200':
+          description: Returns hotel's surrounding information
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/SurroundingsDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error_BAD_REQUEST'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error_NOT_FOUND'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error_UNAUTHORIZED'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: [ ]
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    SurroundingsDto:
+      type: object
+      properties:
+        surroundings:
+          type: array
+          items:
+            $ref: '#/components/schemas/SurroundingDto'
+    SurroundingDto:
+      type: object
+      properties:
+        category:
+          $ref: '#/components/schemas/CodeLabelDto'
+        places:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlaceDto'
+    PlaceDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "gare de Lyon"
+        orientation:
+          $ref: '#/components/schemas/CodeLabelDto'
+        type:
+          $ref: '#/components/schemas/CodeLabelDto'
+        access:
+          type: object
+          properties:
+            distance:
+              $ref: '#/components/schemas/DistanceDto'
+            duration:
+              $ref: '#/components/schemas/DurationDto'
+            transports:
+              type: array
+              items:
+                $ref: '#/components/schemas/TransportDto'
+    TransportDto:
+      type: object
+      properties:
+        code:
+          type: string
+          example: "SHUTTLE"
+        label:
+          type: string
+          example: "Shuttle"
+        cost:
+          type: number
+          example: 15.9
+        paying:
+          type: boolean
+          example: true
+        details:
+          $ref: '#/components/schemas/TransportDetailsDto'
+    TransportDetailsDto:
+      type: object
+      properties:
+        information:
+          type: string
+          example: "Direction gare de lyon"
+        frequency:
+          type: number
+          example: 15
+        types:
+          type: array
+          items:
+            $ref: '#/components/schemas/CodeLabelDto'
+        schedules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDto'
+    ScheduleDto:
+      type: object
+      properties:
+        type:
+          type: string
+          description: Is a closing or an opening schedule
+          enum:
+            - OPEN
+            - CLOSE
+        name:
+          type: string
+          description: A name for this schedule
+        from:
+          type: string
+          description: Schedule's start date
+        to:
+          type: string
+          description: Schedule's end date
+        days:
+          type: array
+          description: Day by day detail
+          items:
+            $ref: '#/components/schemas/ScheduleDayDto'
+    ScheduleDayDto:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/DayOfWeekDto'
+          description: 'An enum representing the 7 day of week + special days'
+        label:
+          type: string
+          description: 'name of the day'
+        timeslots:
+          type: array
+          description: Opening or closing hours
+          items:
+            $ref: '#/components/schemas/TimeSlotDto'
+    TimeSlotDto:
+      type: object
+      properties:
+        from:
+          type: string
+          description: Time slot's start hour
+        to:
+          type: string
+          description: Time slot's end hour
+    DayOfWeekDto:
+      type: string
+      enum:
+        - MONDAY
+        - TUESDAY
+        - WEDNESDAY
+        - THURSDAY
+        - FRIDAY
+        - SATURDAY
+        - SUNDAY
+        - WEEKEND
+        - BANK_HOLIDAYS
+        - WEEKEND_AND_BANK_HOLIDAYS
+        - EVERYDAY
+    DurationDto:
+      type: object
+      properties:
+        walk:
+          $ref: '#/components/schemas/ValueUnitDto'
+        drive:
+          $ref: '#/components/schemas/ValueUnitDto'
+    DistanceDto:
+      type: object
+      properties:
+        km:
+          type: number
+          example: 2
+        miles:
+          type: number
+          example: 1.242742
+    ValueUnitDto:
+      type: object
+      properties:
+        value:
+          type: number
+          example: 15.5
+        unit:
+          type: string
+          example: "MINUTES"
+    CodeLabelDto:
+      type: object
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+    Error:
+      type: object
+      properties:
+        title:
+          description: Short description
+          type: string
+        status:
+          description: Technical code that can be used for logical processing
+          type: string
+        detail:
+          description: Human readable error message
+          type: string
+        requestId:
+          description: TraceId (correlationId of the request)
+          type: string
+          format: uuid
+    Error_BAD_REQUEST:
+      type: object
+      properties:
+        title:
+          description: Short description
+          type: string
+          example: "INVALID_HOTEL_CODE"
+        status:
+          description: Technical code that can be used for logical processing
+          type: string
+          example : "400"
+        detail:
+          description: Human readable error message
+          type: string
+          example: "Invalid hotel code format"
+        requestId:
+          description: TraceId (correlationId of the request)
+          type: string
+          format: uuid
+    Error_NOT_FOUND:
+      type: object
+      properties:
+        title:
+          description: Short description
+          type: string
+          example: "HOTEL_NOT_FOUND"
+        status:
+          description: Technical code that can be used for logical processing
+          type: string
+          example : "404"
+        detail:
+          description: Human readable error message
+          type: string
+          example: "The hotel does not exist"
+        requestId:
+          description: TraceId (correlationId of the request)
+          type: string
+          format: uuid
+    Error_UNAUTHORIZED:
+      type: object
+      properties:
+        title:
+          description: Short description
+          type: string
+          example: "Unauthorized"
+        status:
+          description: Technical code that can be used for logical processing
+          type: string
+          example : "401"
+        detail:
+          description: Human readable error message
+          type: string
+          example: "Full authentication is required to access this resource."
+        requestId:
+          description: TraceId (correlationId of the request)
+          type: string
+          format: uuid

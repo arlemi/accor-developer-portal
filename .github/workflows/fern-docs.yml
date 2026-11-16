@@ -1,0 +1,64 @@
+name: Fern docs
+
+on:
+  pull_request:
+    paths: ["fern/**", ".github/workflows/fern-docs.yml"]
+  push:
+    branches: [main]
+    paths: ["fern/**", ".github/workflows/fern-docs.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: fern-docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g fern-api
+      - name: Validate Fern project
+        run: fern check
+        working-directory: .
+
+  preview:
+    if: github.event_name == 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    env:
+      FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g fern-api
+      - name: Generate preview site
+        run: fern generate --docs --preview 2>&1 | tee preview.log
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.docs\.buildwithfern\.com' preview.log | tail -1)
+          gh pr comment ${{ github.event.pull_request.number }} --body "Fern preview: $URL"
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    env:
+      FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g fern-api
+      - name: Publish to arlemi-postman.docs.buildwithfern.com
+        run: fern generate --docs

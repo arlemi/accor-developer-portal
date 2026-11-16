@@ -1,0 +1,152 @@
+---
+title: "ALL Accor MCP Connector"
+---
+
+## About the ALL Accor connector
+
+**Available on:** ChatGPT · Claude
+
+Search and book Accor hotels using natural language, directly inside ChatGPT or Claude. Explore 5,700+ hotels and residences across 110+ countries, from smart economy to exceptional luxury.
+
+---
+
+## Connector overview
+
+The ALL Accor connector enables AI assistants to search for hotels across the entire Accor portfolio and return rich, interactive results directly in chat.
+
+From ibis and ibis Styles for practical city breaks, to Novotel and Mercure for comfortable stays, Mama Shelter and 25hours for lifestyle experiences, and Sofitel or Fairmont for luxury escapes, the connector covers every Accor brand for every journey.
+
+Ask naturally: *"romantic spa hotel in Paris under €200"*, *"family hotel in Barcelona with a pool"*, or *"business hotel near Gare de Lyon tonight"*. Results are shown inline; booking is completed on ALL.com.
+
+---
+
+## Capabilities
+
+| Capability | Description |
+| --- | --- |
+| **Search hotels** | By destination, travel dates, number of guests, and natural language preferences. |
+| **Filter results** | By star rating, price range, Accor brand, review score, and hotel atmosphere. |
+| **Explore by map** | View hotel locations on an interactive map, ideal for proximity-based searches. |
+| **Localised results** | Results follow the assistant's language. Prices shown in the user's currency. |
+| **Member rates** | Access ALL loyalty member rates when you choose to authenticate. |
+| **Book on ALL.com** | Open any result directly on ALL.com to view full details and confirm your booking. |
+
+---
+
+## Limitations
+
+The connector does **not** support:
+
+- Completing bookings inside the AI assistant, all reservations are finalised on ALL.com.
+- Managing or modifying existing reservations.
+- Accessing your ALL account or loyalty points balance.
+- Processing payments.
+- Non-Accor properties.
+
+---
+
+## Where the connector works
+
+| Platform | Availability |
+| --- | --- |
+| **ChatGPT** | Web · Desktop · Mobile |
+| **Claude** | Web · Desktop · Mobile |
+
+---
+
+## Setup
+
+Estimated setup time: under 1 minute.
+
+### On Claude
+
+Open [claude.com/connectors](https://claude.com/connectors), find **ALL Accor** and select **Connect**. Start asking travel questions in chat.
+
+### On ChatGPT
+
+Open [chatgpt.com/apps](https://chatgpt.com/apps), find **ALL Accor** and enable it. You can then ask travel questions directly in any ChatGPT conversation by using **@ALL Accor**.
+
+---
+
+## Authentication
+
+Authentication is **not required** to search for hotels and view public rates. You can discover and compare options immediately without signing in.
+
+Sign in with your **ALL Accor Live Limitless** account to access your exclusive member rates.
+
+---
+
+## Tool reference - search\_best\_hotel\_rates
+
+The connector exposes one tool that the AI assistant calls automatically when you ask about hotels.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| destination | string | required | City and country (e.g. "Paris, France") |
+| destinationCoordinates | array | required | Bounding box [min\_lon, min\_lat, max\_lon, max\_lat] |
+| checkIn / checkOut | date | required | Stay dates in YYYY-MM-DD format |
+| adultsCount | integer | optional | Number of adults (default: 1, max: 9) |
+| childrenAges | array | optional | Age of each child (0–17). Only include when explicitly provided. |
+| currency | string | required | ISO 4217 currency code (e.g. EUR, USD) |
+| offerType | enum | required | PUBLIC for standard rates · MEMBER for ALL loyalty rates |
+| brands | array | optional | Filter by Accor brand codes (e.g. NOV, MER, SOF, IBH) |
+| filters.stars | object | optional | Min/max star rating, only when explicitly requested |
+| filters.stayPrice | object | optional | Min/max total stay price, only when a budget is specified |
+| widgetView | enum | required | list (default) · map for location-based searches |
+
+---
+
+## Example questions you can ask
+
+### Example 1 - Intent -driven search
+
+> *"Find me a romantic spa hotel in Paris for this weekend for 2 adults."*
+
+- The assistant identifies destination, dates, and guest count from context.
+- Returns a curated shortlist of matching Accor properties.
+- Each result includes price, star rating, review score, and a link to ALL.com.
+
+**Follow-up questions:** "Show only 5-star options" · "Which one is closest to the Eiffel Tower?"
+
+---
+
+### Example 2 - Budget search
+
+> *"Budget stay tonight in Lyon under €100 for 1 person."*
+
+- The assistant applies a price filter based on the stated budget.
+- Returns affordable options from ibis, ibis Styles, and similar brands.
+
+---
+
+### Example 3 - Brand or experience preference
+
+> *"I want a Novotel or Mercure in Amsterdam for 3 nights in July for a family of 4."*
+
+- The assistant filters results to the requested Accor brands.
+- Guest count (2 adults + 2 children) is confirmed before searching.
+- Results can be refined by proximity, price, or review score.
+
+**Follow-up questions:** "Compare the first two hotels" · "Show these on a map"
+
+---
+
+## Data & privacy
+
+When you search for hotels, the assistant sends only the information needed to perform the search: destination, dates, guest count, filters, and language preference. Accor does not receive your chat history.
+
+[Accor data protection policy](https://all.accor.com/a/en/information/data-protection.html)
+
+Hotel availability and pricing can change quickly. Always confirm final pricing and availability on ALL.com before completing a booking.
+
+---
+
+## Support
+
+For questions about your reservation or assistance with a booking, contact the Accor reservation team:
+
+[Help.accor.com - Reservation office](https://help.accor.com/s/article/Reservation-office)
+
+---
+
+*ALL Accor Live Limitless - MCP Connector v1.0*

@@ -1,0 +1,154 @@
+openapi: 3.0.1
+x-project-id: loyalty-earn-fnb
+info:
+  title: Loyalty FnB Earn
+  version: 1.0.0
+  description: Loyalty FnB Earn Api
+servers:
+  - url: 'https://rec-api.accor.com'
+  - url: 'https://api.accor.com'
+security:
+  - ApiKeyAuth: []
+  - bearerAuth: []
+paths:
+  /loyalty/v1/earn/fnb/earnpoints:
+    post:
+      tags:
+        - Earn points
+      summary: >-
+        Allows to earn rewards points.You are calling with a Bearer Token. Access token key
+        (API key with PMID)
+      description: LOYALTY FNB EARN
+      operationId: earn fnb
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FnbEarnPointRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/FnbEarnPointResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>MAL_FORMATED_PMID</td><td>Mal formated pmid.</td><td></td></tr><tr><td>INVALID_TRANSACTION_ID</td><td>Invalid transaction id.</td><td></td></tr><tr><td>INVALID_TRANSACTION_TYPE</td><td>Invalid transaction type.</td><td></td></tr><tr><td>INVALID_TRANSACTION_AMOUNT_IN_CURRENCY</td><td>
+            Invalid transaction amount in currency.</td><td></td></tr><tr><td>INVALID_TOTAL_AMOUNT_IN_CURRENCY</td><td>Invalid total amount in currency.</td><td></td></tr><tr><td>INVALID_RESTAURANT_CODE</td><td>Invalid restaurant code.</td><td></td></tr><tr><td>INVALID_RESTAURANT_NAME</td><td>Invalid restaurant name.</td><td></td></tr><tr><td>INVALID_TABLE_ID</td><td>Invalid table id.</td><td></td></tr><tr><td>INVALID_MERCHANT_CODE</td><td>Invalid merchant code.</td><td></td></tr><tr><td>INVALID_MERCHANT_NAME</td><td>Invalid merchant name.</td><td></td></tr><tr><td>INVALID_REFUNDABLE</td><td>Invalid refundable.</td><td></td></tr><tr><td>INVALID_ORIGIN</td><td>Invalid origin.</td><td></td></tr><tr><td>INVALID_CHANEL</td><td>Invalid chanel.</td></tr><tr><td>INELIGIBLE_FNB_EARN_AMOUNT</td><td>Incorrect earn amount.</td></tr>
+            <tr><td>INELIGIBLE_FNB_EARN_TURN_OVER</td><td>Earn amount is not between turn over min and max.</td></tr>
+            <tr><td>TRANSACTION_ID_ALREADY_USED</td><td>Transaction ID already used.</td></tr></table>
+            
+        '404':
+          description: >-
+            Not Found</br><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr>
+            <tr><td>UNKNOWN_PMID</td><td>Rejected for unknown PMID.</td></tr><tr><td>UNKNOWN_PARTICIPATION</td><td>Unknown participation.</td></tr><tr><td>UNKNOWN_ACCOUNT</td><td>Unknown account.</td></tr>
+            <tr><td>UNKNOWN_MERCHANT_CODE</td><td>Unknown merchant code.</td></tr>
+              <tr><td>UNKHOWN_ANIMATION</td><td>Unkhown Animation.</td></tr>
+                <tr><td>UNKNOWN_REFERENCE_CURRENCY</td><td>Unknown reference currency.</td></tr>
+                  <tr><td>UNKNOWN_CURRENCY_ID</td><td>Unknown currency id.</td></tr>
+             <tr><td>UNKNOWN_CURRENCY_RATE</td><td>Unknown currency rate.</td></tr>
+            </table>
+  /loyalty/v1/earn/fnb/{transactionId}/status:
+    get:
+      tags:
+        - Earn status
+      summary: >-
+        Allows to know the status of the earn operation.You are calling with a Bearer Token. Access token key
+        (API key with PMID)
+      description: LOYALTY EARN STATUS
+      operationId: status
+      parameters:
+        - name: transactionId
+          in: path
+          description: The earn transaction identifier .
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/FnbEarnStatusResponse'
+        '400':
+          description: >-
+            Bad
+            Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>INVALID_TRANSACTION_ID</td><td>Invalid transaction id.</td><td></td></tr></table>
+components:
+  schemas:
+    FnbEarnPointRequest:
+      type: object
+      properties:
+        transactionInformation:
+          $ref: '#/components/schemas/TransactionInformation'
+        trackingInformation:
+          $ref: '#/components/schemas/TrackingInformation'
+        restaurantInformation:
+          $ref: '#/components/schemas/RestaurantInformation'
+    RestaurantInformation:
+      type: object
+      properties:
+        restaurantCode:
+          type: string
+        restaurantName:
+          type: string
+        tableId:
+          type: string
+        merchantCode:
+          type: string
+        merchantName:
+          type: string
+        refundable:
+          type: boolean
+    TrackingInformation:
+      type: object
+      properties:
+        channel:
+          type: string
+        origin:
+          type: string
+    TransactionInformation:
+      type: object
+      properties:
+        pmid:
+          type: string
+        transactionId:
+          type: string
+        transactionType:
+          type: string
+        totalAmountInCurrency:
+          type: number
+          format: float
+        transactionAmountInCurrency:
+          type: number
+          format: float
+        currencyID:
+          type: string
+        partnerCode:
+          type: string
+    FnbEarnPointResponse:
+      type: object
+      properties:
+        earnPoints:
+          type: string
+    FnbEarnStatusResponse:
+      type: object
+      properties:
+        transactionId:
+          type: string
+        status:
+          type: string
+  
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apikey

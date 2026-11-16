@@ -1,0 +1,126 @@
+openapi: 3.0.0
+x-project-id: content-catalog-inventory
+info:
+  version: "1.0.2"
+  title: Hotel inventory
+  description: This is the catalog API for hotel inventory information
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+tags:
+  - name: Hotel inventory
+    description: Hotels inventory search
+paths:
+  '/catalog/v1/inventory/hotels':
+    get:
+      tags:
+        - Hotel inventory
+      summary: Get hotels inventory
+      description: Find hotels inventory by status or last update date
+      parameters:
+        - name: clientId
+          in: header
+          description: clientId
+          required: false
+          schema:
+            type: string
+        - name: Accept-Language
+          in: header
+          schema:
+            type: string
+            default: en
+        - name: lastUpdate
+          in: query
+          description: 'The date after which we want to list all the hotels whose status has been updated, the only accepted format is yyyy-MM-dd (example: 2021-05-17)'
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: 'The hotel status, available values : closed, deleted, pre_opening and open'
+          required: false
+          schema:
+            type: string
+        - name: crs
+          in: query
+          description: 'The hotel crs, available values : TARS and ACRS'
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns hotels inventory
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelInventoryList'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+security:
+  - ApiKeyAuth: []
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    HotelInventoryList:
+      type: array
+      items:
+        type: object
+        properties:
+          lastUpdate:
+            type: string
+            example: "2022-06-13T15:44:39.172+02:00"
+          code:
+            type: string
+            example: "5544"
+          status:
+            type: string
+            example: "OPEN"
+          crs:
+            type: string
+            description: CRS code of the HOTEL (TARS or ACRS)
+            example: "TARS"
+    Error:
+      type: object
+      properties:
+        title:
+          description: Short description
+          type: string
+        status:
+          description: Technical code that can be used for logical processing
+          type: string
+        detail:
+          description: Human readable error message
+          type: string
+        requestId:
+          description: TraceId (correlationId of the request)
+          type: string

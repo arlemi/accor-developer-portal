@@ -1,0 +1,13 @@
+---
+title: "Changelog"
+---
+
+## Changelog
+
+## 1.0.0
+
+- Migration of the Apigee bundle `Referential_POS_v1` to the Group APIM (OpenAPI spec).
+- The error contract changes from `{"error":{"message","details","code"}}` to the standard APIM
+  envelope `{status, title, code, detail, requestId}` (simplified RFC 9457).
+- The `X-WCC-TRACEID` and `X-WCC-ORIGIN` headers are no longer sent to the backend (not consumed).
+- Functional behaviour of the 6 endpoints unchanged.

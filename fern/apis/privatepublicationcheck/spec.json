@@ -1,0 +1,1127 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "private_publication_check",
+    "description": "API for searching hotels and retrieving hotel information.",
+    "version": "2.0.0",
+    "contact": {
+      "name": "COE GenAI Team",
+      "email": "coegenai.accorgpt.helpdesk@accor.com"
+    },
+    "license": {
+      "name": "Accor APIs",
+      "url": "https://developer.accor.com/"
+    }
+  },
+  "paths": {
+    "/private_publication_check/v2/healthcheck": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health check",
+        "description": "Health check endpoint for service status.",
+        "operationId": "healthcheck_healthcheck_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Healthcheck Healthcheck Get"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/private_publication_check/v2/healthcheck_new": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health check",
+        "description": "Health check endpoint for service status.",
+        "operationId": "healthcheck_healthcheck_new_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Healthcheck Healthcheck Get"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/private_publication_check/v2/healthcheck_new_new": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health check",
+        "description": "Health check endpoint for service status.",
+        "operationId": "healthcheck_healthcheck_new_new_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Healthcheck Healthcheck Get"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/private_publication_check/v2/search": {
+      "post": {
+        "tags": [
+          "Hotel Search"
+        ],
+        "summary": "Search for hotels",
+        "description": "Retrieves a list of hotels based on a human query, if successful.",
+        "operationId": "search_endpoint_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private_publication_check/v2/hotel_info": {
+      "post": {
+        "tags": [
+          "Hotel Information"
+        ],
+        "summary": "Get hotel information",
+        "description": "Handles queries about specific hotels. Identifies the hotel in the query, then returns detailed information.",
+        "operationId": "hotel_info_endpoint_hotel_info_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private_publication_check/v2/faq": {
+      "post": {
+        "tags": [
+          "FAQ"
+        ],
+        "summary": "Answer FAQ questions",
+        "description": "Answers questions using the Accor multichannel FAQ knowledge base. Retrieves the relevant FAQ entries and, for signed-in guests, tailors the answer to their loyalty account.",
+        "operationId": "faq_endpoint_faq_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private_publication_check/v2/invoice": {
+      "post": {
+        "tags": [
+          "Invoice"
+        ],
+        "summary": "Get invoice information",
+        "description": "Handles queries related to invoices and bookings. Retrieves invoice URLs linked to the authenticated user's bookings. The `auth_token` field is required to identify the guest.",
+        "operationId": "invoice_endpoint_invoice_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private_publication_check/v2/agent": {
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "summary": "Streaming agent",
+        "description": "Returns real-time responses as Server-Sent Events (`text/event-stream`). Beta: behavior and response format may change without notice.",
+        "operationId": "agent_endpoint_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private_publication_check/v2/should_be_here": {
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "summary": "Streaming agent",
+        "description": "Returns real-time responses as Server-Sent Events (`text/event-stream`). Beta: behavior and response format may change without notice.",
+        "operationId": "should_be_here_endpoint_agent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private_publication_check/v2/quiq/webhook": {
+      "post": {
+        "tags": [
+          "Quiq"
+        ],
+        "summary": "Quiq webhook",
+        "description": "Receives Quiq webhook events, relays customer messages to the unified ai-core-engine agent, and posts the agent's answer back to Quiq via the Send Message v2 API.",
+        "operationId": "quiq_webhook_endpoint_quiq_webhook_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/private_publication_check/v2/claim-points": {
+      "post": {
+        "tags": [
+          "Claim Points"
+        ],
+        "summary": "Claim loyalty points",
+        "description": "Handles loyalty points claim requests. Identifies the hotel and processes the points claim for the authenticated user.",
+        "operationId": "claim_points_agent_endpoint_claim_points_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Upstream rate limit for model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "APIRequest": {
+        "properties": {
+          "user_query": {
+            "type": "string",
+            "title": "User Query"
+          },
+          "conversation_history": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationMessage"
+            },
+            "type": "array",
+            "title": "Conversation History",
+            "default": []
+          },
+          "conversation_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Summary"
+          },
+          "guest_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guest Country"
+          },
+          "max_nb_hotel_results": {
+            "type": "integer",
+            "title": "Max Nb Hotel Results",
+            "default": 10
+          },
+          "auth_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auth Token"
+          },
+          "cid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cid"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "client_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Id"
+          },
+          "card_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Number"
+          },
+          "cry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cry"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_query"
+        ],
+        "title": "APIRequest",
+        "description": "Model for Search Request."
+      },
+      "ApiResponse": {
+        "properties": {
+          "list_matched_hotels": {
+            "items": {
+              "$ref": "#/components/schemas/ApiResponseMatchedHotel"
+            },
+            "type": "array",
+            "title": "List Matched Hotels",
+            "description": "List of matched hotels",
+            "default": []
+          },
+          "nb_matched_hotels": {
+            "type": "integer",
+            "title": "Nb Matched Hotels",
+            "description": "Number of matched hotels",
+            "default": 0
+          },
+          "date_in": {
+            "type": "string",
+            "title": "Date In",
+            "description": "Start date, formated in YYY-MM-DD. MUST BE A DATE IN THE FUTURE. This field is required",
+            "default": ""
+          },
+          "date_out": {
+            "type": "string",
+            "title": "Date Out",
+            "description": "Additional information to pass",
+            "default": ""
+          },
+          "composition": {
+            "type": "string",
+            "title": "Composition",
+            "description": "Guest composition per room if specified. Format: \\{adults-room1\\}-\\{child1-age\\}-\\{child2-age\\}..., \\{adults-room2\\}-\\{child1-age\\}...",
+            "default": ""
+          },
+          "extended_hotels_ids": {
+            "type": "string",
+            "title": "Extended Hotels Ids",
+            "description": "List of top 50 hotels",
+            "default": ""
+          },
+          "additional_comments": {
+            "type": "string",
+            "title": "Additional Comments",
+            "description": "Additional information to pass",
+            "default": ""
+          },
+          "extended_img_urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extended Img Urls",
+            "description": "Extended list of hotel image urls if it's asked by the user",
+            "default": []
+          },
+          "invoice_urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invoice Urls",
+            "description": "Invoice document URLs related to the user's booking(s). Only populated by the invoice endpoint.",
+            "default": []
+          },
+          "agent_answer": {
+            "type": "string",
+            "title": "Agent Answer",
+            "description": "The AI agent's conversational response to the user",
+            "default": ""
+          },
+          "close_question": {
+            "type": "string",
+            "title": "Close Question",
+            "description": "Closing question shown after the assistant answer",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ApiResponse",
+        "description": "Model for AgentToolOutput."
+      },
+      "ApiResponseMatchedHotel": {
+        "properties": {
+          "hotel_id": {
+            "type": "string",
+            "title": "Hotel Id",
+            "description": "Unique hotel identifier"
+          },
+          "hotel_name": {
+            "type": "string",
+            "title": "Hotel Name",
+            "description": "Name of the hotel"
+          },
+          "hotel_brand": {
+            "type": "string",
+            "title": "Hotel Brand",
+            "description": "Brand of the hotel"
+          },
+          "hotel_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hotel Description",
+            "description": "Hotel description"
+          },
+          "hotel_country": {
+            "type": "string",
+            "title": "Hotel Country",
+            "description": "Country of the hotel"
+          },
+          "hotel_city": {
+            "type": "string",
+            "title": "Hotel City",
+            "description": "City of the hotel"
+          },
+          "hotel_url": {
+            "type": "string",
+            "title": "Hotel Url",
+            "description": "URL of the hotel"
+          },
+          "image_url": {
+            "type": "string",
+            "title": "Image Url",
+            "description": "Image URL of the hotel"
+          },
+          "nb_rooms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Nb Rooms",
+            "description": "Number of rooms. Empty when not applicable.",
+            "default": ""
+          },
+          "price_min": {
+            "type": "string",
+            "title": "Price Min",
+            "description": "Minimum price per night with the currency. If not available, leave it empty",
+            "default": ""
+          },
+          "hotel_title": {
+            "type": "string",
+            "title": "Hotel Title",
+            "description": "Written hotel title for display in the carousel",
+            "default": ""
+          },
+          "summarized_hotel_description": {
+            "type": "string",
+            "title": "Summarized Hotel Description",
+            "description": "Short summarized version of the hotel description for display",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "hotel_id",
+          "hotel_name",
+          "hotel_brand",
+          "hotel_country",
+          "hotel_city",
+          "hotel_url",
+          "image_url"
+        ],
+        "title": "ApiResponseMatchedHotel",
+        "description": "Model for a matched hotel."
+      },
+      "ConversationMessage": {
+        "properties": {
+          "user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User"
+          },
+          "assistant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assistant"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ConversationMessage",
+        "description": "Model for Conversation Message."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Error response model",
+        "required": [
+          "detail"
+        ],
+        "properties": {
+          "detail": {
+            "type": "string",
+            "description": "Error message describing what went wrong",
+            "example": "Invalid request parameters"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apiKey"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://rec-api.accor.com",
+      "description": "Testing environment"
+    },
+    {
+      "url": "https://pre-api.accor.com",
+      "description": "Pre-production environment"
+    },
+    {
+      "url": "https://api.accor.com",
+      "description": "Production environment"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ]
+}

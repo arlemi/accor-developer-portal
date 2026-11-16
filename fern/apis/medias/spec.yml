@@ -1,0 +1,257 @@
+openapi: 3.0.0
+x-project-id: content-catalog-hotels-media
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  version: "1.1.0"
+  title: Medias
+  description: Retrieve each media you need to illustrate Accor properties.
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+paths:
+  /catalog/v1/hotels/{id}/medias:
+    get:
+      tags:
+        - medias
+      summary: Get hotel's medias
+      description: Find hotel's medias
+      parameters:
+        - name: clientId
+          in: header
+          description: client-id
+          required: false
+          schema:
+            type: string
+            default: all.accor
+        - name: id
+          in: path
+          description: Hotel identifier
+          required: true
+          schema:
+            type: string
+        - name: category
+          in: query
+          description: Media Category
+          required: false
+          schema:
+            type: string
+            format: string
+            enum:
+              - HOTEL
+              - BEDROOM
+              - SUITE
+              - EXECUTIVE_FLOOR
+              - BAR
+              - RESTAURANT
+              - SERVICE
+              - FAMILY
+              - INSTITUTE
+              - SPA
+              - THALASSO
+              - MEETING_ROOM
+              - WEDDING
+              - DESTINATION
+              - HOTEL_ADVANTAGE
+              - GOLF
+              - POOL
+              - BUSINESS_CENTER
+              - OPTION
+              - SUSTAINABLE_DEVELOPMENT
+              - FITNESS
+              - LEGAL
+              - BREAKFAST
+              - WELCOME
+              - ACCESS
+              - BANNER
+              - CHEF
+              - ANECDOTE
+              - CUSTOMER_MEDIA
+              - PACKAGE
+        - name: type
+          in: query
+          description: Media type
+          required: false
+          schema:
+            type: string
+            format: string
+            enum:
+              - VIDEO
+              - IMAGE
+              - TEXT
+        - name: withProductCode
+          in: query
+          description: Filter the media whether they have a product code or not
+          required: false
+          schema:
+            type: boolean
+        - name: enableMetadata
+          in: query
+          description: Enable metadata to be shown is api response
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Returns hotel's medias
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MediaDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorListDto'
+        '500':
+          description: Internal error
+
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: [ ]
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    MediaDto:
+      type: object
+      properties:
+        category:
+          type: string
+          example: HOTEL
+          enum:
+            - HOTEL
+            - BEDROOM
+            - SUITE
+            - EXECUTIVE_FLOOR
+            - BAR
+            - RESTAURANT
+            - SERVICE
+            - FAMILY
+            - INSTITUTE
+            - SPA
+            - THALASSO
+            - MEETING_ROOM
+            - WEDDING
+            - DESTINATION
+            - HOTEL_ADVANTAGE
+            - GOLF
+            - POOL
+            - BUSINESS_CENTER
+            - OPTION
+            - SUSTAINABLE_DEVELOPMENT
+            - FITNESS
+            - LEGAL
+            - BREAKFAST
+            - WELCOME
+            - ACCESS
+            - BANNER
+            - CHEF
+            - ANECDOTE
+            - CUSTOMER_MEDIA
+            - PACKAGE
+        productCode:
+          type: string
+        type:
+          type: string
+          example: IMAGE
+          enum: [ IMAGE, VIDEO, TEXT ]
+        formats:
+          type: array
+          description: Media's format
+          items:
+            $ref: "#/components/schemas/FormatDto"
+        uuid:
+          type: string
+          description: Media's unique ID
+        rank:
+          type: integer
+          description: Media's rank
+          example: 1
+        url:
+          type: string
+          description : Dynamic master URL of the media
+        metadata:
+          type: object
+          $ref: '#/components/schemas/Metadata'
+
+    Metadata:
+      type: object
+      description: "Metadata linked to the media. This object is only available when query param enableMetadata is set to True "
+      properties:
+        expirationDate:
+          type: string
+          format: date-time
+          description: "Expiration date of the media (ISO 8601 with offset timezone)"
+          example: "2029-03-19T00:00:00+01:00"
+        score:
+          type: number
+          format: double
+          description: "Media score"
+        subCategory:
+          type: string
+          description: "Sub-category of the media. Only used when the main category is RESTAURANT. Possible values are : MENU & COCKTAIL"
+
+
+    FormatDto:
+      type: object
+      properties:
+        format:
+          type: string
+          description: Media's format (widthxheight)
+          example: "3000x2250"
+        path:
+          type: string
+          description : media url in a specific rendition
+          example: "https://m.ahstatic.com/is/image/accorhotels/26063_acf_082:4by3?$3000_2250$"
+        generic:
+          type: boolean
+        lastUpdate:
+          type: string
+          format: date-time
+          description: "Date et heure de la dernière mise à jour (ISO 8601 avec offset timezone)"
+          example: "2026-03-19T00:00:00+01:00"
+    ErrorListDto:
+      type: object
+      properties:
+        errors:
+          type: array
+          description: error
+          items:
+            $ref: '#/components/schemas/ErrorDto'
+      required:
+        - errors
+    ErrorDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The code of the error
+        field:
+          type: string
+          description: The field of the error
+        message:
+          type: string
+          description: The error message
+        requestId:
+          type: string

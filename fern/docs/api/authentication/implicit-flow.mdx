@@ -1,0 +1,77 @@
+---
+title: "Implicit Flow"
+---
+
+#### OVERVIEW
+
+Implicit flow is deprecated
+
+The [**Implicit flow (Legacy)**](https://oauth.net/2/grant-types/implicit/) is required for **Apps** and **Websites** that have no backend logic on the web server, and everything that is passed between the App or the  Website and **Accor Hub Authent** can be viewed using browser development tools.
+
+In order to Authenticate your **User** via the **Implicit Flow**, you just have to follow 2 steps:
+
+1. Redirect your **User** to the Accor **Login** page
+2. Your **User** is redirected back to your Callback url
+
+![image](../../assets/img/ad3ccb-customer_authent_2.png)
+
+## 
+
+#### STEP 1: REDIRECT YOUR USER TO THE ACCOR LOGIN PAGE
+
+You have to redirect your **User**’s browser to the Accor **Login** page.
+
+Then, once redirected :
+
+- if the user is authenticated, you're done.
+- if the user is not yet authenticated, the member is presented with Accor’s authentication page.
+
+**Request:**
+
+| **Type** | **Endpoint** |
+| --- | --- |
+| GET | [https://login.accor.com/as/authorization.oauth2](https://login.accor.com/as/authorization.oauth2) |
+
+**Parameters:**
+
+| **Name** | **Value** | **Required** |
+| --- | --- | --- |
+| response\_type | The value of this field should always be **token** | Yes |
+| client\_id | The appId key value generated when you register your application. | Yes |
+| redirect\_uri | The URL your users are sent back to after authorization. | Yes |
+| scope | URL-encoded, space-delimited list of member permissions your application is requesting on behalf of the user. | Yes |
+| prompt | Used to display the authentication page (empty) or not (none). Use prompt=none when the user is already authenticated on another website (e.g. all.accor) | No |
+| ui\_locales | Language code (2 digits) | No |
+| persistent | Should be **yes** for activating the “remember me” checkbox | No |
+
+**Example of Request:**
+
+GET [https://login.accor.com/as/authorization.oauth2?response\_type=token&client\_id=](https://login.accor.com/as/authorization.oauth2?response_type=token&client_id=)\{your\_client\_id\}&redirect\_uri=[https://yourdomain/callback&scope=](https://yourdomain/callback&scope=)\{list\_of\_scopes\}
+
+**Accor login page:**
+
+![Accor login page](../../assets/img/30a59e-Login_screen_0.png)
+
+## 
+
+#### STEP2: YOUR USER IS REDIRECTED TO YOUR CALLBACK URL
+
+After your **User** is signed in on Accor, he will be redirected automatically to your callback URL with the access\_token, that you sent in your request.
+
+**Request:**
+
+| **Type** | **Endpoint** |
+| --- | --- |
+| GET | [https://yoursite/Callback\_URL](https://yoursite/Callback_URL) |
+
+**Parameters:**
+
+| **Name** | **Value** | **Required** |
+| --- | --- | --- |
+| access\_token | The access token for the application | Yes, if authenticated |
+| token\_type | Value: Bearer | Yes |
+| expire\_in | The number of seconds remaining until the token expires. Currently, all access tokens are issued with a 30 minutes lifespan | Yes |
+
+**Example of Request:**
+
+**GET** [https://yoursite/Callback\_URL#access\_token=yJhbGciOiJSUzI1NiIsImtpZCI6IlBJTkdRRFNGR1RSMjR&token\_type=bea…](https://yoursite/Callback_URL#access_token=yJhbGciOiJSUzI1NiIsImtpZCI6IlBJTkdRRFNGR1RSMjR&token_type=bearer&expire_in=1799)

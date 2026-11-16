@@ -1,0 +1,292 @@
+{
+  "openapi": "3.0.3",
+  "x-project-id": "CONTENT-AND-REFERENTIAL/ecom_dam_search_cat_api",
+  "info": {
+    "title": "DAM Search Typology",
+    "description": "Retrieve for a specific brand the list of available assets with specific typology under the AEM DAM.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Attract TEAM",
+      "url": "https://developer.accor.com/contact",
+      "email": "accor.openapi.support@accor.com"
+    },
+    "license": {
+      "name": "Accor APIs",
+      "url": "https://developer.accor.com/"
+    }
+  },
+  "externalDocs": {
+    "description": "Find out more about ALL APIs",
+    "url": "https://developer.accor.com/"
+  },
+  "servers": [
+    {
+      "url": "https://rec-api.accor.com",
+      "description": "Testing environment"
+    },
+    {
+      "url": "https://pre-api.accor.com",
+      "description": "Preproduction environment"
+    },
+    {
+      "url": "https://api.accor.com",
+      "description": "Production environment"
+    }
+  ],
+  "paths": {
+    "/ecom/v1/assets/typology": {
+      "get": {
+        "summary": "List of typologies assets for a brand",
+        "description": "retrieve for a specific brand all available searched typologies assets under the AEM DAM.",
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "query",
+            "description": "The target brand from which we want to retrieve assets",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "typologie",
+            "in": "query",
+            "description": "The typology of the assets",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "objects": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ListOfobjects"
+                      }
+                    },
+                    "nextPageToken": {
+                      "description": "A token which can be sent as `pageToken`\nto retrieve the next page.\n",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "400": {
+        "description": "Bad Request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadRequestError"
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UnauthorizedError"
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ForbiddenError"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Resource Not Found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NotFoundError"
+            }
+          }
+        }
+      },
+      "405": {
+        "description": "Method Not Allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NotAllowedError"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error"
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "apikey",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "ListOfobjects": {
+        "title": "List of objects",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Asset"
+        }
+      },
+      "BadRequestError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Bad request",
+            "type": "string"
+          },
+          "status": {
+            "description": "bad query params",
+            "type": "string"
+          },
+          "code": {
+            "description": "400",
+            "type": "string"
+          }
+        }
+      },
+      "UnauthorizedError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Unauthorized Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "not authorized to consume this API",
+            "type": "string"
+          },
+          "code": {
+            "description": "401",
+            "type": "string"
+          }
+        }
+      },
+      "ForbiddenError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Forbidden Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "not authorized to consume this API",
+            "type": "string"
+          },
+          "code": {
+            "description": "403",
+            "type": "string"
+          }
+        }
+      },
+      "NotFoundError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Not Found Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "target brand or typlogiers dosent exist",
+            "type": "string"
+          },
+          "code": {
+            "description": "404",
+            "type": "string"
+          }
+        }
+      },
+      "NotAllowedError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Not Allowed Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "this API only allowed in GET methode",
+            "type": "string"
+          },
+          "code": {
+            "description": "405",
+            "type": "string"
+          }
+        }
+      },
+      "Asset": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "example": "https://m.ahstatic.com/is/generic/accorhotelsbuildqa/full-monochrome-29"
+          },
+          "name": {
+            "type": "string",
+            "example": "full-monochrome.svg"
+          },
+          "format": {
+            "type": "string",
+            "example": "image/svg+xml"
+          },
+          "lastUpdate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-10-23T15:21:34.465Z"
+          }
+        },
+        "required": [
+          "path",
+          "name",
+          "format",
+          "lastUpdate"
+        ]
+      }
+    }
+  }
+}

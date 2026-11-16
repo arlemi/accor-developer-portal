@@ -1,0 +1,34 @@
+---
+title: "Registration"
+---
+
+#### OVERVIEW
+
+The registration page allow user to create an Accor account with or without ALL loyalty program.
+
+The process is the same as the authorization Code flow as you will call the same entry endpoint with a new parameter : **accorregister=true**.
+
+In order to register a **User**, you just have to follow 4 steps:
+
+1. Your **Application** send your **User** to the Registration Page.
+2. Your **User** enter their credentials (and can be prompted to approve the scopes for your app)
+3. Your **User** is redirected back to your **Application** with an authorization code in the query string
+4. Your **Application** exchanges the authorization code for an access token
+
+**Example of Request:**
+
+GET [https://login.accor.com/as/authorization.oauth2?response\_type=code&client\_id=](https://login.accor.com/as/authorization.oauth2?response_type=code&client_id=)*\{your\_client\_id\}**&accorregister=true***&redirect\_uri=*[https://yourdomain/callback](https://yourdomain/callback)*&scope=*\{list\_of\_scopes\}*
+
+#### Registration Process
+
+The registration process is done within 3 steps:
+
+1. The User enter his email and request a confidential code by email
+2. The User confirm the confidential code
+3. The User fills in the registration form
+
+![Registration Step 1](../../assets/img/3057d1-Registration_step1.png)
+
+![Registration Step 2](../../assets/img/acd2ef-Registration_step2.png)
+
+![Registration Step 3](../../assets/img/bcb1d6-Registration_step3.png)

@@ -1,0 +1,217 @@
+################################################################################
+#                              OPEN API version                                #
+################################################################################
+# Find the full OpenAPI reference at:
+# https://github.com/OAI/OpenAPI-Specification
+openapi: 3.0.3
+x-project-id: loyalty/earn-partner-generic
+
+################################################################################
+#                              API Information                                 #
+################################################################################
+
+# This is your document metadata.
+info:
+  title: Loyalty Generic Partner Earn Points
+  description: Gain Accor Loyalty Points while converting miles/points on Partner platform.
+  version: 1.1.6
+  contact:
+    name: API Support
+    url: https://developer.accor.com/contact
+    email: accor.openapi.support@accor.com
+  license:
+    name: Accor APIs
+    url: https://developer.accor.com/
+externalDocs:
+  description: Find out more about ALL APIs
+  url: https://developer.accor.com/
+
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+# Servers where this API is hosted
+servers:
+  - url: https://rec-mtls-api.accor.com
+    description: Testing environment
+  - url: https://pre-mtls-api.accor.com
+    description: Preproduction environment
+  - url: https://mtls-api.accor.com
+    description: Production environment
+
+################################################################################
+#          Security applied on all services                                    #
+################################################################################
+# ApiKeyAuth
+# bearerAuth
+security:
+  - ApiKeyAuth: [ ]
+  - bearerAuth: [ ]
+
+################################################################################
+#                        Path of your service                                  #
+################################################################################
+# Describe your paths here
+paths:
+  # This is the endpoint of your service.
+  # The endpoint must be in the form /domaine/version/resources
+  /loyalty/v1/earnPartner:
+
+
+    ################################################################################
+    #                 Definition of your operation                                 #
+    ################################################################################
+    # This is an HTTP operation
+    post:
+      tags:
+        - Generic Earn Points
+      # Request to a collection's URI, to retrieve a list of resources, each of which lives within that collection.
+      # In the summary, describe this verb here. Note: you can use markdown. Summary or short description of this endpoint
+      summary: 'Earn Partner Loyalty Points Conversion'
+      description: Generic earn operation.
+      requestBody:
+        description: Generic Earn Partner Request object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EarnPartnerGenericRequest'
+            example:
+              amountAllPoints: 500
+              transactionDate: "2024-12-25T14:30:00Z"
+              transactionId: "TX123456789"
+              transactionType: "CREDIT"
+              animationCode: "ANIM2024"
+              turnoverExcludingTax: 1000.50
+              partnerCode: "PARTNER123"
+              currencyCode: "USD"
+              partnerCardType: "GOLD"
+              pmid: "PMID56789"
+
+      # Expected responses for this operation:
+      responses:
+        # Response code
+        '200':
+          description: Successful response
+          # Response query content.
+          content:
+            # JSON response with a schema referenced from the
+            # components object.
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EarnPartnerResponse'
+              example:
+                status: "OK"
+                responseCodes: ["C1"]
+
+################################################################################
+#         Reusable components of your API belong here. Utilize                 #
+#         Components with JSON references.                                     #
+################################################################################
+# Here is an example
+components:
+  headers:
+    traceIdHeader:
+      description: End to end correlationID in uuid format. May be included in request, will be provided in response.
+      schema:
+        type: string
+        example: 4f43b076-7dc2-4b83-a21b-057fcf74ec5f
+  parameters:
+    Object:
+      name: X-TraceId
+      in: header
+      description: End to end correlationID in uuid format. May be included in request, will be provided in response.
+      schema:
+        type: string
+        example: 4f43b076-7dc2-4b83-a21b-057fcf74ec5f
+
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  # Schemas is a map of names to Schema objects
+  schemas:
+    # EarnPartnerResponse object description
+    EarnPartnerResponse:
+      type: object
+      description: The earn partner api object response
+      properties:
+        status:
+          type: string
+          description: status
+        responseCodes:
+          type: array
+          description: response codes
+          items:
+            type: string
+            enum:
+              - C1 # Success
+              - E # Technical error
+              - P1 # Invalid parameter
+              - P2 # Invalid parameter
+              - P3 # Invalid parameter
+              - P4 # Invalid parameter
+              - P5 # Invalid parameter
+              - P6 # Invalid parameter
+              - P7 # Invalid parameter
+              - P9 # Invalid parameter
+              - P10 # Invalid parameter
+              - A1 # Rejected for: Unknown Pmid
+              - A3 # Rejected for: Invalid card number
+              - A4 # Rejected for: Amount of points out of range
+              - R1 # Rejected for: Ineligible for credit of points
+              - R2 # Rejected for: Missing earn source or invalid cobrand product code
+              - R5 # No PMID is associated with this partner member id
+              - R6 # Wrong conversion rate applied
+              - R7 # Transaction id already exists for this partner
+
+    # EarnPartnerRequest object description
+    EarnPartnerGenericRequest:
+      type: object
+      description: The request of earnPartnerGeneric service
+      required:
+        - amountAllPoints
+        - transactionDate
+        - transactionId
+        - transactionType
+        - animationCode
+        - partnerCode
+      properties:
+        amountAllPoints:
+          type: integer
+          format: int32
+          description: Amount of points
+        transactionDate:
+          type: string
+          format: date-time
+          description: Transaction date
+        transactionId:
+          type: string
+          description: Partner transaction id
+        transactionType:
+          type: string
+          description: Transaction type
+        animationCode:
+          type: string
+          description: Animation code
+        turnoverExcludingTax:
+          type: number
+          format: double
+          description: Mantant hors tax
+        partnerCode:
+          type: string
+          description: Partner code
+        currencyCode:
+          type: string
+          description: Currency
+        partnerCardType:
+          type: string
+          description: Partner card type
+        pmid:
+          type: string
+          description: Client Pmid

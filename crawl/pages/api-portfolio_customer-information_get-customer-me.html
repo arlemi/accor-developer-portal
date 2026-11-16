@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="OVERVIEW This service should be used by a Partner to retrieve personal (name, email,...) and loyalty (loyalty card number, point balance,...) Customers information. In order to retrieve Customer information, you just have to follow 2 steps :" />
+<link rel="canonical" href="https://developer.accor.com/api-portfolio/customer-information/get-customer-me" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/api-portfolio/customer-information/get-customer-me" />
+
+    <title>Get Customer /me | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_G40Y5r_C9_PSgoaSgbI2FqoxOQIeQKQo4LU_H_HSKWk.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+
+    
+  </head>
+  <body class="path-node page-node-type-api-basic-page">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--hero has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/accorblue.jpeg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-apiheaderblock" class="block block--api-header-block">
+  
+    
+      
+  <div >
+      <h1 class="h1--page-title">Customer Information
+  </h1>
+          
+  <ul class="tags">
+                      <li>
+        <span class="tag tag--customer">
+          <a href="/api-portfolio?f%5B0%5D=api_category%3A240" rel="nofollow">Customer</a>
+        </span>
+      </li>
+      </ul>
+
+            
+            <div class="has-button has-list field field--field-api-header-content field--label-hidden field__item"><p>GET Customer &amp;amp; Loyalty data with a OIDC bearer token ( customer authenticate) or without OIDC bearer token ( backend to backend)</p>
+</div>
+      
+      </div>
+
+  </div>
+<div id="block-api-status-block--2" class="block block--api-status-block">
+  
+    
+      
+
+
+
+<div  class="api-reference-status">
+  <div class="state__wrapper">
+        <div class="state__element state--version">
+      <h5 class="text--light text--lead state__element--title">Version</h5>
+      <span>
+        4.0.0
+      </span>
+    </div>
+    <div class="state__element state--lifecycle">
+      <h5 class="text--light text--lead state__element--title">Status</h5>
+      
+            <div class="field field--field-status-tag field--label-hidden field__item">Live</div>
+      
+    </div>
+    <div class="state__element state--status">
+      <h5 class="text--light text--lead state__element--title">Incident</h5>
+              <div class="state__element--content">
+          <span class="health-check-icons--no-incident"></span>
+          No incident
+        </div>
+          </div>
+  </div>
+  </div>
+
+<div class="subscribe-button-wrapper">
+  <div class="switcher__wrapper">
+    <p>Subscribe to API updates</p>
+    <label class="switch">
+              <input  class="subscribe-button" type="checkbox" data-nid=122>
+            <span class="slider"></span>
+    </label>
+    <span class="response-tooltip hidden"></span>
+  </div>
+      <button class="read-more">Learn more and manage your API subscriptions (login required)</button>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+              <section class="zg-page-header__second region region--header-second">
+      <div class="container">
+        <div id="block-apitabblock" class="block block--api-tab-block">
+  
+    
+      
+  <nav  class="tab-navigation" role="navigation" aria-label="Tabs">
+    <h2 class="visually-hidden">API navigation tabs</h2>
+    <ul class="tabs--secondary tabs">
+              <li><a href="/api-portfolio/customer-information/api-description">API Description</a></li>
+              <li><a href="/api-portfolio/customer-information/400">Swagger</a></li>
+              <li class="is-active"><a href="/api-portfolio/customer-information/get-customer-me" hreflang="en">Get Customer /me</a></li>
+              <li><a href="/api-portfolio/customer-information/customer-canonical-format" hreflang="en">Customer Canonical Format</a></li>
+              <li><a href="/api-portfolio/customer-information/referentials" hreflang="en">Referentials</a></li>
+          </ul>
+  </nav>
+
+  </div>
+
+      </div>
+    </section>
+  
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container layout-content">
+                        
+<div  class="grid has-sidebar grid--tablet--2">
+      <div class="col--tablet--4 col--desktop--3">
+                  <aside class="region region--sidebar-first">
+    
+<nav role="navigation" aria-labelledby="block-ipnavigationinpagenavigationblock-menu" class="block--in-page-navigation" id="block-ipnavigationinpagenavigationblock">
+            
+  <h2 class="block-title visually-hidden" id="block-ipnavigationinpagenavigationblock-menu">IP Navigation: In-page navigation block</h2>
+  
+</nav>
+  </aside>
+
+          </div>
+    <div class="col--tablet--8 col--desktop--9">
+              <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="api-basic-page full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--body field--label-hidden field__item"><h4>OVERVIEW</h4>
+<p><span><span><span>This service should be&nbsp;used by a <strong>Partner&nbsp;</strong>to&nbsp;retrieve personal (name, email,...) </span></span></span><span><span><span>and loyalty (loyalty card number, point balance,...)&nbsp;<strong>Customers</strong> information.</span></span></span></p>
+<p>&nbsp;</p>
+<p><u>In order to retrieve <strong>Customer</strong> information, you just have to follow 2&nbsp;steps :</u></p>
+<ol class="list">
+<li>The <strong>Customer</strong> has to be authenticated (see <a href="/api-catalog/easy-authentication/description" target="_blank">Authentication API</a>)</li>
+<li>Use the authentication token to retrieve <strong>Customer</strong> information</li>
+</ol>
+<p>&nbsp;</p>
+<p><img alt="customer" data-entity-type="file" data-entity-uuid="b8b13c0b-03f3-46dd-b1d1-01a2a37af41e" height="276" src="/sites/default/files/inline-images/customer1.png" width="763" class="align-center"></p>
+<p>&nbsp;</p>
+<h4><strong>REQUEST</strong></h4>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th><strong>Type</strong></th>
+<th><strong>Endpoint</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><span>/customer/v1/contacts/me</span></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4><strong>HEADER</strong></h4>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Mandatory</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<p>Authorization</p>
+</td>
+<td>Bearer token. See access token on&nbsp;<a href="/api-catalog/easy-authentication/description">Authentication API</a></td>
+<td>Y</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>
+<p>x-traceid</p>
+</td>
+<td>
+<p>use a recognizable, unique id from your own system - for debugging purposes</p>
+</td>
+<td>Y</td>
+<td>
+<p>$sessionId</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>x-origin</p>
+</td>
+<td>
+<p>use a recognizable, unique name - for debugging purposes</p>
+</td>
+<td>Y</td>
+<td>PartnerName.com</td>
+</tr>
+<tr>
+<td>
+<p>apikey</p>
+</td>
+<td>
+<p>apikey&nbsp;given by Accor</p>
+</td>
+<td>Y</td>
+<td>&nbsp;</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4><strong>PARAMETERS</strong></h4>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Mandatory</strong></th>
+<th><strong>Example&nbsp;</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+<p>geocoding</p>
+</th>
+<td>query</td>
+<td>
+<p>Country codes and State codes will be returned in ISO or GEO format</p>
+</td>
+<td>N</td>
+<td>ISO/GEO</td>
+</tr>
+<tr>
+<th>
+<p>language</p>
+</th>
+<td>query</td>
+<td>
+<p>labels will be returned in the specified languages<br><br>
+			example labels : newsletter susbscriptions, preferences...<br><br>
+			if no language is specified, all labels will be returned in english by default</p>
+</td>
+<td>N</td>
+<td>es</td>
+</tr>
+<tr>
+<th>
+<p>delegate</p>
+</th>
+<td>query</td>
+<td>
+<p>default : false<br><br>
+			Indicates whether a third party will be acting on behalf of the customer (true), or if the customer is using the service/application himself (false).<br><br>
+			When true, the operator will not be able to burn points online on behalf of the loyalty member if his terms and conditions have not been accepted.<br><br>
+			In this particular case, displayBurnOnline will be false instead of true</p>
+</td>
+<td>N</td>
+<td>true</td>
+</tr>
+<tr>
+<th>
+<p>reachableFilter</p>
+</th>
+<td>query</td>
+<td>
+<p>default : false<br><br>
+			When true, contacts with isReachable = false will not be returned.<br><br>
+			isReachable = false means the contact has been created in MDM via booking information. The contact did not explicitly enroll in MDM and should not be considered as an explicit contact.<br><br>
+			Can be used conjointly with the SEARCH option</p>
+</td>
+<td>N</td>
+<td>false</td>
+</tr>
+<tr>
+<th>
+<p>oldPref</p>
+</th>
+<td>query</td>
+<td>
+<p>default : false<br><br>
+			For old systems that use an old preference referrential.<br><br>
+			When true, will translate preferenceValueCodes to the old values</p>
+</td>
+<td>N</td>
+<td>true</td>
+</tr>
+<tr>
+<th>
+<p>filter</p>
+</th>
+<td>query</td>
+<td>
+<p>See Filters section&nbsp;below</p>
+</td>
+<td>N</td>
+<td>-</td>
+</tr>
+<tr>
+<th>
+<p>fields</p>
+</th>
+<td>query</td>
+<td>
+<p>See Masks section&nbsp;below</p>
+</td>
+<td>N</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4>FILTERS</h4>
+<p>&nbsp;</p>
+<p>Filters can be used when retrieving contacts to eliminate certain values within lists.</p>
+<p><u>Example :</u> if a contact has multiple newletter subscriptions, a filter can allow you to only retrieve the ones that are optin.<br><br>
+Therefore, you don't need to apply this filter on the client side.<br><br>
+<br><br>
+<u>Difference with the search option :</u>&nbsp;While the search option is used to retrieve a specific contact, the filter option will filter the output of an already retrieved contact, based on the filter conditions described below.<br><br>
+<br><br>
+<strong>Note</strong>&nbsp;: Filters can optionnaly be used conjointly with the search feature but it is not recommanded for performance reasons. For this use case, it is recommanded to first search the contact, and once a specific contact has been found, call getContactTraveler once again to filter on the desired objects.<br><br>
+&nbsp;</p>
+<p><u><strong>Filter playground :</strong></u></p>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th><span class="text--small">In the list of loyalty and subscription cards, I want to only retrieve the last active cards</span></th>
+<td>
+<p><span class="text--small">loyalty.loyaltyCards.card:isLastActiveCard=true;</span></p>
+<p><span class="text--small">loyalty.subscriptionCards.card:isLastActiveCard=true</span></p>
+</td>
+</tr>
+<tr>
+<th><span class="text--small">In the list of awards, I want to only retrieve the ones with a status that starts with "REDEEM", ie: REDEEMABLE or REDEEMED</span></th>
+<td><span class="text--small">loyalty.awardTypes.awardType.awards.award:status=REDEEM.*</span></td>
+</tr>
+<tr>
+<th><span class="text--small">In the list of awards, I want to only retrieve the ones with a status that starts with "REDEEMED" OR "BOOKED" but only if it's not the FIRST award</span></th>
+<td><span class="text--small">loyalty.awardTypes.awardType.awards.award:(status=REDEEMABLE)|(status=BOOKED+awardId!=.*FIRST)</span></td>
+</tr>
+<tr>
+<th><span class="text--small">In the list of subscriptions, I want to only retrieve the ones that are optin</span></th>
+<td><span class="text--small">individual.individualSubscriptions.individualSubscription:optin=true</span></td>
+</tr>
+<tr>
+<th><span class="text--small">I want to combine those 2 filters</span></th>
+<td><span class="text--small">loyalty.awardTypes.awardType.awards.award:(status=REDEEMABLE)|(status=BOOKED+awardId!=.*FIRST);individual.individualSubscriptions.individualSubscription:optin=true</span></td>
+</tr>
+<tr>
+<th><span class="text--small">In the list of loyalty cards, i only want to retrieve the active one at a specific date</span></th>
+<td><span class="text--small">loyalty.loyaltyCards.card:(beginDate=&lt;2019-05-28+endDate&gt;2019-05-28)</span></td>
+</tr>
+<tr>
+<th><span class="text--small">In the list of preferences, i only want to retrieve the preferences which where created by a specific hotel, or, if the preference is not specific to any hotel, it needs to be defined for the brand of the hotel</span></th>
+<td><span class="text--small">individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference:(preferenceValues.preferenceValue.brandSegment.brands.code[=]IBI+preferenceValues.preferenceValue.nature=Non Specifique Hotel)|preferenceValues.preferenceValue.createdByHotelCode=A316|preferenceValues.preferenceValue.favoriteHotels.favoriteHotel.hotelCode[=]A316</span></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h5 id="filterSpec">Filters detailed specifications</h5>
+<p><strong>URL parameter :</strong><br><br>
+filter<br><br>
+<br><br>
+<strong>Global syntax :</strong><br><br>
+filter=<br><br>
+List_To_Filter_1&nbsp;:&nbsp;Criteria_A Comparison_Operator Filtered_Value_A<br><br>
+[ Logical_Operator Criteria_B Comparison_Operator Filtered_Value_B ]<br><br>
+[&nbsp;;&nbsp;List_to_filter_2&nbsp;:&nbsp;Criteria_C Comparison_Operator Filtered_Value_C ]<br><br>
+...<br><br>
+<strong>with :</strong></p>
+<ul class="list">
+<li>":" seperator between the list to filter and the criterias to be compared with primitive values<br><br>
+	(booleans, strings, dates, integers)</li>
+<li>";" seperator between several filters. Each filter can only apply to one list.</li>
+</ul>
+<p><br><br>
+<strong>List_To_Filter</strong><br><br>
+You can apply a filter on any list of the getContactTraveler's output as long as it is a list [].<br><br>
+To specify the list, simply follow its path in the output json.<br><br>
+Examples :</p>
+<table>
+<thead>
+<tr>
+<th>List to filter</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Loyalty Awards</th>
+<td>loyalty.awardTypes.awardType.awards.award</td>
+</tr>
+<tr>
+<th>Individual Subscriptions<br><br>
+			(Subscribed Newsletters)</th>
+<td>individual.individualSubscriptions.individualSubscription</td>
+</tr>
+<tr>
+<th>Individual Preferences</th>
+<td>individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference</td>
+</tr>
+</tbody>
+</table>
+<p>note : the syntax for specifying the list is case insensitive.<br><br>
+<br><br>
+<strong>Criteria</strong><br><br>
+The attribute in the list on which you want to apply the filter.<br><br>
+It can be at any level down the list, just use the dot "." notation to go down any level (object or list)<br><br>
+Examples :</p>
+<ul class="list">
+<li>loyalty.awardTypes.awardType.awards.award<strong>:</strong>status</li>
+<li>individual.individualSubscriptions.individualSubscription<strong>:</strong>optin</li>
+</ul>
+<p><br><br>
+<strong>Comparison_Operator</strong><br><br>
+The operator to compare the list's attribute with a primitive value within the list (or sub-object/list).<br><br>
+supported values :<br><br>
+- boolean<br><br>
+- string<br><br>
+- date<br><br>
+- integer<br><br>
+-&nbsp;[null]<br><br>
+-&nbsp;[empty]<br><br>
+Note : the compared value can be in a nested object or a nested list.<br><br>
+in the specific case of a list, the compared value needs to be suffixed with&nbsp;{}<br><br>
+<br><br>
+Available operators :</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>=</th>
+<td>Equality operator - can be used with .* as a wildcard if comparing with a string</td>
+</tr>
+<tr>
+<th>!=</th>
+<td>Inequality operator - can be used with .* as a wildcard if comparing with a string<br><br>
+			If comparing to a nested list, will be true if the compared value is&nbsp;<strong>not</strong>&nbsp;within the list</td>
+</tr>
+<tr>
+<th>&lt;</th>
+<td>Inferiority operator - for dates and numbers only</td>
+</tr>
+<tr>
+<th>=&lt;</th>
+<td>Inferiority or equality operator - for dates and numbers only</td>
+</tr>
+<tr>
+<th>&gt;</th>
+<td>Superiority operator - for dates and numbers only</td>
+</tr>
+<tr>
+<th>&gt;=</th>
+<td>Superiority or equality operator - for dates and numbers only</td>
+</tr>
+<tr>
+<th>[=]</th>
+<td>Inclusion operator - can be used with .* as a wildcard if comparing with a string<br><br>
+			to use when the Criteria is within a list inside the List_To_Filter, will return only results which&nbsp;<strong>contain</strong>&nbsp;the Criteria within the nested list</td>
+</tr>
+<tr>
+<th>[!=]</th>
+<td>Exclusion operator - can be used with .* as a wildcard if comparing with a string<br><br>
+			to use when the Criteria is within a list inside the List_To_Filter, will return only results which&nbsp;<strong>do not contain</strong>&nbsp;the Criteria within the nested list (empty lists will be matched)</td>
+</tr>
+</tbody>
+</table>
+<p><br><br>
+<br><br>
+<strong>Logical_Operator</strong><br><br>
+The operator to compare logically with multiple criterias within the same list.<br><br>
+Available operators :</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>(</th>
+<td>start of a comparison of a criteria</td>
+</tr>
+<tr>
+<th>)</th>
+<td>end of a comparison of a criteria</td>
+</tr>
+<tr>
+<th>|</th>
+<td>logical operator "OR" between groups of criterias</td>
+</tr>
+<tr>
+<th>+</th>
+<td>logical operator "AND" between groups of criterias.<br><br>
+			<strong>Beware :&nbsp;</strong>the "+" sign needs to be url_encoded (or just use "%2B" instead)</td>
+</tr>
+<tr>
+<th>^</th>
+<td>logical operator "XOR" between groups of criterias</td>
+</tr>
+</tbody>
+</table>
+<p><br><br>
+<br><br>
+<strong>URI encode</strong><br><br>
+It is recommended to apply a "URI encode" function to the filter parameter before sending the request. Otherwise, some characters, such as "+" won't work.</p>
+<p>&nbsp;</p>
+<h4>MASKS</h4>
+<p>&nbsp;</p>
+<p>Masks can be used to show or exclude the desired objects from the getContactTraveler's output.<br><br>
+<strong>URL parameter</strong>&nbsp;: fields<br><br>
+For a complete documentation of all possibilities, visit&nbsp;<a href="https://github.com/bohnman/squiggly-java" target="_blank">squiggly's documentation</a></p>
+<p><strong><u>Mask playground :</u></strong></p>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Mask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>**</th>
+<td>Retrieve All Fields</td>
+</tr>
+<tr>
+<th>loyalty.loyaltyCards,loyalty.subscriptionCards</th>
+<td>Retrieve Loyalty and subscription cards Only</td>
+</tr>
+<tr>
+<th>**,-contactMediums</th>
+<td>Retrieve everything except contactMediums</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h4><strong>EXAMPLE REQUEST</strong></h4>
+<p>&nbsp;</p>
+<p><span class="code code--block">curl --location --request GET '<a href="https://rec-api.accor.com/customer/v1/contacts/me">https://rec-api.accor.com/customer/v1/contacts/me</a>' \<br><br>
+--header 'apikey: $APIKEY$' \<br><br>
+--header 'x-origin: BOOKING_FUNNEL' \<br><br>
+--header 'x-traceid: 51061e39-f563-4c7e-bf2d-38e7489e4a2f' \<br><br>
+--header 'Content-Type: application/json' \<br><br>
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IkJnUUNMOUhhU3FHU0liMURRRUJBUVVBTUlHZk1BMEdDQTJHTkFEQ0JpUUsiLCJwaS5hdG0iOiJ2aWk0In0.eyJzY3AiOiIiLCJjbGllbnRJZCI6IndjYy5hY2NvciIsInBtaWQiOiIyMDI3MDM3QSIsImNvbnRhY3RJZCI6IjEwMDAwMTEyMDQxMzExMiIsInRva2VuX3VzZSI6ImFjY2VzcyIsImV4cCI6MTYxNDk2NzA0OX0.QOT7UHswKHuGZoPbyR_1AkQYvLWie3f5yPPWvG9zMDlsuE05pCqN2-VY3B4Ku3CWXRr37Kg_7Fm1Nk6y42lPPkKCVuQ4EImUyiYzFPcF5ctSZiJV3HrsCryOj4MPVy8KRMbGx8mtyntEozJG5eEPQ-9CODC74nlc59PppKQ7g_H6losvJnR8QEE5otwiP-CtY1ZX00mOaeZNHSt9FKkKA2WB9_M1s5-CpaQSYoQNyJGndb6BahtJXQB6aIXcMt8io0aOkXRSMC7nebxirzpWBjkFVhm9b-U4J4LCsZYfZ7L-5FQ1VMg4uk5c6xqHsk988OI8QfW94KdVtFnMFrYQFg'</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<h4><strong>EXAMPLE RESPONSE</strong></h4>
+<p>&nbsp;</p>
+<p><span class="code code--block">{<br><br>
+&nbsp; &nbsp; "id": "100001120413112",<br><br>
+&nbsp; &nbsp; "internalId": "",<br><br>
+&nbsp; &nbsp; "creationDate": "2021-03-05T17:27:03Z",<br><br>
+&nbsp; &nbsp; "creationSourceSystem": "150",<br><br>
+&nbsp; &nbsp; "status": "Active",<br><br>
+&nbsp; &nbsp; "partyType": "Individual",<br><br>
+&nbsp; &nbsp; "externalSystems": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "externalSystem": [<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "systemCode": "10",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "externalId": "2-1I0QRMX",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "updateDate": "2021-03-05T17:27:04Z"<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+&nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; "individual": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "pmid": "2027037A",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "uaUserId": "1c58fe8c26e123d44850f66e07cf25e868fe5512c62b0f08004c8031c19cb728",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "gender": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "birthDate": "1901-01-01",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "placeOfBirth": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "nationality": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "jobTitle": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "vipCode": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "language": "pt-br",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "isConcur": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "registrationChannel": "WEB",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "isReachable": true,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "isRelevant": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "individualSubscriptions": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "individualSubscription": []<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "individualName": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "title": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "civility": "MR",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "lastName": "Golding",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "firstName": "Pierre",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "middleName": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "suffix": ""<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "individualLegalIdentifications": {},<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "optOut": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOutTotal": false<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasWallet": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "isLoyaltyMember": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasLoyaltyCard": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasSubscriptionCard": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "isMerged": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasSegment": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasPassword": true,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasPreference": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasBooking": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasBrandFavorite": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasDestinationFavorite": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "hasHotelFavorite": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "mustUpdatePassword": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "isHighValueContact": false<br><br>
+&nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; "contactMediums": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; "contactMedium": [<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "id": "100001120413107",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isNpai": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "status": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "rnvpType": "ORIGINAL",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isQualified": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "contextType": "1",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsages": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsage": [<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "usageType": "Communication"<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "postalAddress": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "address1": "4 RUE DE PARIS",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "address2": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "address3": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "address4": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "zipCode": "75004",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "zipCodeExtension": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "city": "GIBRALTARR",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "countryCode": "BR",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isPrimary": true,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isAsBilling": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "intraCommunityVat": ""<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "id": "100001120413110",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isNpai": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "contextType": "Professional",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsages": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsage": [<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "usageType": "Communication"<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "emailContact": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "email": "<a href="mailto:pg4-wcc-set-7700612363@yopmail.com">pg4-wcc-set-7700612363@yopmail.com</a>",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isPrimary": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "emailRequested": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "status": ""<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "id": "100001120413109",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isNpai": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "contextType": "Personal",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsages": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsage": [<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "usageType": "Communication"<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "emailContact": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "email": "<a href="mailto:pg4-wcc-0723350158@yopmail.com">pg4-wcc-0723350158@yopmail.com</a>",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isPrimary": true,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "emailRequested": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "status": ""<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "id": "100001120413108",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isNpai": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "status": "",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "contextType": "Professional",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsages": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "mediumUsage": [<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isOptOut": false,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "usageType": "Cell"<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; },<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "telephoneNumber": {<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "isPrimary": true,<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "phoneNumber": "618674280",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "phonePrefix": "33",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "phoneType": "Professional",<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; "phoneExtension": ""<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br><br>
+&nbsp; &nbsp; &nbsp; &nbsp; ]<br><br>
+&nbsp; &nbsp; }<br><br>
+}</span></p>
+<p class="MsoNormal">&nbsp;</p>
+<h4 class="MsoNormal"><strong>RESPONSE FORMAT</strong></h4>
+<p>&nbsp;</p>
+<p class="MsoNormal">Please refer to <a href="/api-catalog/customer-information/customer-canonical-format" target="_blank">Customer Canonical Format.&nbsp;</a></p>
+<p class="MsoNormal">&nbsp;</p>
+<h4><strong>ERRORS</strong></h4>
+<p>&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th><strong>error<br><br>
+			Code</strong></th>
+<th><strong>http<br><br>
+			Status</strong></th>
+<th><strong>Message</strong></th>
+<th><strong>description</strong></th>
+<th><strong>subSystem<br><br>
+			ErrorCode</strong></th>
+<th><strong>comment</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>9999</th>
+<td>500</td>
+<td>WCC_TECHNICAL_ERROR</td>
+<td>-unpredictable-</td>
+<td>N/A</td>
+<td>Happens when WCC has an unexpected failure (usually a null pointer exception). Contact WCC team if you experience this type of issue.</td>
+</tr>
+<tr>
+<th>1111</th>
+<td>404</td>
+<td>CONTACT_NOT_FOUND_IN_MDM</td>
+<td>Contact not found in MDM</td>
+<td>8</td>
+<td>Contact was not found in ACCOR's customer referential (MDM)</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+      </div>
+  </div>
+              </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/123","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ip_navigation":{"dom_element":"main .block--system-main-block h3, main .block--system-main-block h4","top_offset":-165},"ajaxTrustedUrl":{"\/search\/node":true},"api_reference_version":{"options":{"122":"4.0.0"},"current_node":"123"},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_LCuqyF4wStC-2hMiCejRvDbX7giSmL9rgkgG1qsCz5k.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_L-tR4BP8S2zSHk02GIIXjFNmU3sD8OWx6AvWzLjuGu8.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9UOuqwzAIfqF0eSQxifVI0xiMG9t5-rV07MJgf9TvoqiYs1rEPU7Y8t-WqrRlBHwJUGT0ipnATZjJHmJVljatWrAeDGAXMJrJqGWKHwjGOY1skujp7ZBwLOTxVf7SYEihhAauzJVCXqiI7-69p4i2-KxOs2lzaiWUDv9kCmx4Eb9FrpqwTsNv2538Jb-DbbDLheB4yG_nPMs1SIOOTNA2ktH3jb6psKLrqvFId2KqmC8"></script>
+
+  </body>
+</html>

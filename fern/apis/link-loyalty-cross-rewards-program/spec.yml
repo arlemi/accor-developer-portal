@@ -1,0 +1,259 @@
+openapi: 3.0.1
+info:
+  title: Link Loyalty Cross Rewards Program 
+  description: Link/Unlink a loyalty partner program with ALL loyalty program.  
+  version: 1.0.4
+servers:
+- url: https://rec-api.accor.com
+- url: https://api.accor.com
+security:
+  - ApiKeyAuth: []
+  - bearerAuth: []
+
+paths:
+  /loyalty/v1/members/{pmid}/link:
+    post:
+      tags:
+        - Link
+      summary: Link your account member. You are calling with a Bearer Token. Access token key (API key with PMID)
+      description: ALL Partner Loyalty Link API REST it is a synchronous web service that aims to Link accounts or subscribe PARTNER and ACCOR Live Limitless CrossRewards Partnership Program members. By this mean been able to enroll to the CrossRewards Partnership Program on both loyalty programs. This action allows to the member immediately generous offers or benefits obtained within the CrossRewards program subscription.  
+
+      operationId: readContactUsingGET
+      parameters:
+      - name: x-origin
+        in: header
+        description: use a recognizable name - for debugging purposes
+        example : APP_NAME_BOOKING_FUNNEL
+        required: true
+        schema:
+          type: string
+          default: UNKNOWN
+      - name: x-traceid
+        in: header
+        description: use a recognizable, unique id from your own system - for debugging purposes
+        example : GUID
+        required: true
+        schema:
+          type: string
+      - name: pmid
+        in: path
+        description: Personal Member Identifier. The PMID is Accor’s ID of a Member accross all systems.Always 8 char.
+        example : 0883662A
+        required: true
+        schema:
+          type: string
+      requestBody:
+        description: LinkRequestAPI
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkRequest'
+            example:
+              memberExternalId: "84500065984411"
+              channel: PARTNER
+      responses:
+        200:
+          description: OK<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>SUCCESSFULL</td><td>Account member successfully linked to this CrossRewards Partnership Program.</td><td></td></tr><tr><td>LINKED_ACCOUNT_ALREADY_EXISTS</td><td>Account member already linked to this CrossRewards Partnership Program.</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LinkResponseEntity'
+        400:
+          description: Bad Request<br/><table><tr><td><b>Message</b></td><td><b>Details</b></td></tr><tr><td>LOYALTY_ACCOUNT_ERROR</td><td>Error validating ALL Loyalty Account.</td><td></td></tr><tr><td>ANOTHER_ONGOING_LINK_ACCOUNT</td><td>Account member already linked to another CrossRewards Partnership Program.</td></tr><tr><td>ELIGIBLE_CHANGE_FOR_ONGOING_LINK_ACCOUNT
+           </td><td>Account member already linked to another CrossRewards Partnership Program and eligible to change to this CrossRewards after unlinking process.</td><td></td></tr><tr><td>LOYALTY_ACCOUNT_UNLINKED_COMMITTED</td><td>Account member already unlinked but not eligible to change to this CrossRewards Partnership Program.</td><td></td></tr><tr><td>LOYALTY_ACCOUNT_UNICITY_ERROR</td><td>Error validating loyalty accounts unicity.</td><td></td></tr><tr><td>LOYALTY_ACCOUNT_EVENT_ERROR </td><td>Error validating event loyalty accounts.</td></tr></table>
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LinkFunctionalError'
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        403:
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        404:
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        500:
+          description: Technical error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+                
+  /loyalty/v1/members/{pmid}/unlink:
+    post:
+      tags:
+        - Unlink 
+      summary: Unlink your account member. You are calling with a Basic Auth. You are calling with a Bearer Token. Acces token key (API key with PMID)
+      description: Unlink account member in both Loyalty CrossRewards Partnership Programs. ALL Partner Loyalty Unlink API REST it is a synchronous web service that aims to unlink accounts or unsubscribe Partner and ACCOR Live Limitless Crossrewards Partnership Program members. By this mean been able to stop the Crossrewards Partnership Program on both loyalty programs.
+      operationId: unlinkMemberUsingPOST
+      parameters:
+      - name: x-origin
+        in: header
+        description: use a recognizable name - for debugging purposes
+        example : APP_NAME_BOOKING_FUNNEL
+        required : true
+        schema:
+          type: string
+          default: UNKNOWN
+      - name: x-traceid
+        in: header
+        description: use a recognizable, unique id from your own system - for debugging purposes
+        example : GUID
+        required : true
+        schema:
+          type: string
+      - name: pmid
+        in: path
+        description: Personal Member Identifier. The PMID is Accor’s ID of a Member accross all systems. Always 8 char.
+        example : 0883662A
+        required: true
+        schema:
+            type: string
+      requestBody:
+        description: UnlinkRequestAPI
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnlinkRequest'
+            example:
+              memberExternalId: "84500065984411"
+              channel: PARTNER
+      responses:
+        200:
+          description: OK
+        400:
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorizationError'
+        403:
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        404:
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericError'
+        500:
+          description: Technical error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TechnicalError'
+components:
+  schemas:
+    LinkRequest:
+      title: LinkRequest
+      type: object
+      properties:
+        memberExternalId:
+          type: string
+          example: 84500065984411 (mandatory) => Use your unique Personal Member Partner Identifier. Member ID across a Partner system (Cross Rewards Partnership Program).
+        channel:
+          type: string
+          enum:
+           - PARTNER
+           - ACCOR 
+          example: PARTNER (mandatory) => Link tracking origin
+    LinkResponseEntity:
+      title: LinkResponseEntity
+      type: object
+      properties:
+        message:
+          type: string
+          example: "SUCCESSFULL"
+        details:
+          type: string
+          example: "Account member successfully linked to this CrossRewards Partnership Program."
+    UnlinkRequest:
+      title: UnlinkRequest
+      type: object
+      properties:
+        memberExternalId:
+          type: string
+          example: 84500065984411 (mandatory) => Use your unique Personal Member Partner Identifier. Member ID across a Partner system (Cross Rewards Partnership Program).
+        channel:
+          type: string
+          enum:
+           - PARTNER
+           - ACCOR 
+          example: PARTNER (mandatory) => Unlink tracking origin
+    AuthorizationError:
+      properties:
+        title: 
+          description: Unauthorized
+          type: string
+        status:
+          description: status's code
+          type: string
+        detail: 
+          description: Full authentication is required to access this resource
+          type: string
+    GenericError:
+      type: object
+      properties:
+        title:
+          description: error's title
+          type: string
+        status:
+          description: error's status
+          type: string
+        detail:
+          description: error's detailed message
+          type: string
+        requestId:
+          description: traceId
+          type: string
+    LinkFunctionalError:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "ANOTHER_ONGOING_LINK_ACCOUNT"
+        details:
+          type: string
+          example: "Account member already linked to another CrossRewards Partnership Program."
+    TechnicalError:
+      properties:
+        title: 
+          description: Undefined
+          type: string
+        status:
+          description: status's code
+          type: string
+        detail: 
+          description: Full authentication is required to access this resource
+          type: string
+  securitySchemes:
+    bearerAuth: # arbitrary name for the security scheme
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: bearer token obtained after <a href="https://developer.accor.com/api-catalog/easy-authentication/description" target="_blank">customer authentication</a>. Not required for back to back calls with no customer interaction. In that case, the Api Key alone will be enough for authentication but will require whitelisting caller IPs
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apikey
+

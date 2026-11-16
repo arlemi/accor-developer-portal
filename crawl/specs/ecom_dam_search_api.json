@@ -1,0 +1,1427 @@
+{
+  "openapi": "3.0.3",
+  "x-project-id": "CONTENT-AND-REFERENTIAL/ecom_dam_search_api",
+  "info": {
+    "title": "DAM Asset Search",
+    "description": "Retrieve assets with metadata that matches you query parameters.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Attract TEAM",
+      "url": "https://developer.accor.com/contact",
+      "email": "accor.openapi.support@accor.com"
+    },
+    "license": {
+      "name": "Accor APIs",
+      "url": "https://developer.accor.com/"
+    }
+  },
+  "externalDocs": {
+    "description": "Find out more about ALL APIs",
+    "url": "https://developer.accor.com/"
+  },
+  "servers": [
+    {
+      "url": "https://rec-api.accor.com",
+      "description": "Testing environment"
+    },
+    {
+      "url": "https://pre-api.accor.com",
+      "description": "Preproduction environment"
+    },
+    {
+      "url": "https://api.accor.com",
+      "description": "Production environment"
+    }
+  ],
+  "paths": {
+    "/ecom/v1/assets": {
+      "get": {
+        "operationId": "searchAssets",
+        "summary": "List of metadata properties for assets",
+        "description": "Retrieve assets in the DAM with matching metadata properties.",
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "query",
+            "description": "Target brand for asset search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of assets to skip",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of assets to return",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderby",
+            "in": "query",
+            "description": "Metadata property to sort by",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "aceCreationDate",
+                "jcrLastModified"
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort order for assets",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "isDmUrlPresent",
+            "in": "query",
+            "description": "Get only assets with a Master Dynamic Media URL",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "aceAltTextAR",
+            "in": "query",
+            "description": "ace:altTextAR",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextCN",
+            "in": "query",
+            "description": "ace:altTextCN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextDE",
+            "in": "query",
+            "description": "ace:altTextDE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextEN",
+            "in": "query",
+            "description": "ace:altTextEN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextFR",
+            "in": "query",
+            "description": "ace:altTextFR",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextKO",
+            "in": "query",
+            "description": "ace:altTextKO",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextNL",
+            "in": "query",
+            "description": "ace:altTextNL",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextRU",
+            "in": "query",
+            "description": "ace:altTextRU",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextTH",
+            "in": "query",
+            "description": "ace:altTextTH",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextTR",
+            "in": "query",
+            "description": "ace:altTextTR",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAltTextZH",
+            "in": "query",
+            "description": "ace:altTextZH",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAssetId",
+            "in": "query",
+            "description": "ace:assetId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAssetPosition",
+            "in": "query",
+            "description": "ace:assetPosition",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAssetSignature",
+            "in": "query",
+            "description": "ace:assetSignature",
+            "schema": {
+              "type": "boolean",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "aceAudioLanguage",
+            "in": "query",
+            "description": "ace:audioLanguage",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAuthorCompany",
+            "in": "query",
+            "description": "ace:authorCompany",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceAuthorJob",
+            "in": "query",
+            "description": "ace:authorJob",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "photographer",
+                "designer",
+                "architect"
+              ]
+            }
+          },
+          {
+            "name": "aceBrandsTransferability",
+            "in": "query",
+            "description": "ace:brandsTransferability",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "untransferable",
+                "onlyfor",
+                "transferable"
+              ]
+            }
+          },
+          {
+            "name": "aceBusinessDomain",
+            "in": "query",
+            "description": "ace:businessDomain",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sustainability",
+                "talent-culture",
+                "finance",
+                "sales",
+                "marketing",
+                "distribution",
+                "loyalty",
+                "digital",
+                "development",
+                "corporate",
+                "destination",
+                "event",
+                "hotel",
+                "training",
+                "business-logo"
+              ]
+            }
+          },
+          {
+            "name": "aceCategory",
+            "in": "query",
+            "description": "ace:category. Works together with aceBusinessDomain: aceCategory cannot be provided without aceBusinessDomain, otherwise the API returns 400 Bad Request. Values come from the ace:category referential and may evolve without contract change (not exhaustive, do not hardcode).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionAR",
+            "in": "query",
+            "description": "ace:captionAR",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionCN",
+            "in": "query",
+            "description": "ace:captionCN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionDE",
+            "in": "query",
+            "description": "ace:captionDE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionEN",
+            "in": "query",
+            "description": "ace:captionEN",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionFR",
+            "in": "query",
+            "description": "ace:captionFR",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionKO",
+            "in": "query",
+            "description": "ace:captionKO",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionNL",
+            "in": "query",
+            "description": "ace:captionNL",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionRU",
+            "in": "query",
+            "description": "ace:captionRU",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionTH",
+            "in": "query",
+            "description": "ace:captionTH",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCaptionTR",
+            "in": "query",
+            "description": "ace:captionTR",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceChannels",
+            "in": "query",
+            "description": "ace:channels",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "allchannels",
+                "web",
+                "social",
+                "print",
+                "hublimitless"
+              ]
+            }
+          },
+          {
+            "name": "aceComplementaryInfo",
+            "in": "query",
+            "description": "ace:complementaryInfo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceConfidential",
+            "in": "query",
+            "description": "ace:confidential",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceContributorLocalization",
+            "in": "query",
+            "description": "ace:contributorLocalization",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "global",
+                "northern-europe",
+                "southern-europe",
+                "imeat",
+                "ncac",
+                "south-america",
+                "south-america",
+                "pacific",
+                "sea-sk"
+              ]
+            }
+          },
+          {
+            "name": "aceCopyRightName",
+            "in": "query",
+            "description": "ace:copyRightName",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceCreationDate",
+            "in": "query",
+            "description": "ace:creationDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceDeactivationDate",
+            "in": "query",
+            "description": "ace:deactivationDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceDescription",
+            "in": "query",
+            "description": "ace:description",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceDescriptors",
+            "in": "query",
+            "description": "ace:descriptors",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceDocumentTypology",
+            "in": "query",
+            "description": "ace:documentTypology",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "image",
+                "logo",
+                "icon",
+                "contract",
+                "generic",
+                "legacy-copyright-agreement",
+                "image-authorization",
+                "copyright-agreement"
+              ]
+            }
+          },
+          {
+            "name": "aceGeoCity",
+            "in": "query",
+            "description": "ace:geoCity",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceGeoContinent",
+            "in": "query",
+            "description": "ace:geoContinent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceGeoCountry",
+            "in": "query",
+            "description": "ace:geoCountry",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceGeoGraphicalScope",
+            "in": "query",
+            "description": "ace:geographicalScope",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "worldwide",
+                "restricted"
+              ]
+            }
+          },
+          {
+            "name": "aceGeolocalization",
+            "in": "query",
+            "description": "ace:geolocalization",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceGettyId",
+            "in": "query",
+            "description": "ace:gettyId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceGradeDetails",
+            "in": "query",
+            "description": "ace:gradeDetails",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceGradeScore",
+            "in": "query",
+            "description": "ace:gradeScore",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          },
+          {
+            "name": "aceHidePortal",
+            "in": "query",
+            "description": "ace:hidePortal",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceIpRights",
+            "in": "query",
+            "description": "ace:iprights",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceIpWarranty",
+            "in": "query",
+            "description": "ace:ipwarranty",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "granted",
+                "notgranted"
+              ]
+            }
+          },
+          {
+            "name": "aceLocalization",
+            "in": "query",
+            "description": "ace:localization",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceMarketingInfo",
+            "in": "query",
+            "description": "ace:marketingInfo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceOldName",
+            "in": "query",
+            "description": "ace:oldName",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceOrigin",
+            "in": "query",
+            "description": "ace:origin",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hcm",
+                "ajaris",
+                "ngac",
+                "getty",
+                "manual",
+                "ugc"
+              ]
+            }
+          },
+          {
+            "name": "acePeriodeFrom",
+            "in": "query",
+            "description": "ace:periodeFrom",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "acePeriodeTo",
+            "in": "query",
+            "description": "ace:periodeTo",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "acePortalPublic",
+            "in": "query",
+            "description": "ace:portalPublic",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceProductCode",
+            "in": "query",
+            "description": "ace:productCode",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceRecognizedTalent",
+            "in": "query",
+            "description": "ace:recognizedTalent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceReference",
+            "in": "query",
+            "description": "ace:reference",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceRights",
+            "in": "query",
+            "description": "ace:rights",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceRightsType",
+            "in": "query",
+            "description": "ace:rightsType",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceShootingDate",
+            "in": "query",
+            "description": "ace:shootingDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceSubtitleLanguage",
+            "in": "query",
+            "description": "ace:subtitleLanguage",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceTitle",
+            "in": "query",
+            "description": "ace:title",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "aceVideoEncoding",
+            "in": "query",
+            "description": "ace:videoEncoding",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jcrUuid",
+            "in": "query",
+            "description": "jcr:uuid",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200"
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "200": {
+        "description": "Successful Response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AssetSearchResponse"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Bad Request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadRequestError"
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UnauthorizedError"
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ForbiddenError"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Resource Not Found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NotFoundError"
+            }
+          }
+        }
+      },
+      "405": {
+        "description": "Method Not Allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NotAllowedError"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error"
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "apikey",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "AssetSearchResponse": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Asset"
+            },
+            "description": "List of assets matching the query."
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      },
+      "Asset": {
+        "type": "object",
+        "properties": {
+          "altTextAr": {
+            "type": "string",
+            "example": "نص بديل باللغة العربية",
+            "nullable": true
+          },
+          "altTextDe": {
+            "type": "string",
+            "example": "Alternativtext auf Deutsch",
+            "nullable": true
+          },
+          "altTextEn": {
+            "type": "string",
+            "example": "Alternative text in English",
+            "nullable": true
+          },
+          "altTextFr": {
+            "type": "string",
+            "example": "Texte alternatif en français",
+            "nullable": true
+          },
+          "altTextKo": {
+            "type": "string",
+            "example": "한국어 대체 텍스트",
+            "nullable": true
+          },
+          "altTextNl": {
+            "type": "string",
+            "example": "Alternatieve tekst in het Nederlands",
+            "nullable": true
+          },
+          "altTextRu": {
+            "type": "string",
+            "example": "Альтернативный текст на русском",
+            "nullable": true
+          },
+          "altTextTh": {
+            "type": "string",
+            "example": "ข้อความทางเลือกในภาษาไทย",
+            "nullable": true
+          },
+          "altTextTr": {
+            "type": "string",
+            "example": "Türkçe alternatif metin",
+            "nullable": true
+          },
+          "altTextZh": {
+            "type": "string",
+            "example": "中文替代文本",
+            "nullable": true
+          },
+          "assetId": {
+            "type": "string",
+            "example": "5304-56",
+            "nullable": true
+          },
+          "assetSignature": {
+            "type": "boolean",
+            "example": true,
+            "nullable": true
+          },
+          "authorCompany": {
+            "type": "string",
+            "example": "Photographer's Studio Inc.",
+            "nullable": true
+          },
+          "authorJob": {
+            "type": "string",
+            "example": "Senior Photographer",
+            "nullable": true
+          },
+          "brandsTransferability": {
+            "type": "string",
+            "example": "Transferable to all brands",
+            "nullable": true
+          },
+          "businessDomain": {
+            "type": "string",
+            "example": "hospitality",
+            "nullable": true
+          },
+          "cameraSerialNumber": {
+            "type": "string",
+            "example": "SN12345678",
+            "nullable": true
+          },
+          "captionAr": {
+            "type": "string",
+            "example": "تسمية توضيحية باللغة العربية",
+            "nullable": true
+          },
+          "captionDe": {
+            "type": "string",
+            "example": "Bildunterschrift auf Deutsch",
+            "nullable": true
+          },
+          "captionEn": {
+            "type": "string",
+            "example": "Caption in English",
+            "nullable": true
+          },
+          "captionFr": {
+            "type": "string",
+            "example": "Légende en français",
+            "nullable": true
+          },
+          "captionKo": {
+            "type": "string",
+            "example": "한국어 캡션",
+            "nullable": true
+          },
+          "captionNl": {
+            "type": "string",
+            "example": "Bijschrift in het Nederlands",
+            "nullable": true
+          },
+          "captionRu": {
+            "type": "string",
+            "example": "Подпись на русском",
+            "nullable": true
+          },
+          "captionTh": {
+            "type": "string",
+            "example": "คำบรรยายในภาษาไทย",
+            "nullable": true
+          },
+          "captionTr": {
+            "type": "string",
+            "example": "Türkçe alt yazı",
+            "nullable": true
+          },
+          "captionZh": {
+            "type": "string",
+            "example": "中文标题",
+            "nullable": true
+          },
+          "channels": {
+            "type": "string",
+            "example": "online",
+            "nullable": true
+          },
+          "copyRightName": {
+            "type": "string",
+            "example": "John Doe Photography",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "example": "2022-07-20T08:57:34.887Z"
+          },
+          "deactivationDate": {
+            "type": "string",
+            "example": "2023-07-20T08:57:34.887Z",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "example": "A beautiful image of a sunset over the ocean.",
+            "nullable": true
+          },
+          "descriptors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "asset-descriptors:product-category/hotel"
+            ],
+            "nullable": true
+          },
+          "documentTypology": {
+            "type": "string",
+            "example": "image",
+            "nullable": true
+          },
+          "dmUrlCrop11by5": {
+            "type": "string",
+            "example": "https://example.com/crop11by5.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop13by5": {
+            "type": "string",
+            "example": "https://example.com/crop13by5.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop16by9": {
+            "type": "string",
+            "example": "https://example.com/crop16by9.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop1by1": {
+            "type": "string",
+            "example": "https://example.com/crop1by1.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop3by2": {
+            "type": "string",
+            "example": "https://example.com/crop3by2.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop4by3": {
+            "type": "string",
+            "example": "https://example.com/crop4by3.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop6by5": {
+            "type": "string",
+            "example": "https://example.com/crop6by5.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop8by10": {
+            "type": "string",
+            "example": "https://example.com/crop8by10.jpg",
+            "nullable": true
+          },
+          "dmUrlCrop9by16": {
+            "type": "string",
+            "example": "https://example.com/crop9by16.jpg",
+            "nullable": true
+          },
+          "dmUrlCropUgc": {
+            "type": "string",
+            "example": "https://example.com/cropUgc.jpg",
+            "nullable": true
+          },
+          "dynamicMediaURL": {
+            "type": "string",
+            "example": "https://example.com/original.jpg",
+            "nullable": true
+          },
+          "expirationDate": {
+            "type": "string",
+            "example": "2024-07-20T08:57:34.887Z",
+            "nullable": true
+          },
+          "format": {
+            "type": "string",
+            "example": "image/jpeg",
+            "nullable": true
+          },
+          "geoCity": {
+            "type": "string",
+            "example": "Paris",
+            "nullable": true
+          },
+          "geoContinent": {
+            "type": "string",
+            "example": "Europe",
+            "nullable": true
+          },
+          "geoCountry": {
+            "type": "string",
+            "example": "FR",
+            "nullable": true
+          },
+          "geographicalLimitation": {
+            "type": "string",
+            "example": "Europe only",
+            "nullable": true
+          },
+          "geographicalScope": {
+            "type": "string",
+            "example": "Global",
+            "nullable": true
+          },
+          "gettyId": {
+            "type": "string",
+            "example": "Getty12345",
+            "nullable": true
+          },
+          "gradeDetails": {
+            "type": "string",
+            "example": "Excellent quality",
+            "nullable": true
+          },
+          "gradeScore": {
+            "type": "integer",
+            "example": 5,
+            "nullable": true
+          },
+          "imageLength": {
+            "type": "integer",
+            "example": 3000,
+            "nullable": true
+          },
+          "imageWidth": {
+            "type": "integer",
+            "example": 4000,
+            "nullable": true
+          },
+          "ipRights": {
+            "type": "string",
+            "example": "Standard IP rights apply",
+            "nullable": true
+          },
+          "ipWarranty": {
+            "type": "string",
+            "example": "Warranty valid for 3 years",
+            "nullable": true
+          },
+          "jcrCreatedDate": {
+            "type": "string",
+            "example": "2022-07-15T12:00:00.000Z"
+          },
+          "lastModifiedBy": {
+            "type": "string",
+            "example": "admin"
+          },
+          "lastModifiedDate": {
+            "type": "string",
+            "example": "2024-10-03T14:12:49.693Z"
+          },
+          "lastProcessStatus": {
+            "type": "boolean",
+            "example": false,
+            "nullable": true
+          },
+          "lastReplicationAction": {
+            "type": "string",
+            "example": "Published",
+            "nullable": true
+          },
+          "lastReplicationDate": {
+            "type": "string",
+            "example": "2024-10-05T14:00:00.000Z",
+            "nullable": true
+          },
+          "licence": {
+            "type": "string",
+            "example": "Creative Commons",
+            "nullable": true
+          },
+          "localization": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "localization:europe/fr/paris"
+            ],
+            "nullable": true
+          },
+          "marketingInfo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Campaign 2024"
+            ],
+            "nullable": true
+          },
+          "oldDistributionName": {
+            "type": "string",
+            "example": "OldDistName",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "example": "Ajaris"
+          },
+          "path": {
+            "type": "string",
+            "example": "/content/dam/example.jpg"
+          },
+          "portalPublic": {
+            "type": "boolean",
+            "example": true,
+            "nullable": true
+          },
+          "productCode": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "code123",
+              "code456"
+            ],
+            "nullable": true
+          },
+          "recognizedTalent": {
+            "type": "boolean",
+            "example": false,
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "example": "Ref123",
+            "nullable": true
+          },
+          "rights": {
+            "type": "string",
+            "example": "All rights reserved",
+            "nullable": true
+          },
+          "rightsType": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Worldwide use"
+            ],
+            "nullable": true
+          },
+          "scene7FileStatus": {
+            "type": "string",
+            "example": "PublishComplete",
+            "nullable": true
+          },
+          "scene7ID": {
+            "type": "string",
+            "example": "S7ID123",
+            "nullable": true
+          },
+          "scene7PublishPending": {
+            "type": "boolean",
+            "example": false,
+            "nullable": true
+          },
+          "scene7PublishTimeStamp": {
+            "type": "string",
+            "example": "2024-10-03T14:13:29.230Z",
+            "nullable": true
+          },
+          "scene7SanitizedPath": {
+            "type": "string",
+            "example": "/sanitized/path",
+            "nullable": true
+          },
+          "shootingDate": {
+            "type": "string",
+            "example": "2023-06-10T10:00:00.000Z",
+            "nullable": true
+          },
+          "size": {
+            "type": "integer",
+            "example": 12345678,
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "tag1",
+              "tag2"
+            ],
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "example": "Beautiful Sunset",
+            "nullable": true
+          },
+          "uuid": {
+            "type": "string",
+            "example": "541f4a56-9471-4830-8ef0-76305441eb4b"
+          }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "The total number of assets matching the query returned in the response.",
+            "example": 1
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The offset of the current set of assets.",
+            "example": 0
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of assets returned in the current set.",
+            "example": 1
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Indicates whether there are more assets available.",
+            "example": true
+          },
+          "next": {
+            "type": "string",
+            "description": "The URL for the next set of assets.",
+            "example": "/ecom/v1/assets?limit=1&offset=1"
+          }
+        }
+      },
+      "BadRequestError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Bad request",
+            "type": "string"
+          },
+          "status": {
+            "description": "bad query params",
+            "type": "string"
+          },
+          "code": {
+            "description": "400",
+            "type": "string"
+          }
+        }
+      },
+      "UnauthorizedError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Unauthorized Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "not authorized to consume this API",
+            "type": "string"
+          },
+          "code": {
+            "description": "401",
+            "type": "string"
+          }
+        }
+      },
+      "ForbiddenError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Forbidden Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "not authorized to consume this API",
+            "type": "string"
+          },
+          "code": {
+            "description": "403",
+            "type": "string"
+          }
+        }
+      },
+      "NotFoundError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Not Found Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "no matching assets found in the DAM",
+            "type": "string"
+          },
+          "code": {
+            "description": "404",
+            "type": "string"
+          }
+        }
+      },
+      "NotAllowedError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Not Allowed Error",
+            "type": "string"
+          },
+          "status": {
+            "description": "this API only allows GET method",
+            "type": "string"
+          },
+          "code": {
+            "description": "405",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+---
+title: "Changelog"
+---
+
+## Changelog
+
+## 1.0.0
+
+- First APIM release of the **Meetings and Events HUB Search** product, migrated
+  from the shared `MEETINGS_AND_EVENTS` Apigee proxy to Accor's APIM gateway
+  (epic MEETBFF-4437).
+- Declares the full surface: GraphQL (`POST …/search/graphql`) plus the REST
+  endpoints (healthcheck, version, property search and detail, referentials,
+  webhooks).
+- The happy path and authentication are unchanged for consumers: the existing
+  `apikey` (`apikey` / `x-api-key` header) keeps working — no re-subscription
+  required. The only accepted exceptions are two error-status changes: an
+  IP-blocked request now returns `403` (was `401`), and an unauthorized instance
+  now returns `404`/`403` (was a `500`).

@@ -1,0 +1,108 @@
+[
+ {
+  "title": "Accommodations",
+  "cats": [
+   "Content & referential"
+  ],
+  "desc": "Retrieve all the information you need about the accommodations in Accor properties.",
+  "status": "Live (v1.0.8)",
+  "links": [
+   "/api-portfolio/accommodations/accommodation",
+   "/api-portfolio/accommodations/108"
+  ]
+ },
+ {
+  "title": "Asset Contracts",
+  "cats": [
+   "Content & referential"
+  ],
+  "desc": "The Asset Contracts API exposes the contracts managed for Accor e-commerce assets. It allows consumers to: - **List contracts** that can be selected, with filters on contract number, workflow status and record type. - **Retrieve a contract** by its contract number. - **Create or update a contract** (upsert), so that contract data stays in sync with the source system. - **Check service health** through a dedicated healthcheck endpoint. This API is exposed through the Apigee proxy and is backed by the asset contracts backend service.",
+  "status": "Coming soon (v1.0.0)",
+  "links": [
+   "/api-portfolio/asset-contracts/api-description",
+   "/api-portfolio/asset-contracts/100-0"
+  ]
+ },
+ {
+  "title": "Asset Contracts",
+  "cats": [
+   "Content & referential"
+  ],
+  "desc": "",
+  "status": "Coming soon (v1.0.0)",
+  "links": [
+   "/api-portfolio/asset-contracts/100"
+  ]
+ },
+ {
+  "title": "Authentication",
+  "cats": [
+   "Customer"
+  ],
+  "desc": "Authenticate your customer with our Authentication Hub.",
+  "status": "Live (v)",
+  "links": [
+   "/api-portfolio/authentication/api-description"
+  ]
+ },
+ {
+  "title": "Brand Corner",
+  "cats": [
+   "Content & referential"
+  ],
+  "desc": "the app should be able to consume the content of a brand in a given language and brandCode",
+  "status": "Coming soon (v1.0.0)",
+  "links": [
+   "/api-portfolio/brand-corner/api-description",
+   "/api-portfolio/brand-corner/100"
+  ]
+ },
+ {
+  "title": "Business Offers",
+  "cats": [
+   "Search & Offer"
+  ],
+  "desc": "Accor availability allows any partner to retrieve hotel offers.",
+  "status": "Live (v1.39)",
+  "links": [
+   "/api-portfolio/business-offers/api-description-31",
+   "/api-portfolio/business-offers/139"
+  ]
+ },
+ {
+  "title": "Contact Centers",
+  "cats": [
+   "Marketing"
+  ],
+  "desc": "Realtime access to Contact Centers data & services",
+  "status": "Coming soon (v1.2.2)",
+  "links": [
+   "/api-portfolio/contact-centers/api-description",
+   "/api-portfolio/contact-centers/122"
+  ]
+ },
+ {
+  "title": "Customer Information",
+  "cats": [
+   "Customer"
+  ],
+  "desc": "Retrieve customer information as Firstname, Lastname, loyalty card ...",
+  "status": "Live (v4.0.0)",
+  "links": [
+   "/api-portfolio/customer-information/api-description",
+   "/api-portfolio/customer-information/400"
+  ]
+ },
+ {
+  "title": "Customer Marketing Subscriptions",
+  "cats": [
+   "Customer"
+  ],
+  "desc": "Subscribe contacts to one or several marketing communications",
+  "status": "Live (v1.4)",
+  "links": [
+   "/api-portfolio/customer-marketing-subscriptions/api-description",
+   "/api-portfolio/customer-marketing-subscriptions/14"
+  ]
+ }
+]

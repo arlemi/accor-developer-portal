@@ -1,0 +1,529 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Contact Centers",
+    "description": "Realtime access to Contact Centers data & services",
+    "version": "1.2.2",
+    "contact": {
+      "name": "API Support",
+      "url": "https://developer.accor.com/",
+      "email": "accor.openapi.support@accor.com"
+    },
+    "license": {
+      "name": "Accor APIs",
+      "url": "https://developer.accor.com/"
+    }
+  },
+  "externalDocs": {
+    "description": "Find out more about ALL APIs",
+    "url": "https://developer.accor.com/"
+  },
+  "servers": [
+    {
+      "url": "https://dev-api.accor.com",
+      "description": "Development environment"
+    },
+    {
+      "url": "https://rec-api.accor.com",
+      "description": "OAT environment"
+    },
+    {
+      "url": "https://pre-api.accor.com",
+      "description": "Preproduction environment"
+    },
+    {
+      "url": "https://api.accor.com",
+      "description": "Production environment"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    },
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/contact-center/v1/contact": {
+      "get": {
+        "tags": [
+          "Get Accor contact numbers"
+        ],
+        "summary": "Get contact numbers",
+        "operationId": "getContactNumber",
+        "description": "Retrieve hotel contact number based on customer's country and language.",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Customer's country (e.g., Brazil, France).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "description": "Customer's language (e.g., EN, FR).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "touchpoint",
+            "in": "query",
+            "description": "touchpoint codes (e.g., X1, 4N, ZH).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cardTypes",
+            "in": "query",
+            "description": "Card Type (e.g., A1, A2, etc).",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "contextSite",
+            "in": "query",
+            "description": "Context Site (e.g., Accor, etc).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "data"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "phoneNumber",
+                        "hoursOfOperation",
+                        "associatedLegalFont",
+                        "description",
+                        "name"
+                      ],
+                      "properties": {
+                        "phoneNumber": {
+                          "type": "string",
+                          "example": "+44 20 7660 8830"
+                        },
+                        "hoursOfOperation": {
+                          "type": "object",
+                          "properties": {
+                            "Config": {
+                              "description": "Opening hours array / week",
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "example": {
+                                  "Day": "MONDAY",
+                                  "EndTime": {
+                                    "Hours": 21,
+                                    "Minutes": 0
+                                  },
+                                  "StartTime": {
+                                    "Hours": 8,
+                                    "Minutes": 0
+                                  }
+                                }
+                              }
+                            },
+                            "TimeZone": {
+                              "type": "string",
+                              "example": "America/Indiana/Petersburg"
+                            }
+                          }
+                        },
+                        "associatedLegalFont": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "example": "free_tier"
+                            },
+                            "price": {
+                              "type": "object",
+                              "properties": {
+                                "frequency": {
+                                  "type": "string",
+                                  "example": "min/h"
+                                },
+                                "amount": {
+                                  "type": "number",
+                                  "example": 0.1
+                                },
+                                "currency": {
+                                  "type": "string",
+                                  "example": "€"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "description": {
+                          "type": "string",
+                          "example": "Price of a local call. International charges may apply from abroad"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "LEN010"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Missing required request parameters: [country]"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "detail"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "detail": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "message"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "example": "NotFoundException"
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "contactNumber not found"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "detail"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "detail": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "message"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "example": "InternaServerError"
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "An error occured server side"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "headers": {
+      "traceIdHeader": {
+        "description": "End to end correlationID in uuid format. May be included in request, will be provided in response.",
+        "schema": {
+          "type": "string",
+          "example": "4f43b076-7dc2-4b83-a21b-057fcf74ec5f"
+        }
+      }
+    },
+    "parameters": {
+      "traceIdParam": {
+        "name": "X-TraceId",
+        "in": "header",
+        "description": "End to end correlationID in uuid format. May be included in request, will be provided in response.",
+        "schema": {
+          "type": "string",
+          "example": "4f43b076-7dc2-4b83-a21b-057fcf74ec5f"
+        }
+      }
+    },
+    "responses": {
+      "400": {
+        "description": "Bad Request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GenericError"
+            }
+          }
+        },
+        "headers": {
+          "X-TraceId": {
+            "$ref": "#/components/headers/traceIdHeader"
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GenericError"
+            }
+          }
+        },
+        "headers": {
+          "X-TraceId": {
+            "$ref": "#/components/headers/traceIdHeader"
+          }
+        }
+      },
+      "403": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GenericError"
+            }
+          }
+        },
+        "headers": {
+          "X-TraceId": {
+            "$ref": "#/components/headers/traceIdHeader"
+          }
+        }
+      },
+      "404": {
+        "description": "Resource Not Found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GenericError"
+            }
+          }
+        },
+        "headers": {
+          "X-TraceId": {
+            "$ref": "#/components/headers/traceIdHeader"
+          }
+        }
+      },
+      "405": {
+        "description": "Method Not Allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GenericError"
+            }
+          }
+        },
+        "headers": {
+          "X-TraceId": {
+            "$ref": "#/components/headers/traceIdHeader"
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GenericError"
+            }
+          }
+        },
+        "headers": {
+          "X-TraceId": {
+            "$ref": "#/components/headers/traceIdHeader"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "apikey",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ListOfobjects": {
+        "title": "List of objects",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/object"
+        }
+      },
+      "object": {
+        "title": "object",
+        "type": "object",
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "description": "A local and status-dependent associated phone number.",
+            "example": "+1234567890"
+          },
+          "hoursOfOperation": {
+            "type": "object",
+            "properties": {
+              "Config": {
+                "description": "Opening hours array / week",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "example": {
+                    "Day": "MONDAY",
+                    "EndTime": {
+                      "Hours": 21,
+                      "Minutes": 0
+                    },
+                    "StartTime": {
+                      "Hours": 8,
+                      "Minutes": 0
+                    }
+                  }
+                }
+              },
+              "TimeZone": {
+                "type": "string",
+                "example": "America/Indiana/Petersburg"
+              }
+            }
+          },
+          "associatedLegalFont": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "example": "free_tier"
+              },
+              "price": {
+                "type": "object",
+                "properties": {
+                  "frequency": {
+                    "type": "string",
+                    "example": "min/h"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "example": 0.1
+                  },
+                  "currency": {
+                    "type": "string",
+                    "example": null
+                  }
+                }
+              }
+            }
+          },
+          "description": {
+            "type": "string",
+            "example": "Price of a local call. International charges may apply from abroad"
+          },
+          "name": {
+            "type": "string",
+            "example": "LEN010"
+          }
+        }
+      },
+      "GenericError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Short description",
+            "type": "string"
+          },
+          "status": {
+            "description": "Technical code that can be used for logical processing",
+            "type": "string"
+          },
+          "code": {
+            "description": "Human readable error code",
+            "type": "string"
+          },
+          "detail": {
+            "description": "TraceId (correlationId of the request)",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

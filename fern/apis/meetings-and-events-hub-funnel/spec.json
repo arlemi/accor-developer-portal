@@ -1,0 +1,527 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Meetings and Events HUB Funnel",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Oner ASLAN",
+      "email": "oner.aslan@accor.com"
+    },
+    "description": "Meetings & Events Funnel product (funnel app). Exposes the GraphQL endpoint plus the REST surface (bookings, RFPs, ACRS group search, distribution, healthcheck, version) of the Meetings & Events HUB, a middleware consumed by several back ends (server to server), migrated from the shared Apigee proxy to Accor's APIM gateway. Authentication is unchanged: send your existing apikey in the apikey or x-api-key header."
+  },
+  "security": [
+    {
+      "apikey": []
+    },
+    {
+      "xApiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "GraphQL",
+      "description": "GraphQL endpoint of the Meetings and Events HUB Funnel product"
+    },
+    {
+      "name": "REST",
+      "description": "REST surface migrated from the shared Apigee proxy"
+    }
+  ],
+  "paths": {
+    "/api/hub/sandbox-2/booking/graphql": {
+      "post": {
+        "summary": "GraphQL endpoint",
+        "operationId": "bookingGraphql",
+        "tags": [
+          "GraphQL"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "operationName": {
+                    "type": "string"
+                  },
+                  "variables": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "GraphQL response (errors are carried in the body)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/acrs/groups/search": {
+      "post": {
+        "summary": "POST /acrs/groups/search",
+        "operationId": "postAcrsGroupsSearch",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/acrs/retrieveGroups/{groupCfNumber}": {
+      "get": {
+        "summary": "GET /acrs/retrieveGroups/{groupCfNumber}",
+        "operationId": "getAcrsRetrieveGroupsByGroupCfNumber",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "groupCfNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/booking-room/create": {
+      "post": {
+        "summary": "POST /booking-room/create",
+        "operationId": "postBookingRoomCreate",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/booking-room/user/{pmId}": {
+      "get": {
+        "summary": "GET /booking-room/user/{pmId}",
+        "operationId": "getBookingRoomUserByPmId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "pmId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/booking-room/{tarsId}": {
+      "get": {
+        "summary": "GET /booking-room/{tarsId}",
+        "operationId": "getBookingRoomByTarsId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "tarsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/booking/create": {
+      "post": {
+        "summary": "POST /booking/create",
+        "operationId": "postBookingCreate",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/booking/user/{pmId}": {
+      "get": {
+        "summary": "GET /booking/user/{pmId}",
+        "operationId": "getBookingUserByPmId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "pmId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/booking/{tarsId}": {
+      "get": {
+        "summary": "GET /booking/{tarsId}",
+        "operationId": "getBookingByTarsId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "tarsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/distribution/booking/update": {
+      "post": {
+        "summary": "POST /distribution/booking/update",
+        "operationId": "postDistributionBookingUpdate",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/distribution/rfp/update": {
+      "post": {
+        "summary": "POST /distribution/rfp/update",
+        "operationId": "postDistributionRfpUpdate",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/healthcheck": {
+      "get": {
+        "summary": "GET /healthcheck",
+        "operationId": "getHealthcheck",
+        "tags": [
+          "REST"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/rfp/parent/{rfpParentId}": {
+      "get": {
+        "summary": "GET /rfp/parent/{rfpParentId}",
+        "operationId": "getRfpParentByRfpParentId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "rfpParentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/rfp/user": {
+      "get": {
+        "summary": "GET /rfp/user",
+        "operationId": "getRfpUser",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/rfp/{rfpId}": {
+      "get": {
+        "summary": "GET /rfp/{rfpId}",
+        "operationId": "getRfpByRfpId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "rfpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/rfps": {
+      "post": {
+        "summary": "POST /rfps",
+        "operationId": "postRfps",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/rfps/parent/{rfpParentId}": {
+      "get": {
+        "summary": "GET /rfps/parent/{rfpParentId}",
+        "operationId": "getRfpsParentByRfpParentId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "rfpParentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/rfps/user": {
+      "get": {
+        "summary": "GET /rfps/user",
+        "operationId": "getRfpsUser",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/rfps/{rfpId}": {
+      "get": {
+        "summary": "GET /rfps/{rfpId}",
+        "operationId": "getRfpsByRfpId",
+        "tags": [
+          "REST"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ChannelId"
+          },
+          {
+            "name": "rfpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/api/hub/sandbox-2/booking/version": {
+      "get": {
+        "summary": "GET /version",
+        "operationId": "getVersion",
+        "tags": [
+          "REST"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "ChannelId": {
+        "name": "channelid",
+        "in": "header",
+        "required": true,
+        "description": "Identifier of the calling channel, as registered in the HUB channel configuration.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apikey"
+      },
+      "xApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+---
+title: "Changelog"
+---
+
+#### [2.0.3] - 2024-09-04
+
+### Changed
+
+- New attribute (order) for the category of the amenity
+
+example:
+
+```json
+[
+  {
+    "code": "BREAKFAST",
+    "label": "Petit-déjeuner",
+    "category": {
+      "code": "F&B",
+      "label": "Restauration",
+      "order": 5
+    },
+    "top": {
+      "code": "BREAKFAST",
+      "label": "Petit-déjeuner",
+      "order": 12
+    }
+  }
+]
+```
+
+#### [2.0.2] - 2024-01-23
+
+### Changed
+
+- New query param for v2/amenity service to convert description from markdown to html --> only for ECO\_CERTIFIED amenity
+
+#### [2.0.1] - 2024-01-03
+
+### Changed
+
+- new ECO\_CERTIFIED amenity with new attribute description
+
+#### [2.0.0] - 2023-08-17
+
+### Changed
+
+- dedicated swagger for v2 referentials

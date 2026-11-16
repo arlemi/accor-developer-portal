@@ -1,0 +1,859 @@
+{
+ "Content & referential": [
+  [
+   "accommodations",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/accommodations/accommodation.mdx",
+     "slug": "accommodation"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/accommodations/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/accommodations/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "asset-contracts",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/asset-contracts/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/asset-contracts/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ],
+  [
+   "asset-contracts-2",
+   []
+  ],
+  [
+   "brand-corner",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/brand-corner/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/brand-corner/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ],
+  [
+   "dam-asset-search",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/dam-asset-search/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/dam-asset-search/how-use-it-0.mdx",
+     "slug": "how-use-it-0"
+    }
+   ]
+  ],
+  [
+   "destination-breadcrumb",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/destination-breadcrumb/api-description-0.mdx",
+     "slug": "api-description-0"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/destination-breadcrumb/how-use-it-0.mdx",
+     "slug": "how-use-it-0"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/destination-breadcrumb/changelog-0.mdx",
+     "slug": "changelog-0"
+    }
+   ]
+  ],
+  [
+   "ecommerce-attribution",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/ecommerce-attribution/api-description-0.mdx",
+     "slug": "api-description-0"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/ecommerce-attribution/how-use-it-0.mdx",
+     "slug": "how-use-it-0"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/ecommerce-attribution/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "facilities",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/facilities/facilities.mdx",
+     "slug": "facilities"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/facilities/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ],
+  [
+   "hotel-events",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/hotel-events/hotel-events.mdx",
+     "slug": "hotel-events"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/hotel-events/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/hotel-events/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "hotel-inventory",
+   []
+  ],
+  [
+   "hotel-options",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/hotel-options/hotel-options.mdx",
+     "slug": "hotel-options"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/hotel-options/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ],
+  [
+   "hotel-policies",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/hotel-policies/hotel-policies.mdx",
+     "slug": "hotel-policies"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/hotel-policies/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/hotel-policies/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "hotel-rates",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/hotel-rates/hotel-rates.mdx",
+     "slug": "hotel-rates"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/hotel-rates/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/hotel-rates/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "hotel-surroundings",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/hotel-surroundings/hotel-surroundings.mdx",
+     "slug": "hotel-surroundings"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/hotel-surroundings/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ],
+  [
+   "hotel-taxes",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/hotel-taxes/hotel-taxes.mdx",
+     "slug": "hotel-taxes"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/hotel-taxes/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/hotel-taxes/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "medias",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/medias/media.mdx",
+     "slug": "media"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/medias/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/medias/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "properties",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/properties/properties.mdx",
+     "slug": "properties"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/properties/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/properties/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "referential-v2",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/referential-v2/accor-referential.mdx",
+     "slug": "accor-referential"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/referential-v2/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "restaurants-v2",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/restaurants-v2/restaurants-v2.mdx",
+     "slug": "restaurants-v2"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/restaurants-v2/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ]
+ ],
+ "Search & Offer": [
+  [
+   "business-offers",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/business-offers/api-description-31.mdx",
+     "slug": "api-description-31"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/business-offers/how-use-it-14.mdx",
+     "slug": "how-use-it-14"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/business-offers/changelog-31.mdx",
+     "slug": "changelog-31"
+    }
+   ]
+  ],
+  [
+   "meetings-and-events-bff",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/meetings-and-events-bff/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/meetings-and-events-bff/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/meetings-and-events-bff/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "meetings-and-events-hub-funnel",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/meetings-and-events-hub-funnel/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/meetings-and-events-hub-funnel/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/meetings-and-events-hub-funnel/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "meetings-and-events-hub-search",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/meetings-and-events-hub-search/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/meetings-and-events-hub-search/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/meetings-and-events-hub-search/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "privatepublicationcheck",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/privatepublicationcheck/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/privatepublicationcheck/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/privatepublicationcheck/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "travelconciergetestnew",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/travelconciergetestnew/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/travelconciergetestnew/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/travelconciergetestnew/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "travelpros-lgo-bff-me-hub",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/travelpros-lgo-bff-me-hub/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/travelpros-lgo-bff-me-hub/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/travelpros-lgo-bff-me-hub/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "travelpros-lol-bff",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/travelpros-lol-bff/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/travelpros-lol-bff/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/travelpros-lol-bff/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ]
+ ],
+ "Loyalty": [
+  [
+   "link-loyalty-cross-rewards-program",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/link-loyalty-cross-rewards-program/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/link-loyalty-cross-rewards-program/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ],
+  [
+   "loyalty-bulk-orders",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/loyalty-bulk-orders/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/loyalty-bulk-orders/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/loyalty-bulk-orders/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "loyalty-burn",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/loyalty-burn/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/loyalty-burn/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/loyalty-burn/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "loyalty-fnb-earn",
+   []
+  ],
+  [
+   "loyalty-generic-partner-earn-points",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/loyalty-generic-partner-earn-points/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/loyalty-generic-partner-earn-points/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/loyalty-generic-partner-earn-points/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "loyalty-partner-enroll",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/loyalty-partner-enroll/api-description-0.mdx",
+     "slug": "api-description-0"
+    },
+    {
+     "page": "How to interpret the API reponses?",
+     "path": "docs/api/loyalty-partner-enroll/how-interpret-api-reponses.mdx",
+     "slug": "how-interpret-api-reponses"
+    }
+   ]
+  ],
+  [
+   "loyalty-subscription-plans-matrix",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/loyalty-subscription-plans-matrix/api-description-0.mdx",
+     "slug": "api-description-0"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/loyalty-subscription-plans-matrix/how-use-it-0.mdx",
+     "slug": "how-use-it-0"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/loyalty-subscription-plans-matrix/changelog-0.mdx",
+     "slug": "changelog-0"
+    }
+   ]
+  ],
+  [
+   "referential-loyalty-cards-threshold",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/referential-loyalty-cards-threshold/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/referential-loyalty-cards-threshold/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ]
+ ],
+ "Customer": [
+  [
+   "authentication",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/authentication/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "Access Token",
+     "path": "docs/api/authentication/access-token.mdx",
+     "slug": "access-token"
+    },
+    {
+     "page": "Authorization Code Flow",
+     "path": "docs/api/authentication/authorization-code-flow.mdx",
+     "slug": "authorization-code-flow"
+    },
+    {
+     "page": "Customization",
+     "path": "docs/api/authentication/customization.mdx",
+     "slug": "customization"
+    },
+    {
+     "page": "Implicit Flow",
+     "path": "docs/api/authentication/implicit-flow.mdx",
+     "slug": "implicit-flow"
+    },
+    {
+     "page": "Log Out",
+     "path": "docs/api/authentication/log-out.mdx",
+     "slug": "log-out"
+    },
+    {
+     "page": "Managing the SSO / Remember Me",
+     "path": "docs/api/authentication/managing-sso-remember-me.mdx",
+     "slug": "managing-sso-remember-me"
+    },
+    {
+     "page": "OpenId Errors",
+     "path": "docs/api/authentication/openid-errors.mdx",
+     "slug": "openid-errors"
+    },
+    {
+     "page": "Registration",
+     "path": "docs/api/authentication/registration.mdx",
+     "slug": "registration"
+    },
+    {
+     "page": "Request Access",
+     "path": "docs/api/authentication/request-access.mdx",
+     "slug": "request-access"
+    }
+   ]
+  ],
+  [
+   "customer-information",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/customer-information/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "Customer Canonical Format",
+     "path": "docs/api/customer-information/customer-canonical-format.mdx",
+     "slug": "customer-canonical-format"
+    },
+    {
+     "page": "Get Customer /me",
+     "path": "docs/api/customer-information/get-customer-me.mdx",
+     "slug": "get-customer-me"
+    },
+    {
+     "page": "Referentials",
+     "path": "docs/api/customer-information/referentials.mdx",
+     "slug": "referentials"
+    }
+   ]
+  ],
+  [
+   "customer-marketing-subscriptions",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/customer-marketing-subscriptions/api-description.mdx",
+     "slug": "api-description"
+    }
+   ]
+  ],
+  [
+   "dam-search-typology",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/dam-search-typology/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/dam-search-typology/how-use-it.mdx",
+     "slug": "how-use-it"
+    }
+   ]
+  ]
+ ],
+ "Payment": [
+  [
+   "payment",
+   []
+  ],
+  [
+   "payment-interface-payment-provider",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/payment-interface-payment-provider/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/payment-interface-payment-provider/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Cancel",
+     "path": "docs/api/payment-interface-payment-provider/cancel.mdx",
+     "slug": "cancel"
+    },
+    {
+     "page": "CardVerification",
+     "path": "docs/api/payment-interface-payment-provider/cardverification.mdx",
+     "slug": "cardverification"
+    },
+    {
+     "page": "Completion/Capture",
+     "path": "docs/api/payment-interface-payment-provider/completioncapture.mdx",
+     "slug": "completioncapture"
+    },
+    {
+     "page": "Payment",
+     "path": "docs/api/payment-interface-payment-provider/payment.mdx",
+     "slug": "payment"
+    },
+    {
+     "page": "Preauthorization",
+     "path": "docs/api/payment-interface-payment-provider/preauthorization.mdx",
+     "slug": "preauthorization"
+    },
+    {
+     "page": "Reconciliation",
+     "path": "docs/api/payment-interface-payment-provider/reconciliation.mdx",
+     "slug": "reconciliation"
+    },
+    {
+     "page": "Refund",
+     "path": "docs/api/payment-interface-payment-provider/refund.mdx",
+     "slug": "refund"
+    },
+    {
+     "page": "Token",
+     "path": "docs/api/payment-interface-payment-provider/token.mdx",
+     "slug": "token"
+    }
+   ]
+  ]
+ ],
+ "Marketing": [
+  [
+   "contact-centers",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/contact-centers/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/contact-centers/how-use-it-0.mdx",
+     "slug": "how-use-it-0"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/contact-centers/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ],
+  [
+   "emailing",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/emailing/api-description-0.mdx",
+     "slug": "api-description-0"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/emailing/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/emailing/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ]
+ ],
+ "Hotelier": [
+  [
+   "hotel-interface",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/hotel-interface/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/hotel-interface/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/hotel-interface/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ]
+ ],
+ "Referential": [
+  [
+   "referential-pos",
+   [
+    {
+     "page": "Overview",
+     "path": "docs/api/referential-pos/api-description.mdx",
+     "slug": "api-description"
+    },
+    {
+     "page": "How to use it",
+     "path": "docs/api/referential-pos/how-use-it.mdx",
+     "slug": "how-use-it"
+    },
+    {
+     "page": "Changelog",
+     "path": "docs/api/referential-pos/changelog.mdx",
+     "slug": "changelog"
+    }
+   ]
+  ]
+ ]
+}

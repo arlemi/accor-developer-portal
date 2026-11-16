@@ -1,0 +1,178 @@
+---
+title: "Changelog"
+---
+
+---
+
+## 1.39 [1.39] - 2026-11-04
+
+- Reject STAY\_PLUS concession above NGL usageMax (MAX\_USAGE\_EXCEEDED)
+- Apply Conditional Display filter to ACRS offers
+- hide cancellation date for tars restricted cancellation
+- Exclude sold-out products from multiroom Business Offers response
+- Build simplifiedPolicies from salesPolicies instead of rate.flexibility
+
+---
+
+## 1.38 [1.38] - 2026-10-28
+
+- Rename B3 loyalty status to ALL Accor+ Voyager in PREMIUM\_AVAILABILITY additionalTag (version: 1.75.0+19161848)
+- [BUG] Fix cancellation datetime flexibility
+- Expose displayPriority on TARS offers
+- Add RED\_HOT\_ROOM category mapping for ACRS (RH rate descriptor)
+
+---
+
+## 1.37 [1.37] - 2026-10-22
+
+- [Identification] SaudiAramco - Le champ remaining absent...
+- Expose computedCategory on ACRS rate system
+- Add flexibilityCategory to ACRS rate system
+- Implement RED\_HOT\_ROOM category for DSO rate
+- Expose raw ACRS unavailability codes on unavailable offers for all.resa clientIds
+
+---
+
+## 1.36 [1.36] - 2026-10-12
+
+- Hide MEMBER\_RATE information for travelpros and hera clientIds (version: 1.72.0+18805257)
+- Ajouter une Meal Plan Category par offre pour les hôtels ACRS
+- [OFFERS] Expose qualifiedWithId flag on offer rate
+- Add HEARTIST category to DOMAIN and BUSINESS APIs
+- [ACRS] Map error 50036 to 200 RATE\_RESTRICTION instead of 500 OOPS
+
+---
+
+## 1.35 [1.35] - 2026-09-30
+
+- [CONFIG] Créer et configurer les ClientID com.agoda, com.helfrich-ggl, com.swile-ggl, com.swizy-ggl, wishlist.accor
+- Sort medias by rank in datasync
+
+---
+
+## 1.34 [1.34] - 2026-09-17
+
+- Expose deposit mode on TARS rate system
+- Enrich RESTRICTED\_CANCELLATION label with limit date/time (version: 1.70.0+18168583)
+
+---
+
+## 1.33 [1.33] - 2026-08-24
+
+- Add quantity to includedProducts
+- hasUpsells documentation
+- Add maxCancellationFees in Cancellation Policy
+- Expose occupancy dispatch per main product
+
+---
+
+## 1.32 [1.32] - 2026-07-16
+
+- Add aem.ibis, aem.novotel, aem.pullman and remove brand.raffles\_lbf
+- Add includeAverageAmount and pricingContext to OPTIONS and PRICING CONDITIONS
+- Update max room occupancy values for brand.fairmont
+- Add burnable field to additional product options
+- Add aem.ibis, aem.novotel, aem.pullman and remove brand.raffles\_lbf
+- Add includeAverageAmount and pricingContext to OPTIONS and PRICING CONDITIONS
+- Update max room occupancy values for brand.fairmont
+- Sum guestCounts from all ACRS main products to calculate occupancy
+- Add burnable field to additional product options
+
+---
+
+## 1.31 [1.31] - 2026-07-08
+
+- Support ACRS tax-on-tax and per-age applicability in tax labels
+- Enrichir TaxApplicability avec modes de calcul ACRS
+
+---
+
+## 1.30 [1.30] - 2026-06-18
+
+- Support extended calendar range with chunked CRS calls
+- Remove GET /best-offers from domain-offers-v1.yml
+- Map countryMarket from business request instead of domain response
+
+---
+
+## 1.29 [1.29] - 2026-06-04
+
+- default SURFACE\_METER surface when countryMarket is null
+
+---
+
+## 1.28 [1.28] - 2026-06-02
+
+- [dataSync] Support baby cot space in bedding response
+
+---
+
+## 1.27 [1.27] - 2026-05-28
+
+- add RED\_HOT\_ROOM enum value (swagger only, no impl)
+- Fix some requests attributes (missing or misplaced)
+
+---
+
+## 1.26 [1.26] - 2026-05-20
+
+- Improve error & warning management on /options
+- [ACRS] Determine meal plan from ACRS rate plan OTA codes
+- Exposer et valoriser totalRoomInBasket sur GET options et /products/offers
+- Supporter plusieurs codes promo SNU pour un même bénéficiaire"
+
+---
+
+## 1.25 [1.25] - 2026-05-11
+
+- Removed `GET /v1/availabilities/hotels/{hotelId}/accommodations/best-offers`. The endpoint is no longer exposed.
+
+---
+
+## 1.24 [1.24] - 2026-04-28
+
+- Fix name for ALL\_ACCOR\_BUSINESS category in Domain interface, and map it to LOYALTY\_ALL\_ACCOR\_BUSINESS in Business
+- [ACRS][TARS][ADDONS] Map additional product policies into salesPolicies
+- Fix name for ALL\_ACCOR\_BUSINESS category in Domain interface, and map it to LOYALTY\_ALL\_ACCOR\_BUSINESS in Business
+- [SNU] Filtrage des offres si écart trop important
+- [ACRS][TARS][ADDONS] Map additional product policies into salesPolicies
+
+---
+
+## 1.23 [1.23] - 2026-04-14
+
+- Exposer les suppléments tarifaires dans pricing-conditions
+- Expand multi-day rate details
+- [pricing-conditions] Expose option policies and support optionCode filter
+- [Options][ACRS] Matching label/description via rate plan code
+- Gérer la règle de déduplication member rate via clientId features
+- Display ALL Accor Business Rate tag and labels
+
+---
+
+## 1.22 [1.22] - 2026-03-10
+
+- Add maxQuantity field to supplements
+- Remove unit attribute from day-by-day option pricing details
+- Register new clientIds: com.dealdigger & com.treasureisland
+- Fix pricing label capitalization
+- Add HTTP 403 to API contract
+
+---
+
+## 1.1.25 [1.1.25] - 2024-12-05
+
+- Remove the Options endpoint
+- Update of the descriptions for the different endpoints
+
+---
+
+## 1.1.23 [1.1.23] - 2024-11-07
+
+Add cancellation policy filter
+
+## [1.0.0] - 2023-10-25
+
+- New Interface Contract based on Co-conception workshops
+- Unavailability reasons
+- Errors management

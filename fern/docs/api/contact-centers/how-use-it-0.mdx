@@ -1,0 +1,57 @@
+---
+title: "How to use it"
+---
+
+## How to use
+
+## Authentication
+
+Subscribe an application to the product `[Marketing] ACCeS Contact Numbers` in the Developer Portal and send its key in the `apikey` header.
+
+## Base URL
+
+| Environment | Base URL |
+| --- | --- |
+| Development | `https://dev-api.accor.com/contact-center/v1/contact` |
+| OAT | `https://rec-api.accor.com/contact-center/v1/contact` |
+| Preproduction | `https://pre-api.accor.com/contact-center/v1/contact` |
+| Production | `https://api.accor.com/contact-center/v1/contact` |
+
+## Get a contact number
+
+`country` and `language` are mandatory. `touchpoint`, `cardTypes` and `contextSite` are optional.
+
+```bash
+curl -H "apikey: <YOUR_KEY>" \
+  "https://api.accor.com/contact-center/v1/contact?country=France&language=FR"
+```
+
+```json
+{
+  "error": false,
+  "data": {
+    "phoneNumber": "+44 20 7660 8830",
+    "hoursOfOperation": {
+      "Config": [
+        { "Day": "MONDAY", "StartTime": { "Hours": 8, "Minutes": 0 }, "EndTime": { "Hours": 21, "Minutes": 0 } }
+      ],
+      "TimeZone": "Europe/London"
+    },
+    "associatedLegalFont": {
+      "code": "free_tier",
+      "price": { "frequency": "min/h", "amount": 0.1, "currency": "€" }
+    },
+    "description": "Price of a local call. International charges may apply from abroad",
+    "name": "LEN010"
+  }
+}
+```
+
+## Errors
+
+| HTTP code | Meaning |
+| --- | --- |
+| 400 | A mandatory parameter is missing. |
+| 401 | The API key is missing or not valid. |
+| 404 | No contact number matches the request. |
+| 500 | Unexpected error. Retry, then contact support. |

@@ -1,0 +1,246 @@
+---
+title: "Authorization Code Flow"
+---
+
+#### OVERVIEW
+
+The [**Authorization Code Grant Type**](https://oauth.net/2/grant-types/authorization-code/) is used by **Websites** and **Mobile Apps**. It differs from most of the other [Grant Types](https://oauth.net/2/grant-types/) by first requiring the App to launch a browser to begin the flow.
+
+In order to Authenticate your **User**via the **Authorization Code**, you just have to follow 4 steps :
+
+1. Your **Application** send your **User** to the Authentication Page.
+2. Your **User** enter their credentials (and can be prompted to approve the scopes for your app)
+3. Your **User** is redirected back to your **Application** with an authorization code in the query string
+4. Your **Application** exchanges the authorization code for an access token
+
+![Authorization Code Flow](../../assets/img/c60d22-authorization_code_flow.png)
+
+#### STEP 1: REDIRECT YOUR USER TO THE ACCOR LOGIN PAGE
+
+You have to redirect your **User**’s browser to the Accor **Login**page.
+
+Then, once redirected:
+
+- if the user is authenticated, you're done.
+- if the user is not yet authenticated, the member is presented with Accor’s authentication page.
+
+**Request:**
+
+| **Type** | **Endpoint** |
+| --- | --- |
+| GET | [https://login.accor.com/as/authorization.oauth2](https://login.accor.com/as/authorization.oauth2) |
+
+**Parameters:**
+
+| **Name** | **Value** | **Required** |
+| --- | --- | --- |
+| response\_type | The value of this field should always be **code** | Yes |
+| client\_id | The appId key value generated when you register your application. | Yes |
+| redirect\_uri | The URL your users are sent back to after authorization. | Yes |
+| scope | URL-encoded, space-delimited list of member permissions your application is requesting on behalf of the user. Scopes will be provided by Accor Team. | Yes |
+| state | A value used to test for possible CSRF attacks | No |
+| nonce | String value used to associate a Client session with an ID Token, and to mitigate replay attacks. The value is passed through unmodified from the Authentication Request to the ID Token. If present in the ID Token, Clients MUST verify that the **nonce** Claim Value is equal to the value of the nonce parameter sent in the Authentication Request. If present in the Authentication Request, Authorization Servers MUST include a **nonce** Claim in the ID Token with the Claim Value being the nonce value sent in the Authentication Request. Authorization Servers SHOULD perform no other processing on nonce values used. The nonce value is a case sensitive string. | No |
+| prompt | Used to display the authentication page (empty) or not (none). Use prompt=none when the user is already authenticated on another website (e.g. all.accor) | No |
+| ui\_locales | Language code (2 digits) | No |
+| persistent | Should be **yes** for activating the “remember me” checkbox | No |
+| request | A single, self-contained parameter; a signed JWT whose claims represent the request parameters of the authorization request | Yes if “required signed requests” has been set on your clientid |
+| acr\_values | This parameter supports two values:   `acr_values=medium` Requests a **medium assurance** authentication flow (MFA required):     - The user authenticates with **username + password** . - A second factor is required:   - If the user **does not have a verified phone number** , the OTP is sent via **email** .   - If the user **has a verified phone number** , the OTP is sent via **SMS** .    `acr_values=strong` Requests a **strong assurance** authentication flow (strict MFA via SMS only):     - The user authenticates with **username + password** . - The second factor is **OTP via SMS only** . - If the user **does not have a verified phone number** , the authentication request **fails** and the user is redirected to an **error page** (no fallback to email OTP). | NO |
+
+**Example of Request:**
+
+GET [https://login.accor.com/as/authorization.oauth2?response\_type=code&client\_id=](https://login.accor.com/as/authorization.oauth2?response_type=code&client_id=)*\{your\_client\_id\}*&redirect\_uri=*[https://yourdomain/callback](https://yourdomain/callback)*&scope=*\{list\_of\_scopes\}*
+
+**Accor login page:**
+
+![Accor login page](../../assets/img/89a53e-Login_screen_1.png)
+
+#### STEP 2: YOUR USER IS REDIRECTED TO YOUR CALLBACK URL
+
+After your **User**is signed in on Accor, he will be redirected automatically to your callback URL with the authorization code and state, that you sent in your request.
+
+**Request:**
+
+| **Type** | **Endpoint** |
+| --- | --- |
+| GET | [https://yoursite/Callback\_URL](https://yoursite/Callback_URL) |
+
+**Parameters:**
+
+| **Name** | **Value** | **Required** |
+| --- | --- | --- |
+| code | The OAuth2 authorization code | Yes, if authenticated |
+| state | A value used to test for possible CSRF attacks | No |
+| error | A code indicating the authorization error | No |
+| error\_description | A URL-encoded textual description that summarizes the error | No |
+
+#### STEP 3: RETRIEVE YOUR ACCESS TOKEN
+
+You need to POST a request using the authorization code given during the previous step.
+
+**Request :**
+
+| **Type** | **Endpoint** |
+| --- | --- |
+| POST | [https://login.accor.com/as/token.oauth2](https://login.accor.com/as/token.oauth2) |
+
+**Header :**
+
+| **Headers** | **Value** | **Required** |
+| --- | --- | --- |
+| Content-Type | **application/x-www-form-urlencoded** | Yes |
+| Authorization\* | The value of this field should always be: **Basic \{authorization\}** | Yes |
+
+\*authorization = Base64Encode(client\_id:client\_secretKey) or use standard tools to generate it (login=client\_id, password=client\_secretKey)
+
+**Parameters :**
+
+| **Name** | **Value** | **Required** |
+| --- | --- | --- |
+| grant\_type | The value of this field should always be **authorization\_code** | Yes |
+| code | The OAuth2 authorization code | Yes |
+| redirect\_uri | The URI your users are sent back to after authorization. | Yes |
+
+#### ACCESS TOKEN RESPONSE
+
+A successful access token request returns a JSON object containing the following fields :
+
+- access\_token – The access token for the application. This value must be kept secure as specified in the API Terms of Use.
+- Refresh\_token – The refresh\_token for the application. This value must be kept secure as specified in the API Terms of Use.
+- Id\_token – Identification token use with nonce parameter. The Id\_token payload contains:  
+  - pi.sri: session identifier. This field is populate only after the authentication, not on the refresh endpoint
+  - nonce sent in parameter
+- expires\_in – The number of seconds remaining until the token expires. Currently, all access tokens are issued with a 15 minutes lifespan.
+- token\_type – Value: Bearer
+
+An unsuccessful one returns an HTTP 400 with a JSON error object :
+
+- invalid\_client – Client authentication failed.
+- invalid\_grant – Authorization code has already been used or does not exist.
+- unauthorized\_client – The customer does not have authorization for the code grant stream or discount tokens.
+- unsupported\_grant\_type – Returned if grant\_type is different from authorization\_code or refresh\_token.
+
+**Example of Request :**
+
+POST https:// login.accor.com/as/token.oauth2  
+Content-Type: application/x-www-form-urlencoded  
+Authorization: Basic authorization  
+grant\_type=authorization\_code  
+code=\{authorization\_code\}  
+redirect\_uri=[https://yourdomain/callback](https://yourdomain/callback)  
+**Example of Response :**
+
+\{  
+ "id\_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImZRMkhFTXR4TjJqRnhZYkJXNWRKa0xjREhQbyJ9.eyJzdWIiOiI2Mjc1MTA2QiIsImF1ZCI6IndjYy5hY2NvciIsImp0aSI6IlFFbkVsYzZXWmhSdHR3Zm9mVUpobnMiLCJpc3MiOiJodHRwczovL3BpbmdmZWRlcmF0ZS50ZXN0LWFjY29yLmV1MS5waW5nLmNsb3VkIiwiaWF0IjoxNjgwODUzNzEwLCJleHAiOjE2ODA4NTQwMTAsImF1dGhfdGltZSI6MTY4MDg1MzcwNSwicGkuc3JpIjoiN09oSFZOTU50dTFtUDc5WlBaVm80Q0NjTmkwLlpYVXRZMlZ1ZEhKaGJDMHguTDhyRC54VHM2aGNzZnIyRml1dU1TM1A2QXhwY09CIn0.Yur9vD5QW8KCqhGVEFL88TiDyzVYK9b1qpdMPRhbUQj3PnoH4z-PAtxzJlrzd\_ycVAd79X3dJvevQn\_HjNtsL5ANjZRj\_ygnJacoYU7tJa2o\_HmhdhOP8kvh\_reMB3sXRpBji6Bz3d\_RaFZAWR4zTPQbtvQtWXOUKAxZBvDIUg7YXcjlpd1L6KSk15FgmPM4dlKMePke78u1gmTOl843hCZM4DjjZF6DIuBh9vCvEx3aASzTjGfAz6u2ffOzoRvdEHSlR-O\_sm9RSqXBwQl55f\_MBNAB0uKbkgRgTsWZYBP44iqjF3jNplk5JsLmyt3XrFzmyAE4anA7u6Rb50ieHQ",  
+  "access\_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNFVklrYzE5OVM4RFhCdnJWMmh3c2F4Y2o3MTZYR3lJVkQyNzAyZ0NYRWY3d2ViZUFRIiwicGkuYXRtIjoiM2gxMSJ9.eyJzY3AiOiJMT1lBTFRZLlZBTElEQVRFX0NHVSBBUElXRUIuVVNFUi5XUklURV9QUk9GSUxFIExPWUFMVFkuUk9MRV9MT1lBTFRZX0VBUk5fR0VORVJJQ19QQVJUTkVSIG9wZW5pZCBBUElXRUIuVVNFUi5SRUFEX1BST0ZJTEUgQVBJV0VCLlVTRVIuV0FMTEVUIExPWUFMVFkuUk9MRV9QQVJUSUNJUEFOVCIsImNsaWVudElkIjoid2NjLmFjY29yIiwiY29udGFjdElkIjoiMjAxMDAwMDAwNzI3MjEzIiwidG9rZW5fdXNlIjoiYWNjZXNzIiwicG1pZCI6IjYyNzUxMDZCIiwiZXhwIjoxNjgwODY4MTE2fQ.eunn5WdMBpi\_-9CVB8d-iAK0MuAQ7j6BosM-vwO6miqjf8j6bIv-r4oIOjishcdjrYFNMT\_sZuE6H3S6wdj8DtWEvQhFa1rsQamaZV8FqyxjvjktCJZxrvgNKIPEBBDur6ckDSFzADvVIeyy1CKayhC2UcTc2UH-MvWHya9hjHDupZnKnISoPYV4HvphavMWr2pWkanuwy4zW6m06mt2XhIpMTWoCTVSndAohPR55mpnYu9RodvS2jlwL-Jr2Ml9434cL50EBy7ZinD0mT7NOkbZsVF8Y5WbOXIyoKbQvxOiyldp-cM-ho7TpYmeytKvepa8fFuQCCm919oe5jW-mw",  
+  "refresh\_token": "MSRlfbRbqn6GgaSJdhNxjrGEl1dkTXR7lYPvCNPjb7",  
+  "expires\_in": 7199,  
+  "token\_type": "Bearer"  
+\}
+
+**Example of Error Response :**
+
+httpError = 401 UNAUTHORIZED
+
+\{  
+     "error\_description":"Invalid client or client credentials.",  
+     "error":"invalid\_client"  
+\}
+
+#### REFRESHING ACCESS TOKENS
+
+Access tokens have a limited lifetime (1 hour). Using the authorization code flow, access tokens can be easily renewed using the refresh token obtained at the same step. To get a new access token, you must call the refresh endpoint.
+
+**Request :**
+
+| **Type** | **Endpoint** |
+| --- | --- |
+| POST | [https://login.accor.com/as/token.oauth2](https://login.accor.com/as/token.oauth2) |
+
+**Header :**
+
+| **Headers** | **Value** | **Required** |
+| --- | --- | --- |
+| Content-Type | **application/x-www-form-urlencoded** | Yes |
+| Authorization\* | The value of this field should always be: **Basic \{authorization\}** | Yes |
+
+\*authorization = Base64Encode(client\_id:client\_secretKey) or use standard tools to generate it (login=client\_id, password=client\_secretKey)
+
+**Parameters :**
+
+| **Name** | **Value** | **Required** |
+| --- | --- | --- |
+| grant\_type | The value of this field should always be **refresh\_token** | Yes |
+| refresh\_token | The refresh token previously obtained | Yes |
+
+**Response :**
+
+A successful refresh token request returns a JSON object containing the following fields:
+
+- access\_token – The access token for the application. This value must be kept secure as specified in the API Terms of Use.
+- refresh\_token – The refresh\_token for the application. This value must be kept secure as specified in the API Terms of Use.
+- Id\_token – Identification token use with nonce parameter
+- expires\_in – The number of seconds remaining until the token expires. Currently, all access tokens are issued with a 15 minutes lifespan.
+- token\_type – Value: Bearer
+
+An unsuccessful one returns an HTTP 400 with a JSON error object:
+
+- invalid\_client – Client authentication failed.
+- invalid\_grant – The refresh token has been revoked
+- unauthorized\_client – The customer does not have authorization for the code grant stream or discount tokens.
+- unsupported\_grant\_type – Returned if grant\_type is different from authorization\_code or refresh\_token.
+
+**Example of Request:**
+
+POST https:// login.accor.com/as/token.oauth2  
+Content-Type: application/x-www-form-urlencoded  
+Authorization: Basic authorization  
+grant\_type=refresh\_token  
+refresh\_token=\{refresh\_token\}
+
+After each refresh, you need to check the session status. For security reason, this endpoint can be called once every 5 secondes for a same pi.sri. Otherwise, you will get an NO\_VALID\_SESSIONS response.
+
+**Request:**
+
+| **Type** | **Endpoint** |
+| --- | --- |
+| GET | [https://login.accor.com/pf-ws/rest/sessionMgmt/sessions/](https://login.accor.com/pf-ws/rest/sessionMgmt/sessions/)\{pi.sri\} |
+
+**Header :**
+
+| **Headers** | **Value** | **Required** |
+| --- | --- | --- |
+| Content-Type | **application/json** | Yes |
+| X-XSRF-HEADER | Against XSRF |  |
+| Authorization | The value of this field should always be: **Basic \{authorization\}** | Yes |
+
+**Parameters:**
+
+| **Name** | **Value** | **Required** |
+| --- | --- | --- |
+| pi.sri | The pi.sri of the id\_token. Example : K0KMSh-pR1SoXCSbYwtvd8kprYo.ZXUtY2VudHJhbC0x.XI8u | Yes |
+
+**Response :**
+
+A successful request returns a JSON object containing the following fields :
+
+- sri – pi.sri.
+- status – session status  
+  - HAS\_VALID\_SESSIONS : active session
+  - SESSION\_REVOKED : revoked or disconnected session
+  - NO\_VALID\_SESSIONS : unknown or unvalid session
+
+An unsuccessful one returns an HTTP 400 with a JSON error object:
+
+**Example of KO reponse :**
+
+```
+{"resultId":"validation_error","message":"Validation error(s) occurred. Please review the error(s) and address accordingly.","validationErrors":[{"message":"The format of the SRI is invalid.","fieldPath":"sri","errorId":"session_mgmt_sri_invalid"}]}
+```
+
+#### Authentication with scopes approval mode
+
+Authentication in approval mode consist of asking the user to validate each scopes he allows the clientId/partner.
+
+To use this mode, use the prompt parameter: prompt=`consent`
+
+*This mode is not activated yet.*

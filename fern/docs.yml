@@ -1,0 +1,817 @@
+instances:
+- url: arlemi-postman.docs.buildwithfern.com
+title: Accor Developer
+favicon: docs/assets/favicon.ico
+logo:
+  light: docs/assets/logo.svg
+  dark: docs/assets/logo-dark.svg
+  href: /home
+  height: 34
+colors:
+  accent-primary:
+    light: '#1264a3'
+    dark: '#6db3ee'
+  background:
+    light: '#ffffff'
+    dark: '#0e0d22'
+css: docs/assets/custom.css
+layout:
+  searchbar-placement: header
+  tabs-placement: header
+  page-width: full
+  content-width: 900px
+navbar-links:
+- type: minimal
+  text: Status
+  href: /guides/status
+- type: filled
+  text: Register
+  href: https://developer.accor.com/user/register
+tabs:
+  home:
+    display-name: Home
+    slug: ''
+  portfolio:
+    display-name: API Portfolio
+    slug: api-portfolio
+  guides:
+    display-name: Guides
+    slug: guides
+  blog:
+    display-name: Blog
+    slug: blog
+  legal:
+    display-name: Legal
+    slug: legal
+navigation:
+- tab: home
+  layout:
+  - page: Home
+    path: docs/home.mdx
+    slug: home
+- tab: portfolio
+  layout:
+  - page: API Catalog
+    path: docs/catalog.mdx
+    slug: catalog
+  - section: Content & referential
+    slug: content-referential
+    collapsed: true
+    contents:
+    - section: Accommodations
+      slug: accommodations
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/accommodations/accommodation.mdx
+        slug: accommodation
+      - page: How to use it
+        path: docs/api/accommodations/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/accommodations/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: accommodations
+        slug: api-reference
+    - section: Asset Contracts
+      slug: asset-contracts
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/asset-contracts/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/asset-contracts/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: asset-contracts
+        slug: api-reference
+    - section: Asset Contracts (MAC)
+      slug: asset-contracts-2
+      collapsed: true
+      contents:
+      - api: API reference
+        api-name: asset-contracts-2
+        slug: api-reference
+    - section: Brand Corner
+      slug: brand-corner
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/brand-corner/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/brand-corner/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: brand-corner
+        slug: api-reference
+    - section: DAM Asset Search
+      slug: dam-asset-search
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/dam-asset-search/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/dam-asset-search/how-use-it-0.mdx
+        slug: how-use-it-0
+      - api: API reference
+        api-name: dam-asset-search
+        slug: api-reference
+    - section: Destination Breadcrumb
+      slug: destination-breadcrumb
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/destination-breadcrumb/api-description-0.mdx
+        slug: api-description-0
+      - page: How to use it
+        path: docs/api/destination-breadcrumb/how-use-it-0.mdx
+        slug: how-use-it-0
+      - page: Changelog
+        path: docs/api/destination-breadcrumb/changelog-0.mdx
+        slug: changelog-0
+      - api: API reference
+        api-name: destination-breadcrumb
+        slug: api-reference
+    - section: Ecommerce Attribution
+      slug: ecommerce-attribution
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/ecommerce-attribution/api-description-0.mdx
+        slug: api-description-0
+      - page: How to use it
+        path: docs/api/ecommerce-attribution/how-use-it-0.mdx
+        slug: how-use-it-0
+      - page: Changelog
+        path: docs/api/ecommerce-attribution/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: ecommerce-attribution
+        slug: api-reference
+    - section: Facilities
+      slug: facilities
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/facilities/facilities.mdx
+        slug: facilities
+      - page: How to use it
+        path: docs/api/facilities/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: facilities
+        slug: api-reference
+    - section: Hotel events
+      slug: hotel-events
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-events/hotel-events.mdx
+        slug: hotel-events
+      - page: How to use it
+        path: docs/api/hotel-events/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/hotel-events/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: hotel-events
+        slug: api-reference
+    - section: Hotel inventory
+      slug: hotel-inventory
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-inventory/hotel-inventory.mdx
+        slug: hotel-inventory
+      - page: How to use it
+        path: docs/api/hotel-inventory/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: hotel-inventory
+        slug: api-reference
+    - section: Hotel options
+      slug: hotel-options
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-options/hotel-options.mdx
+        slug: hotel-options
+      - page: How to use it
+        path: docs/api/hotel-options/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: hotel-options
+        slug: api-reference
+    - section: Hotel policies
+      slug: hotel-policies
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-policies/hotel-policies.mdx
+        slug: hotel-policies
+      - page: How to use it
+        path: docs/api/hotel-policies/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/hotel-policies/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: hotel-policies
+        slug: api-reference
+    - section: Hotel rates
+      slug: hotel-rates
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-rates/hotel-rates.mdx
+        slug: hotel-rates
+      - page: How to use it
+        path: docs/api/hotel-rates/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/hotel-rates/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: hotel-rates
+        slug: api-reference
+    - section: Hotel surroundings
+      slug: hotel-surroundings
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-surroundings/hotel-surroundings.mdx
+        slug: hotel-surroundings
+      - page: How to use it
+        path: docs/api/hotel-surroundings/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: hotel-surroundings
+        slug: api-reference
+    - section: Hotel taxes
+      slug: hotel-taxes
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-taxes/hotel-taxes.mdx
+        slug: hotel-taxes
+      - page: How to use it
+        path: docs/api/hotel-taxes/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/hotel-taxes/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: hotel-taxes
+        slug: api-reference
+    - section: Medias
+      slug: medias
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/medias/media.mdx
+        slug: media
+      - page: How to use it
+        path: docs/api/medias/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/medias/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: medias
+        slug: api-reference
+    - section: Properties
+      slug: properties
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/properties/properties.mdx
+        slug: properties
+      - page: How to use it
+        path: docs/api/properties/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/properties/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: properties
+        slug: api-reference
+    - section: Referential V2
+      slug: referential-v2
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/referential-v2/accor-referential.mdx
+        slug: accor-referential
+      - page: Changelog
+        path: docs/api/referential-v2/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: referential-v2
+        slug: api-reference
+    - section: Restaurants v2
+      slug: restaurants-v2
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/restaurants-v2/restaurants-v2.mdx
+        slug: restaurants-v2
+      - page: Changelog
+        path: docs/api/restaurants-v2/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: restaurants-v2
+        slug: api-reference
+  - section: Search & Offer
+    slug: search-offer
+    collapsed: true
+    contents:
+    - section: Business Offers
+      slug: business-offers
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/business-offers/api-description-31.mdx
+        slug: api-description-31
+      - page: How to use it
+        path: docs/api/business-offers/how-use-it-14.mdx
+        slug: how-use-it-14
+      - page: Changelog
+        path: docs/api/business-offers/changelog-31.mdx
+        slug: changelog-31
+      - api: API reference
+        api-name: business-offers
+        slug: api-reference
+    - section: Meetings and Events BFF
+      slug: meetings-and-events-bff
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/meetings-and-events-bff/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/meetings-and-events-bff/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/meetings-and-events-bff/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: meetings-and-events-bff
+        slug: api-reference
+    - section: Meetings and Events HUB Funnel
+      slug: meetings-and-events-hub-funnel
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/meetings-and-events-hub-funnel/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/meetings-and-events-hub-funnel/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/meetings-and-events-hub-funnel/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: meetings-and-events-hub-funnel
+        slug: api-reference
+    - section: Meetings and Events HUB Search
+      slug: meetings-and-events-hub-search
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/meetings-and-events-hub-search/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/meetings-and-events-hub-search/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/meetings-and-events-hub-search/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: meetings-and-events-hub-search
+        slug: api-reference
+    - section: private_publication_check
+      slug: privatepublicationcheck
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/privatepublicationcheck/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/privatepublicationcheck/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/privatepublicationcheck/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: privatepublicationcheck
+        slug: api-reference
+    - section: Travel_Concierge_Test_new
+      slug: travelconciergetestnew
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/travelconciergetestnew/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/travelconciergetestnew/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/travelconciergetestnew/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: travelconciergetestnew
+        slug: api-reference
+    - section: Travelpros LGO BFF for ME HUB
+      slug: travelpros-lgo-bff-me-hub
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/travelpros-lgo-bff-me-hub/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/travelpros-lgo-bff-me-hub/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/travelpros-lgo-bff-me-hub/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: travelpros-lgo-bff-me-hub
+        slug: api-reference
+    - section: Travelpros LOL BFF
+      slug: travelpros-lol-bff
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/travelpros-lol-bff/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/travelpros-lol-bff/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/travelpros-lol-bff/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: travelpros-lol-bff
+        slug: api-reference
+  - section: Loyalty
+    slug: loyalty
+    collapsed: true
+    contents:
+    - section: Link Loyalty Cross Rewards Program
+      slug: link-loyalty-cross-rewards-program
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/link-loyalty-cross-rewards-program/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/link-loyalty-cross-rewards-program/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: link-loyalty-cross-rewards-program
+        slug: api-reference
+    - section: Loyalty Bulk Orders
+      slug: loyalty-bulk-orders
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/loyalty-bulk-orders/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/loyalty-bulk-orders/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/loyalty-bulk-orders/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: loyalty-bulk-orders
+        slug: api-reference
+    - section: Loyalty Burn
+      slug: loyalty-burn
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/loyalty-burn/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/loyalty-burn/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/loyalty-burn/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: loyalty-burn
+        slug: api-reference
+    - section: Loyalty FnB Earn
+      slug: loyalty-fnb-earn
+      collapsed: true
+      contents:
+      - api: API reference
+        api-name: loyalty-fnb-earn
+        slug: api-reference
+    - section: Loyalty Generic Partner Earn Points
+      slug: loyalty-generic-partner-earn-points
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/loyalty-generic-partner-earn-points/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/loyalty-generic-partner-earn-points/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/loyalty-generic-partner-earn-points/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: loyalty-generic-partner-earn-points
+        slug: api-reference
+    - section: Loyalty Partner Enroll
+      slug: loyalty-partner-enroll
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/loyalty-partner-enroll/api-description-0.mdx
+        slug: api-description-0
+      - page: How to interpret the API reponses?
+        path: docs/api/loyalty-partner-enroll/how-interpret-api-reponses.mdx
+        slug: how-interpret-api-reponses
+      - api: API reference
+        api-name: loyalty-partner-enroll
+        slug: api-reference
+    - section: Loyalty Subscription Plans Matrix
+      slug: loyalty-subscription-plans-matrix
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/loyalty-subscription-plans-matrix/api-description-0.mdx
+        slug: api-description-0
+      - page: How to use it
+        path: docs/api/loyalty-subscription-plans-matrix/how-use-it-0.mdx
+        slug: how-use-it-0
+      - page: Changelog
+        path: docs/api/loyalty-subscription-plans-matrix/changelog-0.mdx
+        slug: changelog-0
+      - api: API reference
+        api-name: loyalty-subscription-plans-matrix
+        slug: api-reference
+    - section: Referential Loyalty Cards Threshold
+      slug: referential-loyalty-cards-threshold
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/referential-loyalty-cards-threshold/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/referential-loyalty-cards-threshold/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: referential-loyalty-cards-threshold
+        slug: api-reference
+  - section: Customer
+    slug: customer
+    collapsed: true
+    contents:
+    - section: Authentication
+      slug: authentication
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/authentication/api-description.mdx
+        slug: api-description
+      - page: Access Token
+        path: docs/api/authentication/access-token.mdx
+        slug: access-token
+      - page: Authorization Code Flow
+        path: docs/api/authentication/authorization-code-flow.mdx
+        slug: authorization-code-flow
+      - page: Customization
+        path: docs/api/authentication/customization.mdx
+        slug: customization
+      - page: Implicit Flow
+        path: docs/api/authentication/implicit-flow.mdx
+        slug: implicit-flow
+      - page: Log Out
+        path: docs/api/authentication/log-out.mdx
+        slug: log-out
+      - page: Managing the SSO / Remember Me
+        path: docs/api/authentication/managing-sso-remember-me.mdx
+        slug: managing-sso-remember-me
+      - page: OpenId Errors
+        path: docs/api/authentication/openid-errors.mdx
+        slug: openid-errors
+      - page: Registration
+        path: docs/api/authentication/registration.mdx
+        slug: registration
+      - page: Request Access
+        path: docs/api/authentication/request-access.mdx
+        slug: request-access
+    - section: Customer Information
+      slug: customer-information
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/customer-information/api-description.mdx
+        slug: api-description
+      - page: Customer Canonical Format
+        path: docs/api/customer-information/customer-canonical-format.mdx
+        slug: customer-canonical-format
+      - page: Get Customer /me
+        path: docs/api/customer-information/get-customer-me.mdx
+        slug: get-customer-me
+      - page: Referentials
+        path: docs/api/customer-information/referentials.mdx
+        slug: referentials
+      - api: API reference
+        api-name: customer-information
+        slug: api-reference
+    - section: Customer Marketing Subscriptions
+      slug: customer-marketing-subscriptions
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/customer-marketing-subscriptions/api-description.mdx
+        slug: api-description
+      - api: API reference
+        api-name: customer-marketing-subscriptions
+        slug: api-reference
+    - section: DAM Search Typology
+      slug: dam-search-typology
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/dam-search-typology/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/dam-search-typology/how-use-it.mdx
+        slug: how-use-it
+      - api: API reference
+        api-name: dam-search-typology
+        slug: api-reference
+  - section: Payment
+    slug: payment
+    collapsed: true
+    contents:
+    - section: Payment
+      slug: payment
+      collapsed: true
+      contents:
+      - api: API reference
+        api-name: payment
+        slug: api-reference
+    - section: Payment interface (Payment Provider)
+      slug: payment-interface-payment-provider
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/payment-interface-payment-provider/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/payment-interface-payment-provider/how-use-it.mdx
+        slug: how-use-it
+      - page: Cancel
+        path: docs/api/payment-interface-payment-provider/cancel.mdx
+        slug: cancel
+      - page: CardVerification
+        path: docs/api/payment-interface-payment-provider/cardverification.mdx
+        slug: cardverification
+      - page: Completion/Capture
+        path: docs/api/payment-interface-payment-provider/completioncapture.mdx
+        slug: completioncapture
+      - page: Payment
+        path: docs/api/payment-interface-payment-provider/payment.mdx
+        slug: payment
+      - page: Preauthorization
+        path: docs/api/payment-interface-payment-provider/preauthorization.mdx
+        slug: preauthorization
+      - page: Reconciliation
+        path: docs/api/payment-interface-payment-provider/reconciliation.mdx
+        slug: reconciliation
+      - page: Refund
+        path: docs/api/payment-interface-payment-provider/refund.mdx
+        slug: refund
+      - page: Token
+        path: docs/api/payment-interface-payment-provider/token.mdx
+        slug: token
+      - api: API reference
+        api-name: payment-interface-payment-provider
+        slug: api-reference
+  - section: Marketing
+    slug: marketing
+    collapsed: true
+    contents:
+    - section: Contact Centers
+      slug: contact-centers
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/contact-centers/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/contact-centers/how-use-it-0.mdx
+        slug: how-use-it-0
+      - page: Changelog
+        path: docs/api/contact-centers/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: contact-centers
+        slug: api-reference
+    - section: Emailing
+      slug: emailing
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/emailing/api-description-0.mdx
+        slug: api-description-0
+      - page: How to use it
+        path: docs/api/emailing/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/emailing/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: emailing
+        slug: api-reference
+  - section: Hotelier
+    slug: hotelier
+    collapsed: true
+    contents:
+    - section: Hotel Interface
+      slug: hotel-interface
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/hotel-interface/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/hotel-interface/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/hotel-interface/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: hotel-interface
+        slug: api-reference
+  - section: Referential
+    slug: referential
+    collapsed: true
+    contents:
+    - section: Referential POS
+      slug: referential-pos
+      collapsed: true
+      contents:
+      - page: Overview
+        path: docs/api/referential-pos/api-description.mdx
+        slug: api-description
+      - page: How to use it
+        path: docs/api/referential-pos/how-use-it.mdx
+        slug: how-use-it
+      - page: Changelog
+        path: docs/api/referential-pos/changelog.mdx
+        slug: changelog
+      - api: API reference
+        api-name: referential-pos
+        slug: api-reference
+- tab: guides
+  layout:
+  - section: Guides
+    skip-slug: true
+    contents:
+    - page: Workflows
+      path: docs/workflows.mdx
+      slug: workflows
+    - page: Status
+      path: docs/status.mdx
+      slug: status
+- tab: blog
+  layout:
+  - page: All posts
+    path: docs/blog.mdx
+    slug: all-posts
+  - page: ALL Accor MCP Connector
+    path: docs/blog/all-accor-mcp-connector.mdx
+    slug: all-accor-mcp-connector
+  - page: 'Notifications: how to subscribe?'
+    path: docs/blog/notifications-how-subscribe.mdx
+    slug: notifications-how-subscribe
+  - page: Partner Guide
+    path: docs/blog/partner-guide.mdx
+    slug: partner-guide
+- tab: legal
+  layout:
+  - section: Legal
+    skip-slug: true
+    contents:
+    - page: Legal notice
+      path: docs/legal/legal_notice.mdx
+      slug: legal-notice
+    - page: Terms of service
+      path: docs/legal/terms_of_service.mdx
+      slug: terms-of-service
+    - page: Terms of use
+      path: docs/legal/terms_of_use.mdx
+      slug: terms-of-use

@@ -1,0 +1,462 @@
+openapi: 3.0.0
+x-project-id: loyalty/partner-enroll
+info:
+  title: "Loyalty Partner Enroll"
+  description: >
+    The Loyalty Partner Enroll (V2) API allows you to enroll new members from external websites or apps (outside of Accor's network). This API is designed for partners.
+  version: "2.0.0"
+  contact:
+    name: Accor API Support
+    email: accor.openapi.support@accor.com
+  license:
+    name: Accor API License
+    url: https://developer.accor.com/api-portfolio/loyalty-partner-enroll/api-description
+
+servers:
+  - url: https://rec-api.accor.com
+    description: Accor UAT Server
+  - url: https://pre-api.accor.com
+    description: Accor PREPROD Server
+  - url: https://api.accor.com
+    description: Accor PRODUCTION Server
+
+paths:
+  /loyalty/v2.0/partner/enroll:
+    post:
+      tags:
+        - Partner Enroll
+      summary: >
+        Enroll a new member from an external website or app.
+      operationId: partnerEnroll
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: X-TRACEID
+          in: header
+          description: >
+            A recognizable, unique ID from your own system for debugging purposes. Ideally a GUID
+          schema:
+            type: string
+            example: "$sessionId"
+          required: false
+        - name: X-ORIGIN
+          in: header
+          description: >
+            A recognizable, unique name for debugging purposes.
+          schema:
+            type: string
+            example: "PartnerName.com"
+          required: false
+        - name: X-WCC-OPERATOR
+          in: header
+          description: >
+            For operators that perform modifications on behalf of the final contact. Important for traceability.
+          schema:
+            type: string
+            example: "source_system_login_f_lastname"
+          required: false
+        - name: X-WCC-HOTEL
+          in: header
+          description: >
+            For operators that perform modifications on behalf of the final contact. Important for traceability.
+          schema:
+            type: string
+            example: "0937"
+          required: false
+      requestBody:
+        $ref: '#/components/requestBodies/partnerEnrollRequestBody'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/partnerEnrollResponse'
+        '400':
+          $ref: '#/components/responses/400Error'
+        '401':
+          $ref: '#/components/responses/401Error'
+        '403':
+          $ref: '#/components/responses/403Error'
+        '500':
+          $ref: '#/components/responses/500Error'
+
+components:
+  schemas:
+    partnerEnrollRequestBody:
+      type: object
+      required:
+        - externalId
+        - civility
+        - lastName
+        - firstName
+        - country
+        - language
+        - email
+        - acceptedTandC
+      properties:
+        externalId:
+          type: string
+          description: >
+            This ID is used as a primary key in the system. Please provide the unique ID of the customer in your system.
+          example: "$uniqueId"
+        civility:
+          type: string
+          description: >
+            Possible values are 'MS' (Miss), 'MR' (Sir), 'PRO' (Professor), 'MRS' (Madam), and 'DOC' (Doctor).
+          enum:
+            - MS
+            - MR
+            - PRO
+            - MRS
+            - DOC
+          example: MR
+        lastName:
+          type: string
+          description: Last name of the customer to enroll. Must not exceed 25 characters.
+          maxLength: 25
+          example: McClane
+        firstName:
+          type: string
+          description: First name of the customer to enroll. Must not exceed 25 characters.
+          maxLength: 25
+          example: John
+        phonePrefix:
+          type: string
+          description: >
+            International prefix defined in
+            [wikipedia](https://en.wikipedia.org/wiki/List_of_country_calling_codes).
+            Fill only if the phone is verified; otherwise, leave undefined.
+          example: 1
+        phoneNumber:
+          type: string
+          description: >
+            Customer's telephone number. Fill only if the phone is verified; otherwise, leave undefined.
+          example: 255555888
+        country:
+          type: string
+          description: >
+            Customer's country code in
+            [ISO 639-1 alpha-2 format](https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1).
+          example: US
+        language:
+          type: string
+          description: >
+            Customer's preferred language for communications in
+            [ISO 639-1 format](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
+          example: en
+        email:
+          type: string
+          description: Customer's email.
+          example: john.mcclane@aol.com
+        acceptedTandC:
+          type: boolean
+          description: >
+            Whether the loyalty program's T&Cs have been accepted by the contact during enrollment.
+            If false, the contact will need to accept T&Cs while accessing their online account on all.accor.com for the first time before being able to benefit from member rates. If true, T&C accepted OK.
+          example: true
+        optIns:
+          type: array
+          description: >
+            Array of newsletter codes to which the guest wants to subscribe. Please ask Accor dev team for the values to use (can be empty).
+          items:
+            type: string
+            description: Newsletter code.
+            example: ALL
+        hotelCode:
+          type: string
+          description: >
+            ID of the hotel. Please ask Accor dev team for the values to use (can be undefined).
+          example: "0937"
+        channel:
+          type: string
+          description: >
+            Channel used by the customer to enroll. Please ask Accor dev team for the values to use (can be undefined).
+          example: qrCode
+        promotionCode:
+          type: string
+          description: >
+            If the customer has a promotion code. Please ask Accor dev team for the values to use (can be undefined).
+          example: $promoCode
+    partnerEnrollResponse:
+      type: object
+      required:
+        - expiryDate
+        - cardType
+        - cardTier
+        - cardNumber
+        - status
+      properties:
+        expiryDate:
+          type: string
+          format: date
+          description: >
+            Undefined if cardTier is Classic. Member's Loyalty card expiration date in YYYY-MM-DD format.
+          example: "2024-06-25"
+        cardType:
+          type: string
+          description: >
+            LEAH Card type information. Values can be: 'ALL', 'Accor Plus', 'AccorHotels Privileged Partners', 'ASPAC Owner - Partner Privilege', 'Private One', 'AccorHotels Residential Owners'.
+          example: "ALL"
+        cardTier:
+          type: string
+          description: >
+            LEAH Card Tier information. Values can be: 'Classic', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Limitless'.
+          example: "Diamond"
+        cardNumber:
+          type: string
+          description: Member's Loyalty card number.
+          example: "30810312755149B9"
+        status:
+          type: string
+          description: >
+            Status for the enrollment. Values can be: 'SUCCESSFUL', 'EXTERNAL_ID_UPDATED'.
+          example: "SUCCESSFUL"
+    errorBackend:
+      type: object
+      required:
+      - status
+      - title
+      - detail
+      properties:
+        status:
+          type: string
+          example: "$errorCode"
+        title:
+          type: string
+          example: "$errorMessage"
+        detail:
+          type: string
+          example: "$description"
+        requestId:
+          type: string
+          example: "Id of the audited request execution"
+    errorApigee:
+      type: object
+      required:
+      - status
+      - title
+      - detail
+      properties:
+        status:
+          type: string
+          example: "$errorCode"
+        title:
+          type: string
+          example: "$errorMessage"
+        detail:
+          type: string
+          example: "$description"
+  requestBodies:
+    partnerEnrollRequestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/partnerEnrollRequestBody'
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apiKey
+  responses:
+    500Error:
+      description: >
+        Technical error on ACCOR's servers. Please reach out to Welcome Connect's team if you get too much of these.
+          <table>
+          <thead>
+            <tr>
+              <th>status</th>
+              <th>title</th>
+              <th>detail</th>
+              <th>requestId</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>9999</td>
+              <td>WCC_TECHNICAL_ERROR</td>
+              <td>Try again later</td>
+              <td>$executionId</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <td>1230</td>
+              <td>LEAH_TECHNICAL_ERROR</td>
+              <td>Try again later</td>
+              <td>$executionId</td>
+            </tr>
+          </tbody>
+          </table>
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/errorBackend'
+
+    400Error:
+      description: >
+        Business Errors. Call is rejected because a business rule is not respected
+        <table>
+        <thead>
+          <tr>
+            <th>status</th>
+            <th>title</th>
+            <th>detail</th>
+            <th>requestId</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>9955</td>
+            <td>MISSING_MANDATORY_INPUT</td>
+            <td>[$missing_input] is missing</td>
+            <td>9955</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>9944</td>
+            <td>BAD_INPUT</td>
+            <td>No Key Found unexpected format</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>2226</td>
+            <td>LAST_NAME_BAD_FORMAT</td>
+            <td>lastName must be in latin characters and must not exceed 25 characters</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>2227</td>
+            <td>FIRST_NAME_BAD_FORMAT</td>
+            <td>firstName must be in latin characters and must not exceed 25 characters</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>9956</td>
+            <td>UNKNOWN_LANGUAGE_CODE</td>
+            <td>$languageCode is not in ACCOR's language referential</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>9965</td>
+            <td>UNKNOWN_CIVILITY_CODE</td>
+            <td>$civilityCode is not in ACCOR's civility referential</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>9963</td>
+            <td>UNKNOWN_COUNTRY_CODE</td>
+            <td>$country is not in ACCOR's country referential</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>9964</td>
+            <td>UNKNOWN_STATE_CODE</td>
+            <td>$state is not in ACCOR's state referential</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>9964</td>
+            <td>UNKNOWN_STATE_CODE</td>
+            <td>$state is not in ACCOR's state referential</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>1251</td>
+            <td>RCU_BUSINESS_ERROR</td>
+            <td>The email format is invalid</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>1251</td>
+            <td>EMAIL_FORMAT_INVALID</td>
+            <td>The email format is invalid</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>3404</td>
+            <td>EMAIL_DOMAIN_BLACKLISTED</td>
+            <td>Email domain is blacklisted</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>1251</td>
+            <td>RCU_BUSINESS_ERROR</td>
+            <td>Email blocked by policies</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>1251</td>
+            <td>RCU_BUSINESS_ERROR</td>
+            <td>Phone is already used</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>1231</td>
+            <td>LEAH_BUSINESS_ERROR</td>
+            <td>ERROR Validating ALL Loyalty Account</td>
+            <td>ACCOUNT_STATUS_NOT_OPEN</td>
+            <td>$executionId</td>
+          </tr>
+          <tr>
+            <td>1231</td>
+            <td>LEAH_BUSINESS_ERROR</td>
+            <td>Rejected for already existing member external ID</td>
+            <td>MEMBER_EXTERNAL_ID_ALREADY_EXISTS</td>
+            <td>$executionId</td>
+          </tr>
+        </tbody>
+        </table>
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/errorBackend'
+
+    403Error:
+      description: >
+       Authentication information is missing or invalid
+        <table>
+        <thead>
+          <tr>
+            <th>status</th>
+            <th>title</th>
+            <th>detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>403</td>
+            <td>Forbidden</td>
+            <td>Access is denied</td>
+          </tr>
+        </tbody>
+        </table>
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/errorApigee'
+
+    401Error:
+      description: >
+        Authentication information is missing or invalid
+        <table>
+        <thead>
+          <tr>
+            <th>status</th>
+            <th>title</th>
+            <th>detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>401</td>
+            <td>Unauthorized</td>
+            <td>Full authentication is required to access this resource.</td>
+          </tr>
+        </tbody>
+        </table>
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/errorApigee'

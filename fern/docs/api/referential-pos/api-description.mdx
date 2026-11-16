@@ -1,0 +1,20 @@
+---
+title: "Overview"
+---
+
+## Referential POS
+
+Referential of countries, currencies and languages of the POS (point of sale) for Accor sites.
+
+This API exposes:
+
+- static referentials (`/countries`, `/currencies`) used to populate the country/currency
+  selectors of Accor sites;
+- localization resolvers (`/countryLanguageAuto`, `/countryLanguageManual`, `/currencyManual`)
+  that determine a visitor's country, language and currency and set the matching
+  localization cookies;
+- an exhaustive referential extract (`/warReferential`) used by the WAR system to generate the
+  fallback redirections per language.
+
+All routes are `GET`, parameters are passed in the query string, no route expects
+a request body.

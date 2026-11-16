@@ -1,0 +1,346 @@
+{
+  "components": {
+    "schemas": {
+      "AssignedAdvantagesDto": {
+        "description": "Advantages associated with a subscription plan",
+        "properties": {
+          "rewardPoints": {
+            "description": "Number of Reward points assigned",
+            "example": 450,
+            "format": "int32",
+            "type": "integer"
+          },
+          "statusNights": {
+            "description": "Number of night-status assigned",
+            "example": 30,
+            "format": "int32",
+            "type": "integer"
+          },
+          "stayPlus": {
+            "description": "Number of StayPlus assigned",
+            "example": 3,
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "SubscriptionPlanCreateRequest": {
+        "description": "Payload used to create a subscription plan configuration",
+        "properties": {
+          "action": {
+            "description": "Action associated with the plan (New, Renew, ...). Nullable.",
+            "example": "New",
+            "type": "string"
+          },
+          "active": {
+            "description": "Whether the plan is active",
+            "example": true,
+            "type": "boolean"
+          },
+          "plan": {
+            "description": "Plan name associated with the subscription code",
+            "example": "Platinum",
+            "minLength": 1,
+            "type": "string"
+          },
+          "productCode": {
+            "description": "Product code associated with the subscription plan",
+            "example": "3086167",
+            "type": "string"
+          },
+          "subscriptionAdvantages": {
+            "$ref": "#/components/schemas/AssignedAdvantagesDto"
+          },
+          "subscriptionCode": {
+            "description": "Partner subscription code (business identifier)",
+            "example": "AMERICAN_EXPRESS_INDIA",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "subscriptionCode",
+          "plan"
+        ],
+        "type": "object"
+      },
+      "SubscriptionPlanDto": {
+        "description": "A subscription plan with its advantages and partner details",
+        "properties": {
+          "action": {
+            "description": "Action type: New, Renew, Rattrapage, or null",
+            "example": "New",
+            "type": "string"
+          },
+          "advantage": {
+            "$ref": "#/components/schemas/AssignedAdvantagesDto"
+          },
+          "expiryMonths": {
+            "description": "Validity duration in months",
+            "example": 12,
+            "format": "int32",
+            "type": "integer"
+          },
+          "maxAllPlusNights": {
+            "description": "Maximum ALL+ nights allowed",
+            "example": 30,
+            "format": "int32",
+            "type": "integer"
+          },
+          "plan": {
+            "description": "Plan tier name",
+            "example": "standard",
+            "type": "string"
+          },
+          "productCode": {
+            "description": "Product code",
+            "example": "3086167",
+            "type": "string"
+          },
+          "subscriptionCode": {
+            "description": "Subscription code identifying the partner programme",
+            "example": "AMERICAN_EXPRESS_AUSTRALIA",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SubscriptionPlanMatrixResponse": {
+        "description": "Response containing the list of active subscription plans",
+        "properties": {
+          "plans": {
+            "description": "List of active subscription plans",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionPlanDto"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "SubscriptionPlanUpdateRequest": {
+        "description": "Payload used to update a subscription plan configuration (mutable fields only)",
+        "properties": {
+          "active": {
+            "description": "Whether the plan is active",
+            "example": true,
+            "type": "boolean"
+          },
+          "subscriptionAdvantages": {
+            "$ref": "#/components/schemas/AssignedAdvantagesDto"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "walid.bencheikh@accor.com",
+      "name": "Accor Loyalty Squad CA"
+    },
+    "description": "Manage Accor loyalty subscription plans, published via the APIM Control\nPlane CI-v2.\n\nScope: Subscription Plan Matrix - GET, POST, PATCH on /plans.\nThis publication coexists with the legacy CI-v1 proxy\nLoyalty_Subscription_Plans_v1, exposed on /loyalty/v1/subscription.\nBoth target the same backend endpoints but under different gateway paths.\n\nThe X-Partner-Code header is injected automatically by the APIM gateway\nfrom the calling App custom attribute partnerCode.\n",
+    "title": "Loyalty Subscription Plans Matrix",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/plans": {
+      "get": {
+        "description": "Returns active subscription plans with their advantages\n(status nights, stay plus, reward points).\nFiltering behavior:\n- If X-Partner-Code is present (injected by Apigee), only plans linked to that partner are returned.\n- Inactive plans are never returned regardless of caller.\n",
+        "operationId": "getSubscriptionPlanMatrix",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionPlanMatrixResponse"
+                }
+              }
+            },
+            "description": "Matrix returned successfully"
+          },
+          "400": {
+            "description": "Bad Request — X-Partner-Code header missing"
+          },
+          "401": {
+            "description": "Unauthorized — missing or invalid token"
+          },
+          "403": {
+            "description": "Forbidden — insufficient role"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get active subscription plan matrix",
+        "tags": [
+          "Subscription Plan Matrix"
+        ]
+      },
+      "post": {
+        "description": "Creates a new subscription plan configuration for the calling partner.\nPartner is derived from X-Partner-Code (injected by Apigee).\nBusiness key is (subscriptionCode, plan, action).\n",
+        "operationId": "createPlan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubscriptionPlanCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionPlanDto"
+                }
+              }
+            },
+            "description": "Plan created"
+          },
+          "400": {
+            "description": "Bad Request — invalid payload"
+          },
+          "401": {
+            "description": "Unauthorized — missing or invalid token"
+          },
+          "403": {
+            "description": "Forbidden — insufficient role"
+          },
+          "412": {
+            "description": "Precondition Failed — business validation error"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create a subscription plan configuration",
+        "tags": [
+          "Subscription Plan Matrix"
+        ]
+      }
+    },
+    "/plans/{subscriptionCode}/{plan}": {
+      "patch": {
+        "description": "Partially updates an existing plan identified by (subscriptionCode, plan, action)\nfor the calling partner.\n\n- `action` query param: if omitted/blank => null, else given value.\n- `productCode` query param: optional, nullable.\nOnly non-null fields in the request body are applied (merge semantics).\n",
+        "operationId": "patchPlan",
+        "parameters": [
+          {
+            "description": "Partner subscription code",
+            "example": "AMERICAN_EXPRESS_INDIA",
+            "in": "path",
+            "name": "subscriptionCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Plan name",
+            "example": "Platinum",
+            "in": "path",
+            "name": "plan",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Action associated with the plan (nullable)",
+            "example": "New",
+            "in": "query",
+            "name": "action",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Product code associated with the subscription plan (nullable)",
+            "example": "3086167",
+            "in": "query",
+            "name": "productCode",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubscriptionPlanUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionPlanDto"
+                }
+              }
+            },
+            "description": "Plan updated"
+          },
+          "400": {
+            "description": "Bad Request — invalid patch payload"
+          },
+          "401": {
+            "description": "Unauthorized — missing or invalid token"
+          },
+          "403": {
+            "description": "Forbidden — insufficient role"
+          },
+          "412": {
+            "description": "Precondition Failed — business validation error"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Partially update a subscription plan configuration",
+        "tags": [
+          "Subscription Plan Matrix"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "API for managing partner subscription plans and advantages",
+      "name": "Subscription Plan Matrix"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+---
+title: "Overview"
+---
+
+## Meetings and Events BFF
+
+Back for front (BFF) of the Accor Meetings & Events website (events.accor.com).
+
+It aggregates the data used by the website (hotels, meeting rooms, RFP, user account…) behind a
+single GraphQL endpoint, plus a few REST endpoints used to manage the attachments of RFP requests
+through presigned S3 URLs.
+
+## Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/bff/meeting-and-events/v1/graphql` | GraphQL endpoint |
+| POST | `/bff/meeting-and-events/v1/rest/api/upload/presign` | Presigned upload URL for an attachment |
+| DELETE | `/bff/meeting-and-events/v1/rest/api/upload/presign/{fileId}` | Presigned delete URL for an attachment |
+| GET | `/bff/meeting-and-events/v1/rest/api/upload/presign/download/{fileId}` | Presigned download URL for an attachment |
+| GET | `/bff/meeting-and-events/v1/rest/geo/me` | Geolocation of the caller |
+
+## Consumers
+
+This API is dedicated to the Meetings & Events website (Nuxt frontend), server side and browser side.

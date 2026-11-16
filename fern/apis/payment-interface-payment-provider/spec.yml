@@ -1,0 +1,1851 @@
+openapi: "3.0.1"
+info:
+  title: "Payment interface (Payment Provider)"
+  version: "1.0.5"
+  description: Connect your Payment Terminals Platform to our Payment connector.
+  termsOfService: https://developer.accor.com/
+  contact:
+    email: TechnicalTeam.PAYMENTSYSTEMS@accor.com
+  license:
+    name: Accor APIs
+    url: https://developer.accor.com/
+servers:
+- url: "https://accor-group-nonprod-dev.apigee.net"
+security:
+  - ApiKeyAuth: []
+tags:
+  - name: Pre-authorization
+    description: Pre-authorization (PA)
+  - name: Payment
+    description: Payment, Refund and Capture
+  - name: Completion/Capture
+    description: Initiate a Completion/Capture.
+  - name: Refund
+    description: Refund a Payment.    
+  - name: Cancel
+    description: Cancel a Preauthorization.    
+  - name: Get Total Amount
+    description: Recover the total amount
+  - name: Get Token
+    description: Wake up the payment terminal, after inserting the card, generate a token.
+paths:
+  /payment/v1/interface/terminalprovider/preauthorization :
+    post:
+      tags:
+        - Pre-authorization
+      summary: "Both CP / CNP"
+      description: This WS allows you to initiate a Pre-Authorization (PA) transaction. CP, Card Present with POIID = CAP / CNP, Card Not Present with POIID = AUTO.
+      requestBody:
+        description: Initiate Pre-Authorization body request - NEXO PROTOCOL
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: 
+                SaleToPOIRequest: 
+                  type: object
+                  properties: 
+                    MessageHeader: 
+                      type: object
+                      properties: 
+                        MessageCategory: 
+                          type: string
+                          example: Payment
+                        MessageClass: 
+                          type: string
+                          example: Service
+                        MessageType: 
+                          type: string
+                          example: Request
+                        POIID: 
+                          type: string
+                          example: CAP
+                        SaleID: 
+                          type: string
+                          example: L-5CG0350Q7Y
+                        ServiceID: 
+                          type: string
+                          example: H5016TE21043026105A
+                    PaymentRequest: 
+                      type: object
+                      properties: 
+                        PaymentData: 
+                          type: object
+                          properties: 
+                            PaymentType: 
+                              type: string
+                              example: FirstReservation
+                            PaymentInstrumentData: 
+                              type: object
+                              properties: 
+                                PaymentInstrumentType: 
+                                  type: string
+                                  example: Token
+                                CardData: 
+                                  type: object
+                                  properties: 
+                                    EntryMode: 
+                                      type: string
+                                      example: File
+                                    SensitiveCardData: 
+                                      type: object
+                                      properties: 
+                                        ExpiryDate: 
+                                          type: string
+                                          example: 1222
+                                        PAN: 
+                                          type: string
+                                          example: 8766778345690119
+                        PaymentTransaction: 
+                          type: object
+                          properties: 
+                            AmountsReq: 
+                              type: object
+                              properties: 
+                                Currency: 
+                                  type: string
+                                  example: EUR
+                                RequestedAmount: 
+                                  type: string
+                                  example: 120.00
+                        SaleData: 
+                          type: object
+                          properties: 
+                            OperatorID: 
+                              type: string
+                              example: TEST
+                            SaleTransactionID: 
+                              type: object
+                              properties: 
+                                TimeStamp: 
+                                  type: string
+                                  format: date-time
+                                  example: "2021-04-30T05:20:09+02:00"
+                                TransactionID: 
+                                  type: string
+                                  example: ""
+                            
+        required: true
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InitPreAuthResponse"
+              example:
+                responseCode: "0"
+                responseMessage: "OPERATION_OK"
+                responseIdentifier: "H5016FO21040930157A"
+                responseObject:
+                  responseCode: "0"
+                  responseMessage: "OPERATION_OK"
+                  currency: "EUR"
+                  transactionId: "84556827728"
+                  token: "8766778345690119"
+                  expirationDate: "2212"
+                  amount: "100.00"
+                  cardType: "5"
+                  clientTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          KUNDENBELEG           \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  merchantTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          HÄNDLERBELEG          \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  approvalCode: "077624"
+                nextPollingTime: "null"
+        "400":
+          description: The sent parameters was not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INVALIDREQUEST
+                  message: Invalid Request
+                  details: >-
+                    Error while retrieving request parameters. Please check your
+                    parameters and if they respect restrictions
+        "401":
+          description: You are not allowed to access the service exposed by this gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotAuthorizedException
+                  message: Authentication Error
+                  details: >-
+                    You are not allowed to access the service exposed by this
+                    gateway
+        "403":
+          description: Access deny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Forbidden
+                  details: Access deny
+        "404":
+          description: The specified resource was not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotFoundException
+                  message: Not found
+                  details: The requested ressource is not found
+        "500":
+          description: Unable to process data. Please contact API Management team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INTERNALEXCEPTION
+                  message: Gateway Internal Error. Please Contact the administrator
+                  details: Unable to process data. Please contact API Management team
+        "504":
+          description: The backend server response timeout exceeded API Gateway timeout.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: GATEWAYEXCEPTION
+                  message: Gateway Connection Timeout
+                  details: >-
+                    The backend server response timeout exceeded API Gateway
+                    timeout.
+      deprecated: false
+  /payment/v1/interface/terminalprovider/payment:
+    post:
+      tags:
+        - Payment
+      summary: "Both CP / CNP"
+      description: This WS is used to initiate a payment (debit), a credit (refund - unrelated to the original transaction; negative amount), a pre-authorization completion (capture). CP, Card Present with POIID = CAP / CNP, Card Not Present with POIID = AUTO.
+      requestBody:
+        description: "Payment - NEXO PROTOCOL"
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                SaleToPOIRequest: 
+                  type: object
+                  properties: 
+                    MessageHeader: 
+                      type: object
+                      properties: 
+                        MessageCategory: 
+                          type: string
+                          example: Payment
+                        MessageClass: 
+                          type: string
+                          example: Service
+                        MessageType: 
+                          type: string
+                          example: Request
+                        POIID: 
+                          type: string
+                          example: CAP
+                        SaleID: 
+                          type: string
+                          example: L-5CG0350Q7Y
+                        ServiceID: 
+                          type: string
+                          example: R0027TE21043035380P
+                    PaymentRequest: 
+                      type: object
+                      properties: 
+                        PaymentData: 
+                          type: object
+                          properties: 
+                            PaymentType: 
+                              type: string
+                              example: Normal
+                            PaymentInstrumentData: 
+                              type: object
+                              properties: 
+                                PaymentInstrumentType: 
+                                  type: string
+                                  example: Token
+                                CardData: 
+                                  type: object
+                                  properties: 
+                                    EntryMode: 
+                                      type: string
+                                      example: File
+                                    SensitiveCardData: 
+                                      type: object
+                                      properties: 
+                                        ExpiryDate: 
+                                          type: string
+                                          example: 1222
+                                        PAN: 
+                                          type: string
+                                          example: 8766778345690119
+                        PaymentTransaction: 
+                          type: object
+                          properties: 
+                            AmountsReq: 
+                              type: object
+                              properties: 
+                                Currency: 
+                                  type: string
+                                  example: EUR
+                                RequestedAmount: 
+                                  type: string
+                                  example: 50.50
+                        SaleData: 
+                          type: object
+                          properties: 
+                            OperatorID: 
+                              type: string
+                              example: TEST
+                            SaleTransactionID: 
+                              type: object
+                              properties: 
+                                TimeStamp: 
+                                  type: string
+                                  format: date-time
+                                  example: 2021-04-30T05:48:12+02:00
+                                TransactionID: 
+                                  type: string
+                                  example: 
+
+        required: true
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResponse"
+              example:
+                responseCode: "0"
+                responseMessage: "OPERATION_OK"
+                responseIdentifier: "H5016FO21040930157A"
+                responseObject:
+                  responseCode: "0"
+                  responseMessage: "OPERATION_OK"
+                  currency: "EUR"
+                  transactionId: "84556827728"
+                  token: "8766778345690119"
+                  expirationDate: "2212"
+                  amount: "100.00"
+                  cardType: "5"
+                  clientTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          KUNDENBELEG           \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  merchantTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          HÄNDLERBELEG          \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  approvalCode: "077624"
+                nextPollingTime: "null"
+        "400":
+          description: The sent parameters was not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INVALIDREQUEST
+                  message: Invalid Request
+                  details: >-
+                    Error while retrieving request parameters. Please check your
+                    parameters and if they respect restrictions
+        "401":
+          description: You are not allowed to access the service exposed by this gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotAuthorizedException
+                  message: Authentication Error
+                  details: >-
+                    You are not allowed to access the service exposed by this
+                    gateway
+        "403":
+          description: Access deny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Forbidden
+                  details: Access deny
+        "404":
+          description: The specified resource was not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotFoundException
+                  message: Not found
+                  details: The requested ressource is not found
+        "500":
+          description: Unable to process data. Please contact API Management team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INTERNALEXCEPTION
+                  message: Gateway Internal Error. Please Contact the administrator
+                  details: Unable to process data. Please contact API Management team
+        "504":
+          description: The backend server response timeout exceeded API Gateway timeout.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: GATEWAYEXCEPTION
+                  message: Gateway Connection Timeout
+                  details: >-
+                    The backend server response timeout exceeded API Gateway
+                    timeout.
+      deprecated: false
+  /payment/v1/interface/terminalprovider/completion:
+    post:
+      tags:
+        - Completion/Capture
+      summary: "Only for Card Not Present"
+      description: This service can be used by the POS Partner (Merchant) to initiate a Completion/Capture via a Payment Terminal.
+      requestBody:
+        description: "Completion/Capture - NEXO PROTOCOL"
+        content:
+          application/json:
+            schema:
+              type: object
+        required: true
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResponse"
+              example:
+                responseCode: "0"
+                responseMessage: "OPERATION_OK"
+                responseIdentifier: "H5016FO21040930157A"
+                responseObject:
+                  responseCode: "0"
+                  responseMessage: "OPERATION_OK"
+                  currency: "EUR"
+                  transactionId: "84556827728"
+                  token: "8766778345690119"
+                  expirationDate: "2212"
+                  amount: "100.00"
+                  cardType: "5"
+                  clientTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          KUNDENBELEG           \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  merchantTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          HÄNDLERBELEG          \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  approvalCode: "077624"
+                nextPollingTime: "null"
+        "400":
+          description: The sent parameters was not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INVALIDREQUEST
+                  message: Invalid Request
+                  details: >-
+                    Error while retrieving request parameters. Please check your
+                    parameters and if they respect restrictions
+        "401":
+          description: You are not allowed to access the service exposed by this gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotAuthorizedException
+                  message: Authentication Error
+                  details: >-
+                    You are not allowed to access the service exposed by this
+                    gateway
+        "403":
+          description: Access deny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Forbidden
+                  details: Access deny
+        "404":
+          description: The specified resource was not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotFoundException
+                  message: Not found
+                  details: The requested ressource is not found
+        "500":
+          description: Unable to process data. Please contact API Management team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INTERNALEXCEPTION
+                  message: Gateway Internal Error. Please Contact the administrator
+                  details: Unable to process data. Please contact API Management team
+        "504":
+          description: The backend server response timeout exceeded API Gateway timeout.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: GATEWAYEXCEPTION
+                  message: Gateway Connection Timeout
+                  details: >-
+                    The backend server response timeout exceeded API Gateway
+                    timeout.
+      deprecated: false
+  /payment/v1/interface/terminalprovider/refund:
+    post:
+      tags:
+        - Refund
+      summary: "Both CP / CNP"
+      description: This service can be used by the POS Partner (Merchant) to Refund a Payment via a Payment Terminal.
+      requestBody:
+        description: "Refund - NEXO PROTOCOL"
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                SaleToPOIRequest: 
+                  type: object
+                  properties: 
+                    MessageHeader: 
+                      type: object
+                      properties: 
+                        MessageCategory: 
+                          type: string
+                          example: Payment
+                        MessageClass: 
+                          type: string
+                          example: Service
+                        MessageType: 
+                          type: string
+                          example: Request
+                        POIID: 
+                          type: string
+                          example: CAP
+                        SaleID: 
+                          type: string
+                          example: L-5CG0350Q7Y
+                        ServiceID: 
+                          type: string
+                          example: R0027TE21043089802C
+                    PaymentRequest: 
+                      type: object
+                      properties: 
+                        PaymentData: 
+                          type: object
+                          properties: 
+                            PaymentType: 
+                              type: string
+                              example: Refund
+                            PaymentInstrumentData: 
+                              type: object
+                              properties: 
+                                PaymentInstrumentType: 
+                                  type: string
+                                  example: Token
+                                CardData: 
+                                  type: object
+                                  properties: 
+                                    EntryMode: 
+                                      type: string
+                                      example: File
+                                    SensitiveCardData: 
+                                      type: object
+                                      properties: 
+                                        ExpiryDate: 
+                                          type: string
+                                          example: 1222
+                                        PAN: 
+                                          type: string
+                                          example: 8766778345690119
+                        PaymentTransaction: 
+                          type: object
+                          properties: 
+                            AmountsReq: 
+                              type: object
+                              properties: 
+                                Currency: 
+                                  type: string
+                                  example: EUR
+                                RequestedAmount: 
+                                  type: string
+                                  example: 50.50
+                        SaleData: 
+                          type: object
+                          properties: 
+                            OperatorID: 
+                              type: string
+                              example: TEST
+                            SaleTransactionID: 
+                              type: object
+                              properties: 
+                                TimeStamp: 
+                                  type: string
+                                  format: date-time
+                                  example: 2021-04-30T05:52:42+02:00
+                                TransactionID: 
+                                  type: string
+                                  example: 
+
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResponse"
+              example:
+                responseCode: "0"
+                responseMessage: "OPERATION_OK"
+                responseIdentifier: "H5016FO21040930157A"
+                responseObject:
+                  responseCode: "0"
+                  responseMessage: "OPERATION_OK"
+                  currency: "EUR"
+                  transactionId: "84556827728"
+                  token: "8766778345690119"
+                  expirationDate: "2212"
+                  amount: "100.00"
+                  cardType: "5"
+                  clientTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          KUNDENBELEG           \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  merchantTicket: "  Hotel Recette 9732_AMOA TEST  \\r\\n        rue des bouleaux        \\r\\n           Evry 91111           \\r\\n            GERMANY             \\r\\n--------------------------------\\r\\n\\r\\n21.01.21                   17:39\\r\\n          HÄNDLERBELEG          \\r\\n--------------------------------\\r\\nTERMINAL: 54040652              \\r\\nHÄNDLER: 147777778              \\r\\nPAN: XXXXXXXXXXXX0119           \\r\\nKARTENTYP: Visa                 \\r\\nRESERVIERUNG                    \\r\\nMANUELLER EINTRAG               \\r\\nVORAUSSICHT. BETRAG:   80,00 EUR\\r\\nREFERENZ: 804                   \\r\\nRESERVIERUNGS ID: 770238438010  \\r\\nABLAUFDATUM RESERV.: 04.02.21   \\r\\nGENEHMIGUNGS-NR.: 077624        \\r\\n              (00)              \\r\\n     AUTORISIERUNG ERFOLGT      \\r\\n KEINE KARTENINH. VERIFIZIERUNG \\r\\nBITTE FÜR IHRE UNTERLAG. AUFBEW."
+                  approvalCode: "077624"
+                nextPollingTime: "null"
+        "400":
+          description: The sent parameters was not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INVALIDREQUEST
+                  message: Invalid Request
+                  details: >-
+                    Error while retrieving request parameters. Please check your
+                    parameters and if they respect restrictions
+        "401":
+          description: You are not allowed to access the service exposed by this gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotAuthorizedException
+                  message: Authentication Error
+                  details: >-
+                    You are not allowed to access the service exposed by this
+                    gateway
+        "403":
+          description: Access deny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Forbidden
+                  details: Access deny
+        "404":
+          description: The specified resource was not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotFoundException
+                  message: Not found
+                  details: The requested ressource is not found
+        "500":
+          description: Unable to process data. Please contact API Management team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INTERNALEXCEPTION
+                  message: Gateway Internal Error. Please Contact the administrator
+                  details: Unable to process data. Please contact API Management team
+        "504":
+          description: The backend server response timeout exceeded API Gateway timeout.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: GATEWAYEXCEPTION
+                  message: Gateway Connection Timeout
+                  details: >-
+                    The backend server response timeout exceeded API Gateway
+                    timeout.
+      deprecated: false            
+  /payment/v1/interface/terminalprovider/tokenize:
+    post:
+      tags:
+        - Get Token
+      summary: Only for Card Present
+      description: This WS allows a token to be issued when a customer enters a card number in the POS (TPE). Use case impossible in customer not present mode (APS).
+      requestBody:
+        description: Initiate Pre-Authorization body request - NEXO PROTOCOL
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                SaleToPOIRequest: 
+                  type: object
+                  properties: 
+                    MessageHeader: 
+                      type: object
+                      properties: 
+                        MessageCategory: 
+                          type: string
+                          example: Payment
+                        MessageClass: 
+                          type: string
+                          example: Service
+                        MessageType: 
+                          type: string
+                          example: Request
+                        POIID: 
+                          type: string
+                          example: AUTO
+                        SaleID: 
+                          type: string
+                          example: L-5CG0350Q7Y
+                        ServiceID: 
+                          type: string
+                          example: H9732FO21042976089TK
+                    PaymentRequest: 
+                      type: object
+                      properties: 
+                        PaymentData: 
+                          type: object
+                          properties: 
+                            PaymentType: 
+                              type: string
+                              example: TokenOnly
+                        PaymentTransaction: 
+                          type: object
+                          properties: 
+                            AmountsReq: 
+                              type: object
+                              properties: 
+                                Currency: 
+                                  type: string
+                                  example: EUR
+                        SaleData: 
+                          type: object
+                          properties: 
+                            OperatorID: 
+                              type: string
+                              example: TEST
+                            SaleTransactionID: 
+                              type: object
+                              properties: 
+                                TimeStamp: 
+                                  type: string
+                                  format: date-time
+                                  example: 2021-04-29T12:04:39+02:00
+                                TransactionID: 
+                                  type: string
+                                  example: 
+                            TokenRequestedType: 
+                              type: string
+                              example: Customer
+
+        required: true
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetTokenResponse"
+              example:
+                responseCode: "0"
+                responseMessage: "OPERATION_OK"
+                responseIdentifier: "null"
+                nextPollingTime: "null"
+                responseObject:
+                  responseCode: "0"
+                  responseMessage: "OPERATION_OK"
+                  transactionId: "84556827728"
+                  token: "8766778345690119"
+                  expirationDate: "2212"
+                  cardType: "5"
+                  approvalCode: "077624"
+        "400":
+          description: The sent parameters was not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INVALIDREQUEST
+                  message: Invalid Request
+                  details: >-
+                    Error while retrieving request parameters. Please check your
+                    parameters and if they respect restrictions
+        "401":
+          description: You are not allowed to access the service exposed by this gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotAuthorizedException
+                  message: Authentication Error
+                  details: >-
+                    You are not allowed to access the service exposed by this
+                    gateway
+        "403":
+          description: Access deny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Forbidden
+                  details: Access deny
+        "404":
+          description: The specified resource was not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotFoundException
+                  message: Not found
+                  details: The requested ressource is not found
+        "500":
+          description: Unable to process data. Please contact API Management team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INTERNALEXCEPTION
+                  message: Gateway Internal Error. Please Contact the administrator
+                  details: Unable to process data. Please contact API Management team
+        "504":
+          description: The backend server response timeout exceeded API Gateway timeout.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: GATEWAYEXCEPTION
+                  message: Gateway Connection Timeout
+                  details: >-
+                    The backend server response timeout exceeded API Gateway
+                    timeout.
+      deprecated: false
+  /payment/v1/interface/terminalprovider/cancel:
+    post:
+      tags:
+        - Cancel
+      summary: "Only for Card Not Present"
+      description: This WS allows to cancel a payment transaction or to release a pre-authorization (release).
+      requestBody:
+        description: Completion / Capture request body - NEXO PROTOCOL
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                SaleToPOIRequest: 
+                  type: object
+                  properties: 
+                    MessageHeader: 
+                      type: object
+                      properties: 
+                        MessageCategory: 
+                          type: string
+                          example: Reversal
+                        MessageClass: 
+                          type: string
+                          example: Service
+                        MessageType: 
+                          type: string
+                          example: Request
+                        POIID: 
+                          type: string
+                          example: CAP
+                        SaleID: 
+                          type: string
+                          example: L-5CG0350Q7Y
+                        ServiceID: 
+                          type: string
+                          example: H9732TE21043078761PAR
+                    ReversalRequest: 
+                      type: object
+                      properties: 
+                        SaleData: 
+                          type: object
+                          properties: 
+                            OperatorID: 
+                              type: string
+                              example: TEST
+                            SaleReferenceID: 
+                              type: string
+                              example: 770245101774
+                        ReversalReason: 
+                          type: string
+                          example: CustCancel
+                        CustomerOrder: 
+                          type: object
+                          properties: 
+                            CustomerOrderID: 
+                              type: string
+                              example: 
+                            StartDate: 
+                              type: string
+                              format: date-time
+                              example: 2021-04-30T06:00:10+02:00
+                            ForecastedAmount: 
+                              type: string
+                              example: 120.00
+                            OpenOrderState: 
+                              type: string
+                              example: True
+                            Currency: 
+                              type: string
+                              example: EUR
+                            AdditionalInformation: 
+                              type: string
+                              example: 
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CancelResponse"
+        "400":
+          description: The sent parameters was not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INVALIDREQUEST
+                  message: Invalid Request
+                  details: >-
+                    Error while retrieving request parameters. Please check your
+                    parameters and if they respect restrictions
+        "401":
+          description: You are not allowed to access the service exposed by this gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotAuthorizedException
+                  message: Authentication Error
+                  details: >-
+                    You are not allowed to access the service exposed by this
+                    gateway
+        "403":
+          description: Access deny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Forbidden
+                  details: Access deny
+        "404":
+          description: The specified resource was not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotFoundException
+                  message: Not found
+                  details: The requested ressource is not found
+        "500":
+          description: Unable to process data. Please contact API Management team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INTERNALEXCEPTION
+                  message: Gateway Internal Error. Please Contact the administrator
+                  details: Unable to process data. Please contact API Management team
+        "504":
+          description: The backend server response timeout exceeded API Gateway timeout.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: GATEWAYEXCEPTION
+                  message: Gateway Connection Timeout
+                  details: >-
+                    The backend server response timeout exceeded API Gateway
+                    timeout.
+      deprecated: false
+  /payment/v1/interface/terminalprovider/reconciliation:
+    post:
+      tags:
+        - Get Total Amount
+      summary: Only for Card Not Present
+      description: This WS allows to recover the total amount of all transactions that have not been remotely collected for a given scheme (card type) and currency. Telecollection > transaction sending file once a day (closing by TPE by changing pax in the hotel) bank remittance screen... Scope concerned to date > France.
+      requestBody:
+        description: Get Total Amount request body - NEXO PROTOCOL
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                SaleToPOIRequest: 
+                  type: object
+                  properties: 
+                    MessageHeader: 
+                      type: object
+                      properties: 
+                        MessageCategory: 
+                          type: string
+                          example: Reconciliation
+                        MessageClass: 
+                          type: string
+                          example: Service
+                        MessageType: 
+                          type: string
+                          example: Request
+                        POIID: 
+                          type: string
+                          example: CAP
+                        SaleID: 
+                          type: string
+                          example: L-5CG0350Q7Y
+                        ServiceID: 
+                          type: string
+                          example: H5016FO21043074743REC
+                    ReconciliationRequest: 
+                      type: object
+                      properties: 
+                        Reconciliationtype: 
+                          type: string
+                          example: SaleReconciliation
+      responses:
+        "200":
+          description: "200 response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetTotalAmountResponse"
+              example:
+                responseCode: "0"
+                responseMessage: "OPERATION_OK"
+                responseIdentifier: "H5016FO21040930157A"
+                nextPollingTime: "null"
+                responseObject:
+                  responseCode: "0"
+                  responseMessage: "OPERATION_OK"
+                  currency: "EUR"
+                  cardType: "VI"
+                  totalAmount: "0.00"
+        "400":
+          description: The sent parameters was not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INVALIDREQUEST
+                  message: Invalid Request
+                  details: >-
+                    Error while retrieving request parameters. Please check your
+                    parameters and if they respect restrictions
+        "401":
+          description: You are not allowed to access the service exposed by this gateway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotAuthorizedException
+                  message: Authentication Error
+                  details: >-
+                    You are not allowed to access the service exposed by this
+                    gateway
+        "403":
+          description: Access deny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: FORBIDDEN
+                  message: Forbidden
+                  details: Access deny
+        "404":
+          description: The specified resource was not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: NotFoundException
+                  message: Not found
+                  details: The requested ressource is not found
+        "500":
+          description: Unable to process data. Please contact API Management team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: INTERNALEXCEPTION
+                  message: Gateway Internal Error. Please Contact the administrator
+                  details: Unable to process data. Please contact API Management team
+        "504":
+          description: The backend server response timeout exceeded API Gateway timeout.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error:
+                  code: GATEWAYEXCEPTION
+                  message: Gateway Connection Timeout
+                  details: >-
+                    The backend server response timeout exceeded API Gateway
+                    timeout.
+      deprecated: false
+components:
+  schemas:
+    PaymentRequest:
+      title: "PaymentRequest"
+      required:
+        - "Amount"
+        - "Currency"
+        - "Device"
+        - "MerchantCode"
+        - "PartnerCode"
+        - "PosCode"
+        - "ServerName"
+        - "WorkStationName"
+      type: "object"
+      properties:
+        ServerName:
+          type: "string"
+          description: "POS partner server name"
+        WorkStationName:
+          type: "string"
+          description: "Name of the calling machine"
+        MerchantCode:
+          type: "string"
+          description: "The hotel / restaurant code"
+        PartnerCode:
+          type: "string"
+          description: "The partner code"
+        PosCode:
+          type: "string"
+          description: "The POS code (H: Hootel, R: Restaurant, S: Spa)"
+        Token:
+          type: "string"
+          description:
+            "Token de la carte, Permet d’identifier si le client est dans\
+            \ l’hôtel ou non."
+        ExpirationDate:
+          type: "string"
+          description: "Card expiration date"
+        Amount:
+          type: "string"
+          description: "The amount"
+        Currency:
+          type: "string"
+          description: "Currency of the transaction"
+        Device:
+          type: "integer"
+          enum: [0, 1, 2, 5, 6, 7]
+          description: "Type of device"
+        TransactionId:
+          type: "string"
+          description: "Transaction ID of the request"
+        CVV:
+          maximum: 4
+          minimum: 3
+          type: "string"
+          description: "Card security code (CVV)"
+        Email:
+          type: "string"
+          description: "Client's email address"
+        CellPhone:
+          type: "string"
+          description: "Client's phone number"
+    PaymentResponse:
+      title: "PaymentRequest"
+      required:
+        - "responseCode"
+        - "responseIdentifier"
+        - "responseMessage"
+        - "responseObject"
+      type: "object"
+      properties:
+        responseCode:
+          type: "string"
+          description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+        responseMessage:
+          type: "string"
+          description: "Wording of the message linked to the returned code"
+        responseIdentifier:
+          type: "string"
+          description: "APSCID, the identifier of the transaction created by APSC"
+        nextPollingTime:
+          type: "string"
+          description: "The time to pass before the next poll-request to get the status of the transaction."
+        responseObject:
+          required:
+            - "amount"
+            - "approvalCode"
+            - "cardType"
+            - "currency"
+            - "responseCode"
+            - "responseMessage"
+            - "token"
+            - "transactionId"
+          type: "object"
+          properties:
+            responseCode:
+              type: "string"
+              description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+            responseMessage:
+              type: "string"
+              description: "Wording of the message linked to the returned code"
+            currency:
+              type: "string"
+              description: "Currency of the transaction"
+            cardType:
+              type: "string"
+              description: "Type of card"
+            clientTicket:
+              type: "string"
+              description: "Data from the customer's ticket if the payment is ok."
+            merchantTicket:
+              type: "string"
+              description: "Data from the acquirer's ticket if the payment is ok."
+            approvalCode:
+              type: "string"
+              description: "Code sent by the acquirer to approve the transaction."
+            token:
+              type: "string"
+              description: "The Token associated with the PAN"
+            expirationDate:
+              type: "string"
+              description: "Expiration date of the card"
+            amount:
+              type: "string"
+              description: "Customer's email address."
+            transactionId:
+              type: "string"
+              description: "ID number of the trx - If PP then a new Id (generated by the acquirer) - If Capture same code as input"
+    InitPreAuthRequest:
+      title: "InitPreAuthRequest"
+      required:
+        - "Amount"
+        - "Currency"
+        - "Device"
+        - "MerchantCode"
+        - "PartnerCode"
+        - "PosCode"
+        - "ServerName"
+        - "WorkStationName"
+        - "TransactionId"
+      type: "object"
+      properties:
+        ServerName:
+          type: "string"
+          description: "POS partner server name"
+        WorkStationName:
+          type: "string"
+          description: "Name of the calling machine"
+        MerchantCode:
+          type: "string"
+          description: "The hotel / restaurant code"
+        PartnerCode:
+          type: "string"
+          description: "The partner code"
+        PosCode:
+          type: "string"
+          description: "The POS code (H: Hootel, R: Restaurant, S: Spa)"
+        Token:
+          type: "string"
+          description: "Token of the card, allows to identify if the customer is in the hotel or not."
+        ExpirationDate:
+          type: "string"
+          description: "Card expiration date"
+        Amount:
+          type: "string"
+          description: "The amount"
+        Currency:
+          type: "string"
+          description: "Currency of the transaction"
+        Device:
+          type: "integer"
+          enum: [0, 1, 2, 5, 6, 7]
+          description: "Type of device"
+        TransactionId:
+          type: "string"
+          description: "Transaction ID of the request"
+        CVV:
+          maximum: 4
+          minimum: 3
+          type: "string"
+          description: "Card security code (CVV)"
+        Email:
+          type: "string"
+          description: "Client's email address"
+        CellPhone:
+          type: "string"
+          description: "Client's phone number"
+    InitPreAuthResponse:
+      title: "PaymentResponse"
+      required:
+        - "responseCode"
+        - "responseIdentifier"
+        - "responseMessage"
+        - "responseObject"
+      type: "object"
+      properties:
+        responseCode:
+          type: "string"
+          description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+        responseMessage:
+          type: "string"
+          description: "Wording of the message linked to the returned code"
+        responseIdentifier:
+          type: "string"
+          description: "APSCID, the identifier of the transaction created by APSC"
+        nextPollingTime:
+          type: "string"
+          description: "The time to pass before the next poll-request to get the status of the transaction."
+        responseObject:
+          required:
+            - "amount"
+            - "approvalCode"
+            - "cardType"
+            - "currency"
+            - "responseCode"
+            - "responseMessage"
+            - "token"
+            - "transactionId"
+          type: "object"
+          properties:
+            responseCode:
+              type: "string"
+              description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+            responseMessage:
+              type: "string"
+              description: "Wording of the message linked to the returned code"
+            currency:
+              type: "string"
+              description: "Currency of the transaction"
+            cardType:
+              type: "string"
+              description: "Type of card"
+            clientTicket:
+              type: "string"
+              description: "Data from the customer's ticket if the payment is ok."
+            merchantTicket:
+              type: "string"
+              description: "Data from the acquirer's ticket if the payment is ok."
+            approvalCode:
+              type: "string"
+              description: "Code sent by the acquirer to approve the transaction."
+            token:
+              type: "string"
+              description: "The Token associated with the PAN"
+            expirationDate:
+              type: "string"
+              description: "Expiration date of the card"
+            amount:
+              type: "string"
+              description: "Customer's email address."
+            transactionId:
+              type: "string"
+              description: "ID number of the trx - If PP then a new Id (generated by the acquirer) - If Capture same code as input"
+    GetTotalAmountRequest:
+      title: "GetTotalAmountRequest"
+      required:
+        - "ServerName"
+        - "WorkStationName"
+        - "CardType"
+        - "Currency"
+        - "MerchantCode"
+        - "PartnerCode"
+        - "PosCode"
+      type: "object"
+      properties:
+        ServerName:
+          type: "string"
+          description: "POS partner server name"
+        WorkStationName:
+          type: "string"
+          description: "Name of the calling machine"
+        MerchantCode:
+          type: "string"
+          description: "The hotel / restaurant code"
+        PartnerCode:
+          type: "string"
+          description: "The partner code"
+        PosCode:
+          type: "string"
+          description: "The POS code (H: Hootel, R: Restaurant, S: Spa)"
+        Amount:
+          type: "string"
+          description: "The amount"
+        Currency:
+          type: "string"
+          description: "Currency of the transaction"
+    GetTotalAmountResponse:
+      title: "GetTotalAmountResponse"
+      required:
+        - "responseCode"
+        - "responseIdentifier"
+        - "responseMessage"
+        - "responseObject"
+      type: "object"
+      properties:
+        responseCode:
+          type: "string"
+          description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+        responseMessage:
+          type: "string"
+          description: "Wording of the message linked to the returned code"
+        responseIdentifier:
+          type: "string"
+          description: "APSCID, the identifier of the transaction created by APSC"
+        nextPollingTime:
+          type: "string"
+          description: "The time to pass before the next poll-request to get the status of the transaction."
+        responseObject:
+          required:
+            - "cardType"
+            - "currency"
+            - "responseCode"
+            - "responseMessage"
+            - "totalAmount"
+          type: "object"
+          properties:
+            responseCode:
+              type: "string"
+              description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+            responseMessage:
+              type: "string"
+              description: "Wording of the message linked to the returned code"
+            cardType:
+              type: "string"
+              description: "Scheme (credit card type)"
+            totalAmount:
+              type: "string"
+              description: "Total amount of the transaction"
+            currency:
+              type: "string"
+              description: "Currency code"
+    CancelRequest:
+      title: "CancelRequest"
+      required:
+        - "Amount"
+        - "Currency"
+        - "Device"
+        - "MerchantCode"
+        - "PartnerCode"
+        - "PosCode"
+        - "ServerName"
+        - "WorkStationName"
+        - "TransactionId"
+      type: "object"
+      properties:
+        ServerName:
+          type: "string"
+          description: "Nom du serveur Fols"
+        WorkStationName:
+          type: "string"
+          description: "Nom de la machine qui appelle"
+        MerchantCode:
+          type: "string"
+          description: "The hotel / restaurant code"
+        PartnerCode:
+          type: "string"
+          description: "The partner code"
+        PosCode:
+          type: "string"
+          description: "The POS code (H: Hootel, R: Restaurant, S: Spa)"
+        Token:
+          type: "string"
+          description:
+            "Token de la carte, Permet d’identifier si le client est dans\
+            \ l’hôtel ou non."
+        ExpirationDate:
+          type: "string"
+          description: "Date d’expiration de la carte"
+        Amount:
+          type: "string"
+          description: "Date d’expiration de la carte"
+        Currency:
+          type: "string"
+          description: "Devise de la transaction"
+        Device:
+          type: "integer"
+          enum: [0, 5, 6, 7]
+          description: "Type de Device"
+        TransactionId:
+          type: "string"
+          description: "Identifiant de transaction de la requête."
+        CVV:
+          maximum: 4
+          minimum: 3
+          type: "string"
+          description: "Code de sécurité de la carte (CVV)"
+        Email:
+          type: "string"
+          description: "Adresse email du client "
+        CellPhone:
+          type: "string"
+          description: "Téléphone du client"
+    CancelResponse:
+      title: "CancelRequest"
+      required:
+        - "responseCode"
+        - "responseIdentifier"
+        - "responseMessage"
+        - "responseObject"
+      type: "object"
+      properties:
+        responseCode:
+          type: "string"
+          description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+        responseMessage:
+          type: "string"
+          description: "Wording of the message linked to the returned code"
+        responseIdentifier:
+          type: "string"
+          description: "APSCID, the identifier of the transaction created by APSC"
+        nextPollingTime:
+          type: "string"
+          description: "The time to pass before the next poll-request to get the status of the transaction."
+        responseObject:
+          required:
+            - "responseCode"
+            - "responseMessage"
+            - "transactionId"
+          type: "object"
+          properties:
+            responseCode:
+              type: "string"
+              description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+            responseMessage:
+              type: "string"
+              description: "Wording of the message linked to the returned code"
+            clientTicket:
+              type: "string"
+              description: "Data from the customer's ticket if the payment is ok."
+            merchantTicket:
+              type: "string"
+              description: "Data from the acquirer's ticket if the payment is ok."
+            token:
+              type: "string"
+              description: "The Token associated with the PAN"
+            expirationDate:
+              type: "string"
+              description: "Expiration date of the card"
+            transactionId:
+              type: "string"
+              description:
+                "ID number of the trx - If PP then a new Id (generated by the acquirer) - If Capture same code as input"
+    GetTokenRequest:
+      title: "GetTokenRequest"
+      required:
+        - "ServerName"
+        - "WorkStationName"
+        - "MerchantCode"
+        - "PartnerCode"
+        - "PosCode"
+      type: "object"
+      properties:
+        ServerName:
+          type: "string"
+          description: "POS partner server name"
+        WorkStationName:
+          type: "string"
+          description: "Name of the calling machine"
+        MerchantCode:
+          type: "string"
+          description: "The hotel / restaurant code"
+        PartnerCode:
+          type: "string"
+          description: "The partner code"
+        PosCode:
+          type: "string"
+          description: "The POS code (H: Hootel, R: Restaurant, S: Spa)"
+    GetTokenResponse:
+      title: "GetTokenResponse"
+      required:
+        - "nextPollingTime"
+        - "responseCode"
+        - "responseIdentifier"
+        - "responseMessage"
+      type: "object"
+      properties:
+        responseCode:
+          type: "string"
+          description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+        responseMessage:
+          type: "string"
+          description: "Wording of the message linked to the returned code"
+        responseIdentifier:
+          type: "string"
+          description: "APSCID, the identifier of the transaction created by APSC"
+        nextPollingTime:
+          type: "string"
+          description: "The time to pass before the next poll-request to get the status of the transaction."
+        responseObject:
+          required:
+            - "responseCode"
+            - "responseMessage"
+            - "cardType"
+            - "token"
+            - "expirationDate"
+            - "approvalCode"
+            - "transactionId"
+          type: "object"
+          properties:
+            responseCode:
+              type: "string"
+              description:
+                "Return code, 0 if the return is ok, different from 0 if the return is ko"
+            responseMessage:
+              type: "string"
+              description: "Wording of the message linked to the returned code"
+            cardType:
+              type: "string"
+              description: "Type of card"
+            totalAmount:
+              type: "string"
+              description: "Total amount of the transaction"
+            token:
+              type: "string"
+              description: "Token of the card, allows to identify if the customer is in the hotel or not."
+            expirationDate:
+              type: "string"
+              description: "Card expiration date"
+            approvalCode:
+              type: "string"
+              description: "Code envoyé par l’acquéreur pour approuver la transaction."
+            transactionId:
+              type: "string"
+              description: "The transaction Id"
+    CheckResponse:
+      title: "CheckResponse"
+      required:
+        - "nextPollingTime"
+        - "responseCode"
+        - "responseIdentifier"
+        - "responseMessage"
+        - "responseObject"
+      type: "object"
+      properties:
+        responseCode:
+            type: "string"
+            description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+        responseMessage:
+            type: "string"
+            description: "Wording of the message linked to the returned code"
+        responseIdentifier:
+            type: "string"
+            description: "APSCID, the identifier of the transaction created by APSC"
+        nextPollingTime:
+            type: "string"
+            description: "The time to pass before the next poll-request to get the status of the transaction."
+        responseObject:
+          required:
+            - "responseCode"
+            - "responseMessage"
+          type: "object"
+          properties:
+            responseCode:
+                type: "string"
+                description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+            responseMessage:
+                type: "string"
+                description: "Wording of the message linked to the returned code"
+            currency:
+              type: "string"
+              description: "Currency of the transaction"
+            cardType:
+              type: "string"
+              description: "Type of card"
+            totalAmount:
+              type: "string"
+              description: "Total amount of the transaction"
+            clientTicket:
+              type: "string"
+              description: "Data from the customer's ticket if the payment is ok."
+            merchantTicket:
+              type: "string"
+              description: "Data from the acquirer's ticket if the payment is ok."
+            approvalCode:
+              type: "string"
+              description: "Code sent by the acquirer to approve the transaction."
+            token:
+              type: "string"
+              description: "The Token associated with the PAN"
+            expirationDate:
+              type: "string"
+              description: "Expiration date of the card"
+            amount:
+              type: "string"
+              description: "Customer's email address "
+            transactionId:
+              type: "string"
+              description:
+                "ID number of the trx - If PP then a new Id (generated by the acquirer) - If Capture same code as input"
+    AboutRequest:
+      title: "AboutRequest"
+      required:
+        - "MerchantCode"
+        - "PartnerCode"
+        - "PosCode"
+        - "ServerName"
+        - "WorkStationName"
+      type: "object"
+      properties:
+        ServerName:
+          type: "string"
+          description: "POS partner server name"
+        WorkStationName:
+          type: "string"
+          description: "Name of the calling machine"
+        MerchantCode:
+          type: "string"
+          description: "The hotel / restaurant code"
+        PartnerCode:
+          type: "string"
+          description: "The partner code"
+        PosCode:
+          type: "string"
+          description: "The POS code (H: Hootel, R: Restaurant, S: Spa)"
+    AboutResponse:
+      title: "AboutResponse"
+      required:
+        - "responseCode"
+        - "responseMessage"
+        - "responseObject"
+      type: "object"
+      properties:
+        responseCode:
+          type: "string"
+          description: "Return code, 0 if the return is ok, different from 0 if the return is ko"
+        responseMessage:
+          type: "string"
+          description: "Wording of the message linked to the returned code"
+        responseIdentifier:
+          type: "string"
+          description: "APSCID, the identifier of the transaction created by APSC"
+        nextPollingTime:
+          type: "string"
+          description: "The time to pass before the next poll-request to get the status of the transaction."
+        responseObject:
+          required:
+            - "VersionNumber"
+            - "responseCode"
+            - "responseMessage"
+          type: "object"
+          properties:
+            responseCode:
+              type: "string"
+              description:
+                "Code de retour, 0 si le retour est ok, différent de 0\
+                \ si le retour est ko"
+            responseMessage:
+              type: "string"
+              description: "Wording of the message linked to the returned code"
+            VersionNumber:
+              type: "string"
+              description: "This key will validate the connection"
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: string
+          required:
+            - code
+            - message
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apikey

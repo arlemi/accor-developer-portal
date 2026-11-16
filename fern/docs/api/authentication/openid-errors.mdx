@@ -1,0 +1,23 @@
+---
+title: "OpenId Errors"
+---
+
+In the OpenId protocol, errors are sent back in the url of redirect\_uri.  
+  
+You can find more information [here](https://tools.ietf.org/html/rfc6749#section-4.1.2.1)
+
+https://&lt;redirect\_uri>?error=&lt;error>&error\_description=&lt;description>
+
+| Code | Description | Comment | Example |
+| --- | --- | --- | --- |
+| access\_denied | User is not allow to authenticate | In case of multiple failed attempt or for a blocked user | [https://localhost/auth/ping/index.html?appId=all.accor&state=G5mmgVtmCt3pn7wqCg6yS4&amp](https://localhost/auth/ping/index.html?appId=all.accor&state=G5mmgVtmCt3pn7wqCg6yS4&);**error=access\_denied**# |
+| invalid\_request | Invalid request parameter | Problem on  JWS or request validation |  |
+| invalid\_scope | Invalid scope | Problem on declared scopes or invalid scope in the request | [https://localhost/auth/ping/index.html?appId=com.accorplus&error\_description=The+requested+scope+is+inva…](https://localhost/auth/ping/index.html?appId=com.accorplus&error_description=The+requested+scope+is+invalid%2C+unknown%2C+malformed%2C+or+exceeds+that+which+the+client+is+permitted+to+request.&state=T0RzBNJOPxAyMiWWyLS1s8&);**error=invalid\_scope**# |
+| server\_error | Error on the authentication server |  | [https://localhost/auth/ping/index.html?appId=all.accor&state=62buhEqCFTGXB3ldiFBltB&amp](https://localhost/auth/ping/index.html?appId=all.accor&state=62buhEqCFTGXB3ldiFBltB&);**error=server\_error**# |
+| temporarily\_unavailable | Unavailable authentication server |  |  |
+| unauthorized\_client | Unauthorized client |  | Example of an unauthorized client (code flow mode):  url : [https://rec-login.accor.com/as/authorization.oauth2?client\_id=implicit.accor&response\_type=code&scope=op…](https://rec-login.accor.com/as/authorization.oauth2?client_id=implicit.accor&response_type=code&scope=openid) APIWEB.USER.READ\_PROFILE&redirect\_uri=[https://localhost/auth/ping/index.html%3FappId%3Dimplicit.accor&nonce=TGz2mL1sLj2h8S933qPGdT](https://localhost/auth/ping/index.html%3FappId%3Dimplicit.accor&nonce=TGz2mL1sLj2h8S933qPGdT)  error: [https://localhost/auth/ping/index.html?appId=implicit.accor&error\_description=authorization\_code+grant+n…](https://localhost/auth/ping/index.html?appId=implicit.accor&error_description=authorization_code+grant+not+allowed+for+this+client&);**error=unauthorized\_client**# |
+| unsupported\_response\_type | unsupported response type | Error sending parameters | [https://localhost/auth/ping/index.html?appId=all.accor&state=d7QChnynTyZGppgxXKvzii&error=](https://localhost/auth/ping/index.html?appId=all.accor&state=d7QChnynTyZGppgxXKvzii&error=)**unsupported\_response\_type**# |
+| login\_required | No session | - Response in SSO mode when the user is not authenticated - Response when using back buttonon authentication and registration pages | Check SSO chapter  Example:   [http://localhost:9000/apiweb/pingfederate/all.accor/redirect?state=XSRTEFSDDDAERT&amp](http://localhost:9000/apiweb/pingfederate/all.accor/redirect?state=XSRTEFSDDDAERT&);**error=login\_required**# |
+| interaction\_required | Approval requested | The user is connected but you must validate scopes | See approval scope chapter  Example:   [http://localhost:9000/apiweb/pingfederate/all.accor/redirect?state=XSRTEFSDDDAERT&amp](http://localhost:9000/apiweb/pingfederate/all.accor/redirect?state=XSRTEFSDDDAERT&);**error=interaction\_required**# |
+
+If case of an invalid redirect\_uri, the OpenId protocol won't do a redirection but will display an error page with **Invalid redirect\_uri**.

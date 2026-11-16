@@ -1,0 +1,6 @@
+venv/
+*.raw
+*.log
+*.bak
+.DS_Store
+node_modules/

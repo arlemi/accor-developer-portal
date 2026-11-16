@@ -1,0 +1,3390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="Output Description :" />
+<link rel="canonical" href="https://developer.accor.com/api-portfolio/customer-information/customer-canonical-format" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/api-portfolio/customer-information/customer-canonical-format" />
+
+    <title>Customer Canonical Format | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_G40Y5r_C9_PSgoaSgbI2FqoxOQIeQKQo4LU_H_HSKWk.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+
+    
+  </head>
+  <body class="path-node page-node-type-api-basic-page">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--hero has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/accorblue.jpeg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-apiheaderblock" class="block block--api-header-block">
+  
+    
+      
+  <div >
+      <h1 class="h1--page-title">Customer Information
+  </h1>
+          
+  <ul class="tags">
+                      <li>
+        <span class="tag tag--customer">
+          <a href="/api-portfolio?f%5B0%5D=api_category%3A240" rel="nofollow">Customer</a>
+        </span>
+      </li>
+      </ul>
+
+            
+            <div class="has-button has-list field field--field-api-header-content field--label-hidden field__item"><p>GET Customer &amp;amp; Loyalty data with a OIDC bearer token ( customer authenticate) or without OIDC bearer token ( backend to backend)</p>
+</div>
+      
+      </div>
+
+  </div>
+<div id="block-api-status-block--2" class="block block--api-status-block">
+  
+    
+      
+
+
+
+<div  class="api-reference-status">
+  <div class="state__wrapper">
+        <div class="state__element state--version">
+      <h5 class="text--light text--lead state__element--title">Version</h5>
+      <span>
+        4.0.0
+      </span>
+    </div>
+    <div class="state__element state--lifecycle">
+      <h5 class="text--light text--lead state__element--title">Status</h5>
+      
+            <div class="field field--field-status-tag field--label-hidden field__item">Live</div>
+      
+    </div>
+    <div class="state__element state--status">
+      <h5 class="text--light text--lead state__element--title">Incident</h5>
+              <div class="state__element--content">
+          <span class="health-check-icons--no-incident"></span>
+          No incident
+        </div>
+          </div>
+  </div>
+  </div>
+
+<div class="subscribe-button-wrapper">
+  <div class="switcher__wrapper">
+    <p>Subscribe to API updates</p>
+    <label class="switch">
+              <input  class="subscribe-button" type="checkbox" data-nid=122>
+            <span class="slider"></span>
+    </label>
+    <span class="response-tooltip hidden"></span>
+  </div>
+      <button class="read-more">Learn more and manage your API subscriptions (login required)</button>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+              <section class="zg-page-header__second region region--header-second">
+      <div class="container">
+        <div id="block-apitabblock" class="block block--api-tab-block">
+  
+    
+      
+  <nav  class="tab-navigation" role="navigation" aria-label="Tabs">
+    <h2 class="visually-hidden">API navigation tabs</h2>
+    <ul class="tabs--secondary tabs">
+              <li><a href="/api-portfolio/customer-information/api-description">API Description</a></li>
+              <li><a href="/api-portfolio/customer-information/400">Swagger</a></li>
+              <li><a href="/api-portfolio/customer-information/get-customer-me" hreflang="en">Get Customer /me</a></li>
+              <li class="is-active"><a href="/api-portfolio/customer-information/customer-canonical-format" hreflang="en">Customer Canonical Format</a></li>
+              <li><a href="/api-portfolio/customer-information/referentials" hreflang="en">Referentials</a></li>
+          </ul>
+  </nav>
+
+  </div>
+
+      </div>
+    </section>
+  
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container layout-content">
+                        <div class="no-sidebar">
+          <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="api-basic-page full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--body field--label-hidden field__item"><p><strong>Output Description</strong>&nbsp;:<br><br>
+&nbsp;</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Example value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>100001091743467</td>
+<td>id of the contact in ACCOR's customer referential MDM. Sometimes referred to as "ContactId"</td>
+</tr>
+<tr>
+<th>internalId</th>
+<td>-</td>
+<td>-</td>
+<td>Vestigial attribute. Nothing is mapped to it. Always empty</td>
+</tr>
+<tr>
+<th>creationDate</th>
+<td>DateTime</td>
+<td>2019-03-25T01:18:36Z</td>
+<td>Date of when the customer was first registered</td>
+</tr>
+<tr>
+<th>creationSourceSystem</th>
+<td>String</td>
+<td>10</td>
+<td><a href="/api-catalog/easy-customer/referentials">Application Code</a>&nbsp;of the system that created the customer</td>
+</tr>
+<tr>
+<th>status</th>
+<td>String</td>
+<td>Active</td>
+<td><a href="/api-catalog/easy-customer/referentials">CONTACT_STATUS</a>. Should always be "Active". Won't be returned otherwise</td>
+</tr>
+<tr>
+<th>partyType</th>
+<td>String</td>
+<td>Individual</td>
+<td>Always "Individual". Welcome Connect Customer does not manage B2B contacts</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;externalSystems&gt;</span></p>
+<p><span class="text--small">&lt;externalSystems.externalSystem&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>systemCode</th>
+<td>String</td>
+<td>140</td>
+<td><a href="https://accor-it.atlassian.net/wiki/spaces/WCC/pages/116228159/APPLICATION+CODES">Application Code</a>&nbsp;of the system in which the customer is registered</td>
+</tr>
+<tr>
+<th>externalId</th>
+<td>String</td>
+<td>102660971</td>
+<td>External Id of the customer in the system in which he is registered</td>
+</tr>
+<tr>
+<th>updateDate</th>
+<td>DateTime</td>
+<td>2019-04-29T13:53:45Z</td>
+<td>UTC Time of the last update in the external system</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/externalSystems.externalSystem&gt;</span></p>
+<p><span class="text--small">&lt;/externalSystems&gt;</span></p>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;individual&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>pmid</th>
+<td>String</td>
+<td>1551042A</td>
+<td>Personal Member Identification number. The only Id to be used and recognized across all Accor's IT ecosystem.</td>
+</tr>
+<tr>
+<th>uaUserId</th>
+<td>String</td>
+<td>30dec630b159f7823...</td>
+<td>Hashed pmid to use in Universal Analytics (Google)</td>
+</tr>
+<tr>
+<th>gender</th>
+<td>String</td>
+<td>F</td>
+<td>M : Male<br><br>
+			F : Female</td>
+</tr>
+<tr>
+<th>birthDate</th>
+<td>Date</td>
+<td>1983-04-20</td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr>
+<th>placeOfBirth</th>
+<td>String</td>
+<td>Clamart</td>
+<td>Place of Birth</td>
+</tr>
+<tr>
+<th>nationality</th>
+<td>String</td>
+<td>FR</td>
+<td>ISO code (2 characters) for the contact's nationality<br><br>
+			<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Nationalities Referential</a>&nbsp;to view the list of nationalities and their translations</td>
+</tr>
+<tr>
+<th>jobTitle</th>
+<td>String</td>
+<td>Artist</td>
+<td>Job Title<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Professions Referential</a>&nbsp;to view the list of professions and their translations</td>
+</tr>
+<tr>
+<th>vipCode</th>
+<td>String</td>
+<td>AC_ACTIONNAIRE</td>
+<td>Deprecated - used to distinguish collaborators and shareholders. ex : AC_ACTIONNAIRE,AC_ACTIONNAIRE_COLLABORATEUR, AC_COLLABORATEUR...</td>
+</tr>
+<tr>
+<th>language</th>
+<td>String</td>
+<td>fr</td>
+<td>ISO code (2 characters) for the contact's language<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Language Referential</a></td>
+</tr>
+<tr>
+<th>isConcur</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Flag to show if the contact has a&nbsp;<a href="https://www.concur.com.au/">Concur account</a></td>
+</tr>
+<tr>
+<th>registrationChannel</th>
+<td>String</td>
+<td>Resa Web</td>
+<td>The Channel where the contact was registered (ex : "WEB")</td>
+</tr>
+<tr>
+<th>isReachable</th>
+<td>Boolean</td>
+<td>false</td>
+<td>When the contact did not specifically create his account himself, but was created in MDM via his reservation.<br><br>
+			Indicates whether the contact is reachable or not</td>
+</tr>
+<tr>
+<th>noShareToHotel</th>
+<td>Date</td>
+<td>2020-01-20</td>
+<td>If valued, means the contact specifically asked to not share his data to hotels. Will be excluded from extracts to PMS systems</td>
+</tr>
+<tr>
+<th>profile</th>
+<td>String</td>
+<td>N/A</td>
+<td>N/A (to be deleted in V3 ?)</td>
+</tr>
+<tr>
+<th>customerCardUrl</th>
+<td>String</td>
+<td>N/A</td>
+<td>To be developped.<br><br>
+			Link to customer profile information data in Accor's CRM tool ACDC</td>
+</tr>
+<tr>
+<th>isRelevant</th>
+<td>Boolean</td>
+<td>false</td>
+<td>True IF :
+<ul class="list">
+<li>the traveler has non empty "surveys" and there's at least 1 contact aggregate "ALL_AGG" OR 1 survey aggregate "SATIS_ALL_AGG")</li>
+<li>OR</li>
+<li>the traveler has non empty "experiencesTracking" and there is at least 1 experience tracking visible ("visibility" = "A")</li>
+<li>OR</li>
+<li>the traveler has non empty "individualPreferenceFamilies" and there is at least 1 preference associated with brandSegment = "EML" AND with nature = "Non Specifique Hotel"</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>Room</td>
+<td>code of the preference family.<br><br>
+			Preferences are structured on 3 levels. Therefore, we expose a list of preference families, which contain a list of preferences, which contain a list of preference values<br><br>
+			See&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#refPreferences">Preferences Referential</a></td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.preferenceFamilyLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.preferenceFamilyLabels.label&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>languageCodeAlpha3</th>
+<td>String</td>
+<td>PTB</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(ENU by default).<br><br>
+			Standard :&nbsp;<a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639.2</a>&nbsp;aka Alpha-3 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeAlpha2</th>
+<td>String</td>
+<td>br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1">ISO 639.1</a>&nbsp;aka Alpha-2 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeISO</th>
+<td>String</td>
+<td>pt-br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://www.andiamo.co.uk/resources/iso-language-codes/">ISO used in WEB</a><br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Room</td>
+<td>the name of the preference family, translated in the desired language</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.preferenceFamilyLabels.label&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.preferenceFamilyLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preference&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>BEC</td>
+<td>code of the preference<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Preferences Referential</a></td>
+</tr>
+<tr>
+<th>defaultName</th>
+<td>String</td>
+<td>BedEC</td>
+<td>Default name of the preference<br><br>
+			See&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#refPreferences">Preferences Referential</a></td>
+</tr>
+<tr>
+<th>valuesType</th>
+<td>String</td>
+<td>Mono</td>
+<td>Mono : the preference accepts only 1 value. when setting another value, it will replace the precedent<br><br>
+			Multi : the preference accepts multiple values. when setting another value, it will be added in the list of values for the preference<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Preferences Referential</a></td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preference.preferenceLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preference.preferenceLabels.label&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>languageCodeAlpha3</th>
+<td>String</td>
+<td>PTB</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(ENU by default).<br><br>
+			Standard :&nbsp;<a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639.2</a>&nbsp;aka Alpha-3 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeAlpha2</th>
+<td>String</td>
+<td>br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1">ISO 639.1</a>&nbsp;aka Alpha-2 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeISO</th>
+<td>String</td>
+<td>pt-br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://www.andiamo.co.uk/resources/iso-language-codes/">ISO used in WEB</a><br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Room</td>
+<td>the name of the preference, translated in the desired language</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preference.preferenceLabels.label&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preference.preferenceLabels&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preference&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>100001101852691</td>
+<td>id of the preference value in ACCOR's customer referential MDM</td>
+</tr>
+<tr>
+<th>created</th>
+<td>DateTime</td>
+<td>2019-10-03T14:23:34Z</td>
+<td>UTC time of creation of the preference value</td>
+</tr>
+<tr>
+<th>createdBy</th>
+<td>String</td>
+<td>SWSUCM</td>
+<td>User that created the preference value</td>
+</tr>
+<tr>
+<th>createdByHotelCode</th>
+<td>String</td>
+<td>1979</td>
+<td>Hotel that created the preference value.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Hotels Referential</a>&nbsp;to view the list of hotels</td>
+</tr>
+<tr>
+<th>updated</th>
+<td>DateTime</td>
+<td>2019-10-03T14:23:34Z</td>
+<td>UTC time of update of the preference value</td>
+</tr>
+<tr>
+<th>updatedBy</th>
+<td>String</td>
+<td>SWSUCM</td>
+<td>User that updated the preference value</td>
+</tr>
+<tr>
+<th>commentTitle</th>
+<td>String</td>
+<td>comment Title</td>
+<td>comment Title of the preference value</td>
+</tr>
+<tr>
+<th>comment</th>
+<td>String</td>
+<td>comment</td>
+<td>comment of the preference value</td>
+</tr>
+<tr>
+<th>commentLanguage</th>
+<td>String</td>
+<td>fr</td>
+<td>language of the comment of the preference value</td>
+</tr>
+<tr>
+<th>optinDate</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Indicate whether the contact opted in to the preference value. Usually, a sensitive preference requires the contact to be optin for the preference value (see sensitive)</td>
+</tr>
+<tr>
+<th>favoriteClient</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Value identified as favorite from client</td>
+</tr>
+<tr>
+<th>favoriteCentral</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Value identified as favorite from central teams</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.favoriteHotels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.favoriteHotels.favoriteHotel&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>hotelCode</th>
+<td>String</td>
+<td>1979</td>
+<td>Hotel that liked the preference value.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Hotels Referential</a>&nbsp;to view the list of hotels</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.favoriteHotels.favoriteHotel&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.favoriteHotels&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>NBP</td>
+<td>code of the preference value<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Preferences Referential</a></td>
+</tr>
+<tr>
+<th>defaultName</th>
+<td>String</td>
+<td>No preference - Bed type</td>
+<td>Default name of the preference value<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Preferences Referential</a></td>
+</tr>
+<tr>
+<th>nature</th>
+<td>String</td>
+<td>Non Specifique Hotel</td>
+<td>Indicate whether the preference value is specific to a hotel or not</td>
+</tr>
+<tr>
+<th>sensitive</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Indicate whether the preference value is sensitive. Usually, a sensitive preference requires the contact to be optin for the preference value (see optinDate)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.brandSegment&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>LUB</td>
+<td>Code of the brand segment.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">BrandSegments Referential</a>&nbsp;to view the list of brand segments</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>LUB</td>
+<td>Label of the brand segment.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">BrandSegments Referential</a>&nbsp;to view the list of brand segments</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.brandSegment.brands&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>MGA</td>
+<td>Code of the brand within the brand segment.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">BrandSegments Referential</a>&nbsp;to view the list of brand segments</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.brandSegment.brands&gt;&nbsp;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.brandSegment&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.preferenceValueLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.preferenceValueLabels.label&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>languageCodeAlpha3</th>
+<td>String</td>
+<td>PTB</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(ENU by default).<br><br>
+			Standard :&nbsp;<a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639.2</a>&nbsp;aka Alpha-3 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeAlpha2</th>
+<td>String</td>
+<td>br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1">ISO 639.1</a>&nbsp;aka Alpha-2 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeISO</th>
+<td>String</td>
+<td>pt-br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://www.andiamo.co.uk/resources/iso-language-codes/">ISO used in WEB</a><br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Room</td>
+<td>the name of the preference value, translated in the desired language</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.preferenceValueLabels.label&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.preferenceValueLabels&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>createdByOperator</th>
+<td>String</td>
+<td>Room</td>
+<td>Operator who created the preference value on behalf of the customer</td>
+</tr>
+<tr>
+<th>updatedByOperator</th>
+<td>String</td>
+<td>Room</td>
+<td>Operator who updateded the preference value on behalf of the customer</td>
+</tr>
+<tr>
+<th>updatedByHotelCode</th>
+<td>String</td>
+<td>Room</td>
+<td>Hotel that last updated the preference value.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Hotels Referential</a>&nbsp;to view the list of hotels</td>
+</tr>
+<tr>
+<th>favoriteCentralByHotelCode</th>
+<td>String</td>
+<td>Room</td>
+<td>Hotel that last updated the "Central Favorite" characteristic of the preference value.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Hotels Referential</a>&nbsp;to view the list of hotels</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.moderation&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>originalComment</th>
+<td>String</td>
+<td>The customer has allergies</td>
+<td>Here you will find the original comments that have been moderated. They will be kept for 1 year</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.moderation.moderated&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>word</th>
+<td>String</td>
+<td>allergies</td>
+<td>Here you will find the list of words that have been moderated.</td>
+</tr>
+<tr>
+<th>category</th>
+<td>String</td>
+<td>SANTE</td>
+<td>the category of moderation that applied (HEALTH, INSULTS, POLITICS etc..)</td>
+</tr>
+<tr>
+<th>subCategory</th>
+<td>String</td>
+<td>HEALTH</td>
+<td>the subcategory of moderation that applied (HEALTH, INSULTS, POLITICS etc..)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.moderation.moderated&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue.moderation&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues.preferenceValue&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference.preferenceValues&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences.individualPreference&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily.individualPreferences&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies.individualPreferenceFamily&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualPreferenceFamilies&gt;</span></p>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;individual.individualSubscriptions&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualSubscriptions.individualSubscription&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>1204964341</td>
+<td>id of the subscription in ACCOR's customer referential MDM.<br><br>
+			A subscription is opt-in or opt-out to an email or SMS communication plan.<br><br>
+			0</td>
+</tr>
+<tr>
+<th>subscribeDate</th>
+<td>Date</td>
+<td>2019-05-13</td>
+<td>Date of opt-in</td>
+</tr>
+<tr>
+<th>unsubscribeDate</th>
+<td>Date</td>
+<td>2019-05-13</td>
+<td>Date of opt-out</td>
+</tr>
+<tr>
+<th>unsubscribeReason</th>
+<td>String</td>
+<td>20</td>
+<td>See&nbsp;<a href="/api-catalog/easy-customer/referentials">Unsubscription Reasons Referential</a>&nbsp;to view the list of unsubscription reasons and their translations</td>
+</tr>
+<tr>
+<th>optin</th>
+<td>String</td>
+<td>false</td>
+<td>Current optin state of the subscription.<br><br>
+			Should be a boolean but still a string at the moment (will be corrected in a future version)</td>
+</tr>
+<tr>
+<th>origine</th>
+<td>String</td>
+<td>WEB, BKG, MFRS...</td>
+<td>Indicates the origin of the subscription</td>
+</tr>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>ACL</td>
+<td>See&nbsp;<a href="/api-catalog/easy-customer/referentials">Subscriptions Referential</a>&nbsp;to view the list of newsletters and SMS communication and their translations</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;individual.individualSubscriptions.individualSubscription.communication&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>device</th>
+<td>String</td>
+<td>MOB</td>
+<td>Indicates the device targeted by the subscribed communication</td>
+</tr>
+<tr>
+<th>channel</th>
+<td>String</td>
+<td>SMS</td>
+<td>Indicates the channel targeted by the subscribed communication</td>
+</tr>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>100001094640128</td>
+<td>Id of the contact's communication medium in ACCOR's customer referential MDM</td>
+</tr>
+<tr>
+<th>value</th>
+<td>String</td>
+<td>330676547332</td>
+<td>the contact's communication to be used for this subscription</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualSubscriptions.individualSubscription.communication&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualSubscriptions.individualSubscription.subscriptionLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualSubscriptions.individualSubscription.subscriptionLabels.label&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>languageCodeAlpha3</th>
+<td>String</td>
+<td>PTB</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(ENU by default).<br><br>
+			Standard :&nbsp;<a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639.2</a>&nbsp;aka Alpha-3 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeAlpha2</th>
+<td>String</td>
+<td>br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1">ISO 639.1</a>&nbsp;aka Alpha-2 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeISO</th>
+<td>String</td>
+<td>pt-br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://www.andiamo.co.uk/resources/iso-language-codes/">ISO used in WEB</a><br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Boletim informativo do Le Club AccorHotels</td>
+<td>the name of the subscription, translated in the desired language</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualSubscriptions.individualSubscription.subscriptionLabels.label&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualSubscriptions.individualSubscription.subscriptionLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualSubscriptions.individualSubscription.unsubscriptionReasonLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualSubscriptions.individualSubscription.unsubscriptionReasonLabels.label&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>languageCodeAlpha3</th>
+<td>String</td>
+<td>PTB</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(ENU by default).<br><br>
+			Standard :&nbsp;<a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639.2</a>&nbsp;aka Alpha-3 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeAlpha2</th>
+<td>String</td>
+<td>br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1">ISO 639.1</a>&nbsp;aka Alpha-2 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeISO</th>
+<td>String</td>
+<td>pt-br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://www.andiamo.co.uk/resources/iso-language-codes/">ISO used in WEB</a><br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Nunca pediu para receber nossos e-mails</td>
+<td>the label of the unsubscription reason, translated in the desired language</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualSubscriptions.individualSubscription.unsubscriptionReasonLabels.label&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualSubscriptions.individualSubscription.unsubscriptionReasonLabels&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualSubscriptions.individualSubscription&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualSubscriptions&gt;</span></p>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;individual.vipReasons&gt;</span></p>
+<p><span class="text--small">&lt;individual.vipReasons.vipReason&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>1204964341</td>
+<td>id of the customer's vipReason in ACCOR's customer referential MDM.<br><br>
+			A vipReason is a way for hoteliers to distinguish "vip" customers and differentiate their customer experience</td>
+</tr>
+<tr>
+<th>creationDate</th>
+<td>DateTime</td>
+<td>2019-10-03T17:21:04Z</td>
+<td>UTC time of creation of the vipReason</td>
+</tr>
+<tr>
+<th>updateDate</th>
+<td>DateTime</td>
+<td>2019-10-03T17:21:04Z</td>
+<td>UTC time of update of the vipReason</td>
+</tr>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>GUEST_OF_THE_DAY</td>
+<td>See&nbsp;<a href="/api-catalog/easy-customer/referentials">VIP Reasons Referential</a>&nbsp;to view the list of VIP reasons and their translations</td>
+</tr>
+<tr>
+<th>createdByHotelCode</th>
+<td>String</td>
+<td>0341</td>
+<td>Hotel that created the VIP Reason.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Hotels Referential</a>&nbsp;to view the list of hotels</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;individual.vipReasons.vipReason.vipReasonHotelLikes&gt;</span></p>
+<p><span class="text--small">&lt;individual.vipReasons.vipReason.vipReasonHotelLikes.vipReasonHotelLike&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>hotelCode</th>
+<td>String</td>
+<td>3537</td>
+<td>See&nbsp;<a href="/api-catalog/easy-customer/referentials">Hotels Referential</a>&nbsp;to view the list of Hotels (beware, it takes a while to load)</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;<span class="text--small">&lt;/individual.vipReasons.vipReason.vipReasonHotelLikes.vipReasonHotelLike&gt;</span></p>
+<p><span class="text--small">&lt;/individual.vipReasons.vipReason.vipReasonHotelLikes&gt;</span></p>
+<p><span class="text--small">&lt;individual.vipReasons.vipReason.vipReasonLabels&gt;</span></p>
+<p><span class="text--small">&lt;individual.vipReasons.vipReason.vipReasonLabels.label&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>languageCodeAlpha3</th>
+<td>String</td>
+<td>PTB</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(ENU by default).<br><br>
+			Standard :&nbsp;<a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639.2</a>&nbsp;aka Alpha-3 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeAlpha2</th>
+<td>String</td>
+<td>br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://fr.wikipedia.org/wiki/Liste_des_codes_ISO_639-1">ISO 639.1</a>&nbsp;aka Alpha-2 code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>languageCodeISO</th>
+<td>String</td>
+<td>pt-br</td>
+<td>reflects the language requested in&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#GCTinput">Input</a>&nbsp;(en by default).<br><br>
+			Standard :&nbsp;<a href="https://www.andiamo.co.uk/resources/iso-language-codes/">ISO used in WEB</a><br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Languages Referential</a>&nbsp;to view the list of languages and their translations</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Hóspede do dia</td>
+<td>the label of the VIP reason, translated in the desired language</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.vipReasons.vipReason.vipReasonLabels.label&gt;</span></p>
+<p><span class="text--small">&lt;/individual.vipReasons.vipReason.vipReasonLabels&gt;</span></p>
+<p><span class="text--small">&lt;/individual.vipReasons.vipReason&gt;</span></p>
+<p><span class="text--small">&lt;/individual.vipReasons&gt;</span></p>
+<p><span class="text--small">&lt;individual.children&gt;</span></p>
+<p><span class="text--small">&lt;individual.children.child&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>65498741651</td>
+<td>id of the customer's child.<br><br>
+			Customers can declare children on accor's website in the profile information section. They can get discounts for their children's birthday or simply be recognized as a family during their customer journey</td>
+</tr>
+<tr>
+<th>birthdate</th>
+<td>Date</td>
+<td>2014-04-16</td>
+<td>The child's birthdate</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.children.child&gt;</span></p>
+<p><span class="text--small">&lt;/individual.children&gt;</span></p>
+<p><span class="text--small">&lt;individual.favorites&gt;</span></p>
+<p><span class="text--small">&lt;individual.favorites.hotels&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<th>hotelCode</th>
+<td>String</td>
+<td>0381</td>
+<td>The hotel's code the customer added in favorite on AH.com</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;&lt;/individual.favorites.hotels&gt;</p>
+<p>&lt;/individual.favorites&gt;</p>
+<p>&lt;individual.individualName&gt;</p>
+<table>
+<tbody>
+<tr>
+<th>title</th>
+<td>String</td>
+<td>MR/MS</td>
+<td>Seems to be the equivalent of "civility", but used only for B2B contacts. not mapped to any value at the moment</td>
+</tr>
+<tr>
+<th>civility</th>
+<td>String</td>
+<td>MR/MS</td>
+<td>See&nbsp;<a href="https://wcc-recette.accor.net/ihm/assets/doc/index.html#refCivilities">Civilities Referential</a>&nbsp;to view the list of civilities (ie : titles) and their translations</td>
+</tr>
+<tr>
+<th>lastName</th>
+<td>String</td>
+<td>Dupont</td>
+<td>Customer's lastname</td>
+</tr>
+<tr>
+<th>firstName</th>
+<td>String</td>
+<td>Georges</td>
+<td>Customer's firstname</td>
+</tr>
+<tr>
+<th>middleName</th>
+<td>String</td>
+<td>Philip</td>
+<td>Customer's middlename</td>
+</tr>
+<tr>
+<th>suffix</th>
+<td>String</td>
+<td>Wants a view</td>
+<td>added for the FRS project. Hoteliers can add important information directly in the "Name" section of their PMS, which will be kept here</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualName&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualLegalIdentifications&gt;</span></p>
+<p><span class="text--small">&lt;individual.individualLegalIdentifications.individualLegalIdentification&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>100001095090681</td>
+<td>id of the customer's legal identification in ACCOR's customer referential MDM.</td>
+</tr>
+<tr>
+<th>type</th>
+<td>String</td>
+<td>IDC</td>
+<td>Identity Card or Passport</td>
+</tr>
+<tr>
+<th>number</th>
+<td>String</td>
+<td>101075V00229</td>
+<td>Identity Card's or Passport's number</td>
+</tr>
+<tr>
+<th>issuedDate</th>
+<td>Date</td>
+<td>2010-10-06</td>
+<td>Identity Card's or Passport's issue date</td>
+</tr>
+<tr>
+<th>issuingCountry</th>
+<td>String</td>
+<td>FR</td>
+<td>Identity Card's or Passport's issuing country</td>
+</tr>
+<tr>
+<th>issuingPlace</th>
+<td>String</td>
+<td>PARIS</td>
+<td>Identity Card's or Passport's issuing place</td>
+</tr>
+<tr>
+<th>validationDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>When the contact registered the information</td>
+</tr>
+<tr>
+<th>expirationDate</th>
+<td>Date</td>
+<td>2020-10-05</td>
+<td>Identity Card's or Passport's expiration date</td>
+</tr>
+<tr>
+<th>nationalityCode</th>
+<td>String</td>
+<td>FR</td>
+<td>Identity Card's or Passport's nationality code<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Nationalities Referential</a>&nbsp;to view the list of nationalities and their translations</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualLegalIdentifications.individualLegalIdentification&gt;</span></p>
+<p><span class="text--small">&lt;/individual.individualLegalIdentifications&gt;</span></p>
+<p><span class="text--small">&lt;individual.optOut&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>isOptOutTotal</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Whether the contact opted out of all communications or not</td>
+</tr>
+<tr>
+<th>optOutDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>If isOptOutTotal is true, this is the date when the contact opted out</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;<span class="text--small">&lt;/individual.optOut&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>hasWallet</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Indicates whether the contact has a wallet or not. Having a wallet means the customer added credit cards in his personal space</td>
+</tr>
+<tr>
+<th>isLoyaltyMember</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact is a member of the ALL program or not</td>
+</tr>
+<tr>
+<th>hasLoyaltyCard</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a loyalty card or not. All members of the ALL program have at least 1 loyalty card.</td>
+</tr>
+<tr>
+<th>hasSubscriptionCard</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a subscription card or not. subscription cards differ from loyalty cards, they do not give points, but they give discounts.<br><br>
+			There are 2 subscription cards available :<br><br>
+			<a href="https://ibis.accorhotels.com/business/ibis-business-card/index.en.shtml">Ibis Business</a><br><br>
+			<a href="https://businesstravel.accorhotels.com/hotel-subscription-cards/businessplus/index.en.shtml">Business Plus</a></td>
+</tr>
+<tr>
+<th>isMerged</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact's information was merged after a migration.<br><br>
+			Not to be confused with the merge/fusion process.<br><br>
+			For the merge process : calling a victim will always give back the survivor's information, including his PMID<br><br>
+			Example Victim : 0922595A<br><br>
+			Example Survivor : 2082164A</td>
+</tr>
+<tr>
+<th>hasSegment</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a segment or not.<br><br>
+			Segments are defined in BI tools and loaded back into MDM. Having a segment means the customer will be targeted with specific campaigns.</td>
+</tr>
+<tr>
+<th>hasPassword</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a password or not.<br><br>
+			The contact always has a password if he explicitly created his account. False when created implicitly (in this case, individual.isReachable is also false)</td>
+</tr>
+<tr>
+<th>hasPreference</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a preferences or not</td>
+</tr>
+<tr>
+<th>hasBooking</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a booking or not</td>
+</tr>
+<tr>
+<th>hasBrandFavorite</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a favorite brand or not</td>
+</tr>
+<tr>
+<th>hasDestinationFavorite</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a favorite destination or not</td>
+</tr>
+<tr>
+<th>hasHotelFavorite</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has a favorite hotel or not</td>
+</tr>
+<tr>
+<th>mustUpdatePassword</th>
+<td>Boolean</td>
+<td>true</td>
+<td>When the contact's account is created on his behalf, a temporary password is set. The customer receives an email and must log on Accor's website and update his password.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;individual.individualContracts&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>contractId</th>
+<td>String</td>
+<td>&nbsp;</td>
+<td>contractId of the B2B Organisation from which the contact depends.</td>
+</tr>
+<tr>
+<th>companySCCode</th>
+<td>String</td>
+<td>SCP473882</td>
+<td>SC CODE (ASA?) of the B2B Organisation from which the contact depends.</td>
+</tr>
+<tr>
+<th>accessCode</th>
+<td>String</td>
+<td>3216549870</td>
+<td>accessCode (ASA?) of the B2B Organisation from which the contact depends.</td>
+</tr>
+<tr>
+<th>companyName</th>
+<td>String</td>
+<td>3216549870</td>
+<td>Company name of the B2B Organisation from which the contact depends.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/individual.individualContracts&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>sHighValueContact</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact is a high value contact. the definition of high value is set by marketing teams.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&nbsp;&lt;/individual&gt;</span></p>
+<p><span class="text--small">&lt;contactMediums&gt;</span></p>
+<p><span class="text--small">&lt;contactMediums.contactMedium&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>100001095089623</td>
+<td>Id of the contact medium in ACCOR's customer referential MDM. Contact mediums can be emails, addresses and phones</td>
+</tr>
+<tr>
+<th>isOptOut</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact has opted out of this particular contact medium</td>
+</tr>
+<tr>
+<th>optOutDate</th>
+<td>Date</td>
+<td>2019-05-19</td>
+<td>If isOptOut is true, indicates the date when the contact opted out for this contact medium</td>
+</tr>
+<tr>
+<th>isNpai</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates if the contact's address is NPAI : "N'habite Pas à l'Adresse Indiquée", which translates into RTS : "Return To Sender".</td>
+</tr>
+<tr>
+<th>npaiDate</th>
+<td>Date</td>
+<td>2019-05-19</td>
+<td>If isNpai is true, indicates the date when the contact's address was returned by delivery services as NPAI (ie RTS)</td>
+</tr>
+<tr>
+<th>status</th>
+<td>String</td>
+<td>Waiting</td>
+<td>Usually empty, but can be "Waiting" while we wait for contact's confirmation of a new or a changed email addess</td>
+</tr>
+<tr>
+<th>rnvpType</th>
+<td>String</td>
+<td>ORIGINAL</td>
+<td>Applies to the address. Indicates if the address has been processed by MDM or the original.</td>
+</tr>
+<tr>
+<th>isQualified</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Applies to the address. Indicates whether the address has been qualified or not.</td>
+</tr>
+<tr>
+<th>contextType</th>
+<td>String</td>
+<td>1</td>
+<td>For addresses : Personal = "1", Professional/Billing = "2"<br><br>
+			For Social Nextwork : "FACEBOOK_GIGYA" ...<br><br>
+			For telephones/emails : "Personal", "Professional"</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;contactMediums.contactMedium.mediumUsages&gt;</span></p>
+<p><span class="text--small">&lt;contactMediums.contactMedium.mediumUsages.mediumUsage&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>isOptOut</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Vestigial attribute. Redondant with the optOut above. -- To Clean in V3</td>
+</tr>
+<tr>
+<th>optOutDate</th>
+<td>Date</td>
+<td>2019-05-19</td>
+<td>Vestigial attribute. Redondant with the optOut above. -- To Clean in V3</td>
+</tr>
+<tr>
+<th>usageType</th>
+<td>String</td>
+<td>Communication</td>
+<td>See&nbsp;<a href="/api-catalog/easy-customer/referentials">Usages Referential</a>&nbsp;to view the list of usages and their translations</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/contactMediums.contactMedium.mediumUsages.mediumUsage&gt;</span></p>
+<p><span class="text--small">&lt;/contactMediums.contactMedium.mediumUsages&gt;</span></p>
+<p><span class="text--small">&lt;contactMediums.contactMedium.emailContact&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>email</th>
+<td>String</td>
+<td><a href="mailto:test@yopmail.com">test@yopmail.com</a></td>
+<td>The contact's email address. the whole contactMediums.contactMedium.emailContact object will only be present if the contact medium is an email</td>
+</tr>
+<tr>
+<th>isPrimary</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact's email address is the primary email or not</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;contactMediums.contactMedium.emailContact.emailRequested&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>email</th>
+<td>String</td>
+<td><a href="mailto:test2@yopmail.com">test2@yopmail.com</a></td>
+<td>When the contact adds a new email or changes the existing one, it is first processed as a "requested" email.<br><br>
+			The contact will then receive an email to confirm the new one.</td>
+</tr>
+<tr>
+<th>status</th>
+<td>String</td>
+<td>Waiting</td>
+<td>The status of the requested email. When the contact confirms the requested email via the link in the email he received, the changes will apply and the emailRequested object will be empty.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/contactMediums.contactMedium.emailContact.emailRequested&gt;</span></p>
+<p><span class="text--small">&lt;/contactMediums.contactMedium.emailContact&gt;</span></p>
+<p><span class="text--small">&lt;contactMediums.contactMedium.postalAddress&gt;</span></p>
+<p>&nbsp;</p>
+<table>
+<tbody>
+<tr>
+<th>address1</th>
+<td>String</td>
+<td>4 RUE DE PARIS</td>
+<td>The contact's address. the whole contactMediums.contactMedium.postalAddress object will only be present if the contact medium is a postal address</td>
+</tr>
+<tr>
+<th>address2</th>
+<td>String</td>
+<td>ALLEE DES FLEURS</td>
+<td>The contact's address2.</td>
+</tr>
+<tr>
+<th>address2</th>
+<td>String</td>
+<td>DIGICODE 4565</td>
+<td>The contact's address3.</td>
+</tr>
+<tr>
+<th>zipCode</th>
+<td>String</td>
+<td>75004</td>
+<td>The zipCode or postalCode.</td>
+</tr>
+<tr>
+<th>zipCodeExtension</th>
+<td>String</td>
+<td>N/A</td>
+<td>Maybe for some Countries that have extensions.</td>
+</tr>
+<tr>
+<th>city</th>
+<td>String</td>
+<td>PARIS</td>
+<td>The city</td>
+</tr>
+<tr>
+<th>countryCode</th>
+<td>String</td>
+<td>FR</td>
+<td>The country code. See&nbsp;<a href="/api-catalog/easy-customer/referentials">Countries Referential</a>&nbsp;to view the list of countries and their translations</td>
+</tr>
+<tr>
+<th>stateCode</th>
+<td>String</td>
+<td>USCA</td>
+<td>The state code. See&nbsp;<a href="/api-catalog/easy-customer/referentials">States Referential</a>&nbsp;to view the list of states and their translations</td>
+</tr>
+<tr>
+<th>isAsBilling</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact's address is for billing purposes or not</td>
+</tr>
+<tr>
+<th>isPrimary</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact's address is the primary address or not</td>
+</tr>
+<tr>
+<th>intraCommunityVat</th>
+<td>String</td>
+<td>N/A</td>
+<td>For professional contexts, the contact's intra-community vat tax number for this address (Europe only)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/contactMediums.contactMedium.postalAddress&gt;</span></p>
+<p><span class="text--small">&lt;contactMediums.contactMedium.telephoneNumber&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>isPrimary</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the contact's telephone is the primary or not</td>
+</tr>
+<tr>
+<th>phoneNumber</th>
+<td>String</td>
+<td>676547332</td>
+<td>The contact's telephone number. the whole contactMediums.contactMedium.telephoneNumber object will only be present if the contact medium is a telephone</td>
+</tr>
+<tr>
+<th>phonePrefix</th>
+<td>String</td>
+<td>33</td>
+<td>the&nbsp;<a href="/api-catalog/easy-customer/referentials">International prefix</a>&nbsp;for this telephone number</td>
+</tr>
+<tr>
+<th>phoneType</th>
+<td>String</td>
+<td>Personal</td>
+<td>Redondant with the contextType above. -- To Clean in V3 ?</td>
+</tr>
+<tr>
+<th>phoneExtension</th>
+<td>String</td>
+<td>N/A</td>
+<td>Maybe for some Countries that have extensions</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/contactMediums.contactMedium.telephoneNumber&gt;</span></p>
+<p><span class="text--small">&lt;contactMediums.contactMedium.socialNetwork&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>token</th>
+<td>String</td>
+<td>&nbsp;</td>
+<td>access token for the social network</td>
+</tr>
+<tr>
+<th>tokenDate</th>
+<td>String</td>
+<td>&nbsp;</td>
+<td>tokenDate for the social network</td>
+</tr>
+<tr>
+<th>address</th>
+<td>String</td>
+<td>&nbsp;</td>
+<td>address for the social network</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/contactMediums.contactMedium.socialNetwork&gt;</span></p>
+<p><span class="text--small">&lt;/contactMediums.contactMedium&gt;</span></p>
+<p><span class="text--small">&lt;/contactMediums&gt;</span></p>
+<p><span class="text--small">&lt;loyalty&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.balances&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>currentNightsBalance</th>
+<td>Int</td>
+<td>12</td>
+<td>Number of nights since Jan 1rst</td>
+</tr>
+<tr>
+<th>currentStaysBalance</th>
+<td>Int</td>
+<td>1</td>
+<td>Number of stays since Jan 1rst</td>
+</tr>
+<tr>
+<th>nightsSpentOnTierUpdate</th>
+<td>Int</td>
+<td>12</td>
+<td>Number of nights earned for the last tier update</td>
+</tr>
+<tr>
+<th>pointsEarnedOnTierUpdate</th>
+<td>Int</td>
+<td>6250</td>
+<td>Number of status points earned for the last tier update</td>
+</tr>
+<tr>
+<th>nbNightsToNextTiering</th>
+<td>Int</td>
+<td>18</td>
+<td>Number of nights required to obtain the next tier level</td>
+</tr>
+<tr>
+<th>nbPointsToNextTiering</th>
+<td>Int</td>
+<td>750</td>
+<td>Number of status points required to obtain the next tier level</td>
+</tr>
+<tr>
+<th>nbPoints</th>
+<td>Int</td>
+<td>10250</td>
+<td>Number of reward points</td>
+</tr>
+<tr>
+<th>nbPointsEarnLast12Months</th>
+<td>Int</td>
+<td>6250</td>
+<td>Number of status points earned since Jan 1st (bad naming here, follow the description...)</td>
+</tr>
+<tr>
+<th>fastTrackedStatusNights</th>
+<td>Int</td>
+<td>17</td>
+<td>Total number of status nights earned through FastTrack bonuses. They are included in the currentNightsBalance.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.balances&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.memberInfo&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>locked</th>
+<td>Boolean</td>
+<td>false</td>
+<td>Indicates if the loyalty account is locked.<br><br>
+			locked accounts can continue to earn points but cannot burn them. Applies to the loyalty card only, not subscription cards.</td>
+</tr>
+<tr>
+<th>displayBurnOnline</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates if the loyalty member can burn points online.<br><br>
+			Requires 2000 points and a non locked account, and eventually T&amp;Cs must be signed (see the delegate option in the input section).</td>
+</tr>
+<tr>
+<th>memberPhysicalCard</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates if the loyalty member has specifically asked to receive a physical loyalty card, instead of a digital one</td>
+</tr>
+<tr>
+<th>logo</th>
+<td>String</td>
+<td>0</td>
+<td>The logo on the card.<br><br>
+			Standard("0"), Sofitel("1"), MeetingPlanner("2"), Fairmont("3"), Raffles("4");</td>
+</tr>
+<tr>
+<th>pointsExpirationDate</th>
+<td>Date</td>
+<td>2020-05-21</td>
+<td>The loyalty account's reward points expiration date. Applies to the whole balance of reward points. Each time the member earns points by staying in a hotel, the expiration date is postponed by a year</td>
+</tr>
+<tr>
+<th>meetingPlannerAuthorizationEndDate</th>
+<td>Date</td>
+<td>2021-05-21</td>
+<td>For members with the Meeting Planner option, the expiration date of the Meeting Planner option.<br><br>
+			Meeting planner is valid for 2 years after registration</td>
+</tr>
+<tr>
+<th>loyaltyTermsAndConditionsAcceptanceDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>The date of T&amp;C acceptance from the member. When enrolling from accorhotels.com, the contact is forced to sign his T&amp;Cs, whereas when he is enrolled from another channel on his behalf, he receives an email and is asked to sign the T&amp;Cs.</td>
+</tr>
+<tr>
+<th>qrCode</th>
+<td>String</td>
+<td>too long to show an example</td>
+<td>To be developped in V3. The QrCode of the member's active loyalty card.</td>
+</tr>
+<tr>
+<th>nextTiering</th>
+<td>String</td>
+<td>Gold</td>
+<td>The member's next tiering</td>
+</tr>
+<tr>
+<th>allTypesAwardEligibility</th>
+<td>String</td>
+<td>ELIGIBLE</td>
+<td><strong>V2 ONLY&nbsp;</strong>- this attribute will be moved to loyalty.awardTypes in V3<br><br>
+			&nbsp;
+<ul class="list">
+<li>IF the account is not locked and T&amp;Cs are signed : allTypesAwardEligibility = "ELIGIBLE"</li>
+<li>
+<ul class="list">
+<li>ELSE</li>
+<li>IF the account is locked : allTypesAwardEligibility = "MemberAccountIsLocked"</li>
+<li>ELSE, IF T&amp;Cs aren't signed : allTypesAwardEligibility = "‘NotAcceptedTermsAndConditions’"</li>
+</ul>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th>userHashKey</th>
+<td>String</td>
+<td>too long to show an example</td>
+<td>Security hash to allow members to burn points on the online shop (aka collinson, aka barraca, aka eshop). Retrieved within ACCOR's connection widget</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.memberInfo&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.links&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.links.link&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>key</th>
+<td>String</td>
+<td>BurnVouchers</td>
+<td>A list of links that can be displayed to the member. They are defined according to the member's context (ability to burn, signed T&amp;Cs, existence of a subscription card etc.)</td>
+</tr>
+<tr>
+<th>value</th>
+<td>String</td>
+<td><a href="https://s-leclub.accorhotels.com/burnVouchers">https://s-leclub.accorhotels.com/burnVouchers</a></td>
+<td>the URL</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;/loyalty.links.link&gt;</p>
+<p>&lt;/loyalty.links&gt;</p>
+<p>&lt;loyalty.loyaltyCards&gt;</p>
+<table>
+<tbody>
+<tr>
+<th>statusGiftEligibility</th>
+<td>String</td>
+<td>DonorTCNotValidated</td>
+<td>Check in this specific order :
+<ul class="list">
+<li>at least 1 card in family = "Loyalty" with endDate &gt; today OR endDate = null (classic cards don't expire)<br><br>
+				if KO : "NoCardHolderDonorPmid"</li>
+<li>at least 1 card with productCode IN (3081035,3081036,3084091) //LCAH Limitless / LCAH Diamond / Accor+ Diamond<br><br>
+				if KO : "DonorNoStatusGift"</li>
+<li>if member_info.locked = false :<br><br>
+				if KO : "DonorNotOpen"</li>
+<li>member_info.loyaltyTermsAndConditionsAcceptanceDate != null<br><br>
+				if KO : "DonorTCNotValidated"</li>
+<li>at least 1 card loyalty has a statusGift with a beneficiaryPmid null (statusGift not gifted yet)<br><br>
+				if KO : "DonorNoStatusGift"</li>
+<li>if no KO (OK) : "ELIGIBLE"</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.loyaltyCards.card&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>cardNumber</th>
+<td>String</td>
+<td>30810322404265AL</td>
+<td>the member's card number. Contains productCode (3081032) + PMID (2404265A) + Luhn Key (L).<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>beginDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>the member's card begin date</td>
+</tr>
+<tr>
+<th>endDate</th>
+<td>Date</td>
+<td>2020-05-21</td>
+<td>the member's card expiration date. the Classic card never expires so there is no endDate</td>
+</tr>
+<tr>
+<th>isLastActiveCard</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the member's card is the last active card.<br><br>
+			Only one loyalty card can be active at a specified moment and it will not be expired. Indeed, when the card expires, a new one will automatically be created with the appropriate tier level.<br><br>
+			However, a Subscription card can be the last active card but at the same time be expired</td>
+</tr>
+<tr>
+<th>isPrintable</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the member's card is printable.<br><br>
+			When the card is printable, the member will be allowed to ask for a physical (stamped) version of his card</td>
+</tr>
+<tr>
+<th>stampedName</th>
+<td>String</td>
+<td>JOHN SMITH</td>
+<td>Indicates the name printed on the card. Generally it will be the first name and last name of the member at the time of the card's creation<br><br>
+			However, the name can be truncated when it's too long or can be changed in case of an homonym</td>
+</tr>
+<tr>
+<th>companyStampedName</th>
+<td>String</td>
+<td>DECATHLON</td>
+<td>Indicates the name of the company printed on the card, when the card is a company subscription card.<br><br>
+			Only applies to subscription card, purchased in group by a company</td>
+</tr>
+<tr>
+<th>termsAndConditionsAcceptanceDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>Only applies to subscription cards. Represents the date of acceptance of the sales T&amp;Cs (CGV in french)<br><br>
+			To not be confused with loyaltyTermsAndConditionsAcceptanceDate in loyalty.memberInfo, which represents the date of acceptance of the loyalty program's T&amp;Cs (CGU in french)</td>
+</tr>
+<tr>
+<th>duplicationStatus</th>
+<td>String</td>
+<td>CARD_BEING_SENT</td>
+<td>Indicates the status of the card beeing stamped. If the card was already issued, or in the process of beeing issued, the duplicationStatus will be "ELIGIBLE_TO_CARD_DUPLICATE".<br><br>
+			In this case, the member can ask again for his card to be duplicated.<br><br>
+			If the card has already been processed in stamping and is beeing sent to the member, the duplicationStatus will be "CARD_BEING_SENT"</td>
+</tr>
+<tr>
+<th>temporary</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Only applies to subscription cards. in some hotels, members can ask at the desk to register to a subscription card. The staff will enroll the member and create a "temporary" subscription card, which will need to be finalized and payed by the member after receiving a confirmation email</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.loyaltyCards.card.cardProduct&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>productCode</th>
+<td>String</td>
+<td>3081032</td>
+<td>The card's product code.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productLabel</th>
+<td>String</td>
+<td>Le Club AccorHotels Silver</td>
+<td>The card's product label.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productBin</th>
+<td>String</td>
+<td>308103</td>
+<td>The card's product BIN.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productTier</th>
+<td>String</td>
+<td>Silver</td>
+<td>The card's product tier.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productType</th>
+<td>String</td>
+<td>Le Club AccorHotels</td>
+<td>The card's product type.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>cardCodeTARS</th>
+<td>String</td>
+<td>A2</td>
+<td>The card's codification in ACCOR's reservation system (TARS).<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>active</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates if the card product is still active. Usually, when a card product expires, existing card holders will be migrated to a new type.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.loyaltyCards.card.cardProduct&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.loyaltyCards.card.statusGift&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>beneficiaryCardNumber</th>
+<td>String</td>
+<td>30810322404265AL</td>
+<td>Valued once the status gift is effectively gifted.<br><br>
+			the beneficiary's card number. Contains productCode (3081032) + PMID (2404265A) + Luhn Key (L).<br><br>
+			See&nbsp;STATUS_GIFT ACTION&nbsp;to have a functional overview of the feature See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>beneficiaryPmid</th>
+<td>String</td>
+<td>1551042A</td>
+<td>Valued once the status gift is effectively gifted.<br><br>
+			Personal Member Identification number of the beneficiary.</td>
+</tr>
+<tr>
+<th>beneficiaryStatusExpirationDate</th>
+<td>Date</td>
+<td>2019-10-04</td>
+<td>Valued once the status gift is effectively gifted.<br><br>
+			Expiration Date of the gifted card.</td>
+</tr>
+<tr>
+<th>giftExpirationDate</th>
+<td>Date</td>
+<td>2019-10-04</td>
+<td>Expiration Date of the card to be gifted.</td>
+</tr>
+<tr>
+<th>statusGiftDate</th>
+<td>Date</td>
+<td>2019-06-04</td>
+<td>Valued once the status gift is effectively gifted.<br><br>
+			Date of when the status was gifted</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.loyaltyCards.card.statusGift.givenCardProduct&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>productCode</th>
+<td>String</td>
+<td>3081032</td>
+<td>The card's product code.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productLabel</th>
+<td>String</td>
+<td>Le Club AccorHotels Silver</td>
+<td>The card's product label.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productBin</th>
+<td>String</td>
+<td>308103</td>
+<td>The card's product BIN.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productTier</th>
+<td>String</td>
+<td>Silver</td>
+<td>The card's product tier.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>productType</th>
+<td>String</td>
+<td>Le Club AccorHotels</td>
+<td>The card's product type.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>cardCodeTARS</th>
+<td>String</td>
+<td>A2</td>
+<td>The card's codification in ACCOR's reservation system (TARS).<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+<tr>
+<th>active</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates if the card product is still active. Usually, when a card product expires, existing card holders will be migrated to a new type.<br><br>
+			See&nbsp;<a href="/api-catalog/easy-customer/referentials">Cards Referential</a>&nbsp;to view the list of loyalty and subscription cards and their characteristics</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.loyaltyCards.card..statusGift.givenCardProduct&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.loyaltyCards.card.statusGift&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.loyaltyCards.card.cardLinks&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.loyaltyCards.card.cardLinks.link&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>key</th>
+<td>String</td>
+<td>CardFinalization</td>
+<td>A list of links that can be displayed to the member, related to the card. They are defined according to the member's card context (temporary, signed T&amp;Cs etc.)</td>
+</tr>
+<tr>
+<th>value</th>
+<td>String</td>
+<td><a href="https://s-leclub.accorhotels.com/enroll">https://s-leclub.accorhotels.com/enroll</a></td>
+<td>the URL</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.loyaltyCards.card.cardLinks.link&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.loyaltyCards.card.cardLinks&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.loyaltyCards.card&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.loyaltyCards&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.subscriptionCards&gt;</span></p>
+<p>same object as loyalty.loyaltyCards. For readability reasons, loyalty cards and subscription cards are seperated in 2 different entries, but are described with the same attributes.<br><br>
+a subscription card does not give loyalty points (no earn, no burn). Instead, it is a purchased card that gives reductions on each stay for a limited period of time.</p>
+<p><span class="text--small">&lt;/loyalty.subscriptionCards&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.cobrandedRateCards&gt;</span></p>
+<p>same object as loyalty.loyaltyCards. For readability reasons, coBranded Rate Cards are seperated in a different node, but are described with the same attributes.<br><br>
+A cobranded rate card is a cobranded card that is associated with a rate code in the reservation system. therefore, they are seperated from loyalty and other cobranded cards for easier processing</p>
+<p><span class="text--small">&lt;/loyalty.cobrandedRateCards&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.coBrandedCards&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.coBrandedCards.coBrandedCard&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>subscriptionDate</th>
+<td>Date</td>
+<td>2019-02-02</td>
+<td>Date of subscription to the co-branded card.<br><br>
+			A co-branded card is a retail merchant credit card that is issued in partnership with ACCOR and branded with ACCOR's logo. Such cards can earn their users rewards points when they make purchases with the card.<br><br>
+			Will include Mighty cards</td>
+</tr>
+<tr>
+<th>partnerName</th>
+<td>String</td>
+<td>CIMB NIAGA</td>
+<td>The partner's name</td>
+</tr>
+<tr>
+<th>programmeName</th>
+<td>String</td>
+<td>CIMB ACCOR WORLD CARD MANUEL</td>
+<td>The partner's progrmame name</td>
+</tr>
+<tr>
+<th>countryCode</th>
+<td>String</td>
+<td>INDONESIA</td>
+<td>The partner's country</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.coBrandedCards.coBrandedCard&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.coBrandedCards&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.partnerCards&gt;</span></p>
+<p>In development for 2022</p>
+<p><span class="text--small">&lt;/loyalty.partnerCards&gt;</span></p>
+<p>&nbsp;</p>
+<p><span class="text--small">&lt;loyalty.linkPartners&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>partnerCode</th>
+<td>String</td>
+<td>QF</td>
+<td>The partnerCode in the loyalty system. There will be&nbsp;linkPartners node for each partner that allows linking with the ALL program</td>
+</tr>
+<tr>
+<th>linkEligible</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the member can link to the parther</td>
+</tr>
+<tr>
+<th>uneligibilityReason</th>
+<td>String</td>
+<td>LINKED_ACCOUNT_ALREADY_EXISTS</td>
+<td><strong>LOYALTY_ACCOUNT_ERROR </strong>:&nbsp;Error validating ALL Loyalty Account.<br><br>
+			<strong>LINKED_ACCOUNT_ALREADY_EXISTS </strong><span>: Account member already linked to this Cross Rewards Partnership Program.<br><br>
+			<strong>ELIGIBLE_CHANGE_FOR_ONGOING_LINK_ACCOUNT </strong>:&nbsp;Account member already linked to another Cross Rewards Partnership Program and eligible to change to this Cross Rewards after unlinking process.</span><br><br>
+			<strong>ANOTHER_ONGOING_LINK_ACCOUNT </strong>:&nbsp;Account member already linked to another Cross Rewards Partnership Program.<br><br>
+			<strong>LOYALTY_ACCOUNT_UNLINKED_COMMITTED :&nbsp;</strong>Account member already unlinked but not eligible to change to this <span>CrossRewards</span><span> Partnership Program.</span><br><br>
+			&nbsp;</td>
+</tr>
+<tr>
+<th>linkEligibleDate</th>
+<td>Date</td>
+<td>true</td>
+<td>The member is commited to the&nbsp;Cross Rewards Partnership Program until&nbsp;linkEligibleDate</td>
+</tr>
+<tr>
+<th>isSwitchable</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Only usefull when linkEligible = false.<br><br>
+			Indicates whether the member is allowed to switch to another&nbsp;Cross Rewards Partnership Program (true), or if he is still commited to the other (false)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.linkPartners.accorAdvantagesEligibility&gt;&nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>key</th>
+<td>String</td>
+<td>wineClub</td>
+<td>for a given partner, a list of advantages the member would be eligible to if he chose to link to this partner.<br><br>
+			Important note :&nbsp;Only represents the ALL eligibility from ACCOR's loyalty programme's perspective. This does not represent the "realised" advantages, once linked to the partner.</td>
+</tr>
+<tr>
+<th>value</th>
+<td>String</td>
+<td>false</td>
+<td>
+<p>The key/value structure will be the same for each partner. However, since we are in a "key/value" model, the keys will have to be described for each partner.</p>
+<p>Qantas :</p>
+<p>-&nbsp;wineClub : true/false<br><br>
+			-&nbsp;fastTrack :&nbsp;true/false<br><br>
+			-&nbsp;doubleDipping :&nbsp;DDFLIGHT00 / DDFLIGHT05 / DDFLIGHT10</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.linkPartners.accorAdvantagesEligibility&gt;</span><br><br>
+<span class="text--small">&lt;/loyalty.linkPartners&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.freenights&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>isEligible</th>
+<td>Boolean</td>
+<td>true</td>
+<td>V3 Only, not in V2. Indicates whether a member has REDEEMABLE freenights that can be used</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.freenights.freenight&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>285843</td>
+<td>Technical ID of the freenight<br><br>
+			Freenights are only earned with ACCOR PLUS cards in the ASPAC region.</td>
+</tr>
+<tr>
+<th>creationDate</th>
+<td>DateTime</td>
+<td>2019-04-15T13:45:07.083Z</td>
+<td>UTC time of creation of the freenight</td>
+</tr>
+<tr>
+<th>expirationDate</th>
+<td>Date</td>
+<td>2020-04-15</td>
+<td>The freenight's expiration date</td>
+</tr>
+<tr>
+<th>modificationDate</th>
+<td>DateTime</td>
+<td>2019-04-15T13:45:07.083Z</td>
+<td>UTC time of the freenight's last modification date</td>
+</tr>
+<tr>
+<th>checkInDate</th>
+<td>Date</td>
+<td>2019-04-30</td>
+<td>Only applies to freenights with status = "REDEEMED".<br><br>
+			Indicates the checkin date of the stay for which the freenight was used</td>
+</tr>
+<tr>
+<th>checkOutDate</th>
+<td>Date</td>
+<td>2019-05-12</td>
+<td>Only applies to freenights with status = "REDEEMED".<br><br>
+			Indicates the checkout date of the stay for which the freenight was used</td>
+</tr>
+<tr>
+<th>cancellationDate</th>
+<td>DateTime</td>
+<td>2019-04-15T13:45:07.083Z</td>
+<td>Only applies to freenights with status = "CANCELLED".<br><br>
+			UTC time of the freenight's cancellation date</td>
+</tr>
+<tr>
+<th>updateStatusDate</th>
+<td>DateTime</td>
+<td>2019-04-18T14:12:07.608Z</td>
+<td>UTC time of the freenight's last update on the status</td>
+</tr>
+<tr>
+<th>status</th>
+<td>String</td>
+<td>REDEEMABLE</td>
+<td>REDEEMABLE : the member has been rewarded with a freenight and can be used<br><br>
+			EXPIRED : the freenight has expired<br><br>
+			CANCELLED : the freenight was cancelled<br><br>
+			BLOCKED : the member has made a reservation using the freenight<br><br>
+			BOOKED : the reservation has been payed, processed and validated in the reservation system<br><br>
+			REDEEMED : the member stayed in the hotel and the freenight is effectively redeemed</td>
+</tr>
+<tr>
+<th>cancellationOrigin</th>
+<td>String</td>
+<td>DIRECT_WEB</td>
+<td>Only applies to freenights with status = "CANCELLED".<br><br>
+			the origin of the cancellation : HOTEL_CALLCENTER, DIRECT_WEB</td>
+</tr>
+<tr>
+<th>cancellationReason</th>
+<td>String</td>
+<td>USER_WITHOUT_RECREDIT</td>
+<td>Only applies to freenights with status = "CANCELLED".<br><br>
+			the reason of the cancellation : TECHNICAL, USER_WITHOUT_RECREDIT, USER_WITH_RECREDIT</td>
+</tr>
+<tr>
+<th>cancellationNumber</th>
+<td>String</td>
+<td>0236</td>
+<td>Only applies to freenights with status = "CANCELLED".<br><br>
+			The freenight's cancellation number</td>
+</tr>
+<tr>
+<th>hotelName</th>
+<td>String</td>
+<td>PULLMAN ABIDJAN</td>
+<td>Only applies to freenights with status = "REDEEMED".<br><br>
+			The hotel's name where the freenight was redeemed</td>
+</tr>
+<tr>
+<th>hotelCode</th>
+<td>String</td>
+<td>5652</td>
+<td>Only applies to freenights with status = "REDEEMED".<br><br>
+			The hotel's code where the freenight was redeemed</td>
+</tr>
+<tr>
+<th>tarsFileNumber</th>
+<td>String</td>
+<td>DDLBHWRS</td>
+<td>Only applies to freenights with status = "REDEEMED".<br><br>
+			The file number of the reservation in ACCOR's reservation system (TARS)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.freenights.freenight&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.freenights&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.awardTypes&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>allTypesAwardEligibility</th>
+<td>String</td>
+<td>ELIGIBLE</td>
+<td>V3 Only. For V2, check loyalty.memberInfo.allTypesAwardEligibility
+<ul class="list">
+<li>
+<ul class="list">
+<li>IF the account is not locked and T&amp;Cs are signed</li>
+<li>allTypesAwardEligibility = "ELIGIBLE"</li>
+</ul>
+</li>
+<li>
+<ul class="list">
+<li>ELSE</li>
+<li>IF the account is locked : allTypesAwardEligibility = "MemberAccountIsLocked"</li>
+<li>ELSE, IF T&amp;Cs aren't signed : allTypesAwardEligibility = "‘NotAcceptedTermsAndConditions’"</li>
+</ul>
+</li>
+</ul>
+<p>			BEWARE : this attribute will be moved to loyalty.awardTypes in V3.</p></td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.awardTypes.awardType&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>type</th>
+<td>String</td>
+<td>SNU</td>
+<td>The award's type in the loyalty system's codification (LEAH)<br><br>
+			For the moment, there are only SNU awards but this model anticipates other types of awards</td>
+</tr>
+<tr>
+<th>awardTypeName</th>
+<td>String</td>
+<td>Suite Night Upgrade</td>
+<td>The award's type name</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.awardTypes.awardType.awards&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.awardTypes.awardType.awards.award&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>awardId</th>
+<td>String</td>
+<td>D1359782A-19-F2</td>
+<td>The award's technical Id in the loyalty system (LEAH)</td>
+</tr>
+<tr>
+<th>creationCause</th>
+<td>String</td>
+<td>SNU_26000</td>
+<td>Indicates what triggered the creation of the award (points, nights, platinum card...)</td>
+</tr>
+<tr>
+<th>creationDate</th>
+<td>DateTime</td>
+<td>2019-05-21T08:21:55Z</td>
+<td>UTC time of the awards's creation in LEAH</td>
+</tr>
+<tr>
+<th>updateDate</th>
+<td>DateTime</td>
+<td>2019-05-21T08:21:55Z</td>
+<td>UTC time of the awards's last update in LEAH</td>
+</tr>
+<tr>
+<th>expirationDate</th>
+<td>Date</td>
+<td>2020-12-31</td>
+<td>The awards's expiration date</td>
+</tr>
+<tr>
+<th>status</th>
+<td>String</td>
+<td>REDEEMABLE</td>
+<td>REDEEMABLE : the member has been rewarded with an award and can be used<br><br>
+			EXPIRED : the award has expired<br><br>
+			CANCELLED : the award was cancelled<br><br>
+			BLOCKED : the member has made a reservation using the award<br><br>
+			BOOKED : the reservation has been payed, processed and validated in the reservation system<br><br>
+			REDEEMED : the member stayed in the hotel and the award is effectively redeemed</td>
+</tr>
+<tr>
+<th>cancellationDate</th>
+<td>DateTime</td>
+<td>2019-05-21T08:21:55Z</td>
+<td>The awards's cancellation date</td>
+</tr>
+<tr>
+<th>cancellationReason</th>
+<td>String</td>
+<td>USER</td>
+<td>The awards's cancellation reason</td>
+</tr>
+<tr>
+<th>triggedDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>The date of the event that triggered the obtention of the award</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.awardTypes.awardType.awards.award.stayDetail&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>ookingValueDate</th>
+<td>Date</td>
+<td>2019-04-02</td>
+<td>The stayDetail only applies to awards with status BLOCKED, BOOKED and REDEEMED.<br><br>
+			Indicates the date of the booking</td>
+</tr>
+<tr>
+<th>bookingCancellationDate</th>
+<td>DateTime</td>
+<td>2019-05-21T08:21:55Z</td>
+<td>The stayDetail only applies to awards with status BLOCKED, BOOKED and REDEEMED.<br><br>
+			Indicates the cancellation date of the booking</td>
+</tr>
+<tr>
+<th>bookingCancellationNumber</th>
+<td>String</td>
+<td>1356489</td>
+<td>Booking cancellation number</td>
+</tr>
+<tr>
+<th>roomNumber</th>
+<td>String</td>
+<td>681984148</td>
+<td>Room number</td>
+</tr>
+<tr>
+<th>checkInDate</th>
+<td>Date</td>
+<td>2019-03-31</td>
+<td>The stay's chekin date</td>
+</tr>
+<tr>
+<th>checkOutDate</th>
+<td>Date</td>
+<td>2019-04-03</td>
+<td>The stay's checkout date</td>
+</tr>
+<tr>
+<th>redemptionDate</th>
+<td>Date</td>
+<td>2019-04-03</td>
+<td>When the award was redeemed</td>
+</tr>
+<tr>
+<th>hotelCode</th>
+<td>String</td>
+<td>0356</td>
+<td>The hotel's code where the award was redeemed</td>
+</tr>
+<tr>
+<th>hotelName</th>
+<td>String</td>
+<td>IBIS BORDEAUX LAC</td>
+<td>The hotel's name where the award was redeemed</td>
+</tr>
+<tr>
+<th>redeemedLoginHL</th>
+<td>String</td>
+<td>JDUPONT</td>
+<td>The login of the hotel employee who redeemed the award through the Hotel Link application</td>
+</tr>
+<tr>
+<th>tarsBookingNumber</th>
+<td>String</td>
+<td>1402040511</td>
+<td>The reservation number in ACCOR's reservation system (TARS)</td>
+</tr>
+<tr>
+<th>tarsFileNumber</th>
+<td>String</td>
+<td>DDLBHWRS</td>
+<td>The file number of the reservation in ACCOR's reservation system (TARS)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.awardTypes.awardType.awards.award.stayDetail&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.awardTypes.awardType.awards.award.repaymentDetail&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>amountInCurrency</th>
+<td>Int</td>
+<td>17654</td>
+<td>amout in local currency multiplied by 10^nbDecimalsCurrency</td>
+</tr>
+<tr>
+<th>amountInEuro</th>
+<td>Int</td>
+<td>20000</td>
+<td>amout in € multiplied by 100 (in cents)</td>
+</tr>
+<tr>
+<th>currency</th>
+<td>Int</td>
+<td>USD</td>
+<td>Currency used for repayment</td>
+</tr>
+<tr>
+<th>nbDecimalsCurrency</th>
+<td>Int</td>
+<td>2</td>
+<td>the number of decimals for the currency (2 for € for example)</td>
+</tr>
+<tr>
+<th>refundDate</th>
+<td>DateTime</td>
+<td>2019-05-21T08:21:55Z</td>
+<td>Date of the refund of the award to the hotel</td>
+</tr>
+<tr>
+<th>refundRate</th>
+<td>Int</td>
+<td>3</td>
+<td>Rate of the refund of the award to the hotel</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.awardTypes.awardType.awards.award.repaymentDetail&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.awardTypes.awardType.awards.award&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.awardTypes.awardType.awards&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>statusPointsForNextAward</th>
+<td>Int</td>
+<td>12500</td>
+<td>The number of status points the member needs to earn before getting a new award of this type.</td>
+</tr>
+<tr>
+<th>nightsForNextAward</th>
+<td>Int</td>
+<td>15</td>
+<td>The number of nights the member needs to do before getting a new award of this type.</td>
+</tr>
+<tr>
+<th>numberOfAwards</th>
+<td>Int</td>
+<td>2</td>
+<td>The number of awards of this type possessed by the member (regardless of their status)</td>
+</tr>
+<tr>
+<th>numberOfRemainingAwards</th>
+<td>Int</td>
+<td>10</td>
+<td>The number of awards of this type that can be earned. The maximum is 12, so this number should be equal to 12 - numberOfAwards</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;<span class="text--small">&lt;/loyalty.awardTypes.awardType&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.awardTypes&gt;</span></p>
+<table>
+<thead>
+	</thead>
+<tbody>
+<tr>
+		</tr>
+<tr>
+		</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.subscribedBonuses&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.subscribedBonuses.subscribedBonus&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>type</th>
+<td>String</td>
+<td>Standard Bonus</td>
+<td><strong>Introduction :</strong><br><br>
+			A subscription to a bonus occurs when a member has been targeted by communication indicating that he can benefit from a bonus. The first step for the member is to subscribe to the bonus by clicking in the email's link except in the case of individual bonuses where the member is automatically subscribed without requiring an action. Then, if the member books and stays within the timeframe set by the bonus's rules, he will earn the bonus points (or nights) defined by the bonus.<br><br>
+			<strong>Bonuses typology :</strong><br><br>
+			<strong>Standard Bonus :</strong>&nbsp;a bonus created by marketing teams for a specific event, targeting a specific segment<br><br>
+			<strong>Individual Bonus :</strong>&nbsp;a bonus that automatically targets pre-defined segments on an individual level (enroll anniversary, points expire in 1 month...)<br><br>
+			<strong>FastTrack:</strong>&nbsp;a bonus that credits members with nights by incrementing their nights counter, according to their loyalty card's tier level, which will allow them to upgrade sooner (fast track)</td>
+</tr>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>9455</td>
+<td>The bonus technical Id in ACCOR's loyalty system (LEAH)</td>
+</tr>
+<tr>
+<th>name</th>
+<td>String</td>
+<td>A667CLUBE0000010419</td>
+<td>The bonus name in ACCOR's loyalty system (LEAH)</td>
+</tr>
+<tr>
+<th>enrollmentDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>When the member subscribed to the bonus (explicitly or implicitly)</td>
+</tr>
+<tr>
+<th>enrollmentDate</th>
+<td>Date</td>
+<td>2019-05-21</td>
+<td>When the member subscribed to the bonus (explicitly or implicitly)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.subscribedBonuses.subscribedBonus.informationBonus&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>nohetoId</th>
+<td>String</td>
+<td>41473</td>
+<td>The bonus's Id in ACCOR's legacy content management system NOHETO (marketing content for the bonus)</td>
+</tr>
+<tr>
+<th>wiseId</th>
+<td>String</td>
+<td>008020</td>
+<td>The bonus's Id in ACCOR's new content management system WISE (marketing content for the bonus)</td>
+</tr>
+<tr>
+<th>individualBonusType</th>
+<td>String</td>
+<td>PREVENT_LOSS_OF_POINTS</td>
+<td>Only applies to bonuses of type "Individual Bonus".<br><br>
+			Indicates the type of the individual bonus</td>
+</tr>
+<tr>
+<th>limitedNumberOfUse</th>
+<td>String</td>
+<td>1</td>
+<td>Only applies to bonuses of type "FastTrack".<br><br>
+			Indicates the number of times the bonus can be used in total (or for the member ? To be checked but my guess is total)</td>
+</tr>
+<tr>
+<th>tarsKeys</th>
+<td>String</td>
+<td>3394,3110,3376,0525,3393;</td>
+<td>A list of TARS keys, separated by commas, to which the bonus applies.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.subscribedBonuses.subscribedBonus.informationBonus&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.subscribedBonuses.subscribedBonus.criteriaBonus&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>bookingBeginDate</th>
+<td>Date</td>
+<td>2015-08-04</td>
+<td>The date after which the reservation needs to be made by the member in order to earn the bonus promise.</td>
+</tr>
+<tr>
+<th>bookingEndDate</th>
+<td>Date</td>
+<td>2015-08-13</td>
+<td>The date before which the reservation needs to be made by the member in order to earn the bonus promise.</td>
+</tr>
+<tr>
+<th>stayBeginDate</th>
+<td>Date</td>
+<td>2015-08-04</td>
+<td>The date after which the checkout needs to happen in order for the member to earn the bonus promise.</td>
+</tr>
+<tr>
+<th>stayEndDate</th>
+<td>Date</td>
+<td>2015-08-13</td>
+<td>The date before which the checkout needs to happen in order for the member to earn the bonus promise.</td>
+</tr>
+<tr>
+<th>minTurnOverStay</th>
+<td>Int</td>
+<td>??</td>
+<td>The minimum amount spent during the stay in order for the member to earn the bonus promise.<br><br>
+			No bonus in production with this type of criteria, but maybe one day.</td>
+</tr>
+<tr>
+<th>stayMinNights</th>
+<td>Int</td>
+<td>2</td>
+<td>The minimum amount of nights of the stay in order for the member to earn the bonus promise.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.subscribedBonuses.subscribedBonus.criteriaBonus&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.subscribedBonuses.subscribedBonus.promiseBonus&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>nbPoints</th>
+<td>Int</td>
+<td>500</td>
+<td>The bonus promises a fixed number of points, in addition to the points earned with the stay</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;loyalty.subscribedBonuses.subscribedBonus.promiseBonus.nbNightsByProduct&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.subscribedBonuses.subscribedBonus.promiseBonus.nbNightsByProduct.nightsForAProduct&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>productCode</th>
+<td>Int</td>
+<td>3081032</td>
+<td>Only applies to bonuses of type "FastTrack".<br><br>
+			The loyalty card's product code to which the bonus promise (nbNights) applies</td>
+</tr>
+<tr>
+<th>productLabel</th>
+<td>String</td>
+<td>Le Club AccorHotels Silver</td>
+<td>Only applies to bonuses of type "FastTrack".<br><br>
+			The loyalty card's product name to which the bonus promise (nbNights) applies</td>
+</tr>
+<tr>
+<th>nbNights</th>
+<td>Int</td>
+<td>3081032</td>
+<td>Only applies to bonuses of type "FastTrack".<br><br>
+			The number of nights the member's night counter will be credited with, if he fulfills the bonus's conditions and for the card specified above<br><br>
+			FastTrack bonuses can be earned multiple times, 1 per tier level. A new stay must be made each time, fulfilling the bonus's conditions.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.subscribedBonuses.subscribedBonus.promiseBonus.nbNightsByProduct.nightsForAProduct&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.subscribedBonuses.subscribedBonus.promiseBonus.nbNightsByProduct&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>nbPointsStay1</th>
+<td>Int</td>
+<td>100</td>
+<td>Some bonuses can be used multiple times as long as they fulfill the bonus's conditions.<br><br>
+			Marketing teams can decide to increment the reward each time to incentivize the member (COME_BACK_MORE_OFTEN_AND_EARN_MORE)<br><br>
+			Here, the number of promised points for the 1rst stay, in addition to the points earned with the stay</td>
+</tr>
+<tr>
+<th>nbPointsStay2</th>
+<td>Int</td>
+<td>200</td>
+<td>The number of promised points for the 2nd stay, in addition to the points earned with the stay</td>
+</tr>
+<tr>
+<th>nbPointsStay3</th>
+<td>Int</td>
+<td>200</td>
+<td>The number of promised points for the 3rd stay, in addition to the points earned with the stay</td>
+</tr>
+<tr>
+<th>nbPointsStay4</th>
+<td>Int</td>
+<td>200</td>
+<td>The number of promised points for the 4th stay, in addition to the points earned with the stay</td>
+</tr>
+<tr>
+<th>multiplyingPointsCoeff</th>
+<td>String</td>
+<td>3</td>
+<td>The promised points will be calculated by multiplying the points earned with the stay by this coefficient.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.subscribedBonuses.subscribedBonus.promiseBonus&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.subscribedBonuses.subscribedBonus&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.subscribedBonuses&gt;</span></p>
+<p><span class="text--small">&lt;loyalty.operations&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>operationDate</th>
+<td>DateTime</td>
+<td>2019-03-25T01:18:36Z</td>
+<td>The loyalty operation date</td>
+</tr>
+<tr>
+<th>transactionDate</th>
+<td>DateTime</td>
+<td>2019-03-25T01:18:36Z</td>
+<td>The date of the transaction that triggered the loyalty operation</td>
+</tr>
+<tr>
+<th>description</th>
+<td>String</td>
+<td>Earn stay: ibis Schiphol Amsterdam Airport</td>
+<td>English description of the operation (no translations available yet)</td>
+</tr>
+<tr>
+<th>nightsCount</th>
+<td>Int</td>
+<td>12</td>
+<td>Number of nights for the operation.<br><br>
+			For type Earn Stay, it's the stay's number of nights<br><br>
+			For type Earn Bonus, it's the number of nights given by the offer to accelerate the tiering process (Fast Track!)</td>
+</tr>
+<tr>
+<th>points</th>
+<td>Int</td>
+<td>106</td>
+<td>Number of reward points for the operation.<br><br>
+			Can be positive (earn) or negative (burn)<br><br>
+			Reward points are the points that can be spent on burn</td>
+</tr>
+<tr>
+<th>statusPoints</th>
+<td>Int</td>
+<td>200</td>
+<td>Number of status points for the operation.<br><br>
+			Can be positive (earn) or negative (burn)<br><br>
+			Status points are the points that are only used for the tiering process.<br><br>
+			Unless an exception is made in the future, only stays can give status points, and special types of courtesy operations.</td>
+</tr>
+<tr>
+<th>type</th>
+<td>String</td>
+<td>EarnStay</td>
+<td>the type of operation.<br><br>
+			List of types TBD EarnStay, EarnBonus, EarnCourtesy, EarnAccelerator, BurnVoucher.................. TBD (if you know who's writing the doc and I forgot and you need the info hit me on skype)</td>
+</tr>
+<tr>
+<th>fileNumber</th>
+<td>String</td>
+<td>321654654</td>
+<td>fileNumber of the stay. Applies to EarnStay (+BurnWithPoints? TBD...)</td>
+</tr>
+<tr>
+<th>cancelled</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Indicates whether the operation has been cancelled or not</td>
+</tr>
+<tr>
+<th>offerCode</th>
+<td>String</td>
+<td>FT343409852</td>
+<td>The code of the offer that triggered the bonus operation.<br><br>
+			Can be used to retrace back to the bonus subscription or fasttrack that allowed a bonus operation for example.</td>
+</tr>
+<tr>
+<th>offerName</th>
+<td>String</td>
+<td>New Year Fast Track</td>
+<td>The name of the offer that triggered the bonus operation.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/loyalty.operations.operation&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty.operations&gt;</span></p>
+<p><span class="text--small">&lt;/loyalty&gt;</span></p>
+<p><span class="text--small">&lt;connexions&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>loginDate</th>
+<td>Date</td>
+<td>2015-04-16</td>
+<td>The last time the contact logged on ACCOR's website</td>
+</tr>
+<tr>
+<th>islastConnexion</th>
+<td>Boolean</td>
+<td>true</td>
+<td>Always True. Welcome Connect only retrieves and exposes the last connexion date</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/connexions&gt;</span></p>
+<p><span class="text--small">&lt;surveys&gt;</span></p>
+<p><span class="text--small">&lt;surveys.aggregates&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>CHECKOUT_AGG</td>
+<td>Each time the customer fills in a new survey after a stay, he will give a global appreciation of the stay (see aggregates node within the survey list).<br><br>
+			This list represents the contact's global (averaged) appreciation of all his stays calculated by datalake.<br><br>
+			The code is the family for which the customer gave an appreciation<br><br>
+			Example : CHECKOUT_AGG =&gt; how did the customer appreciate the checkout process, in average of all his surveys</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Check-out Experience Satisfaction</td>
+<td>Label of the aggregate code in the desired language (default english)</td>
+</tr>
+<tr>
+<th>value</th>
+<td>String</td>
+<td>3</td>
+<td>answer of the customer - note out of 10 averaged for all surveys</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/surveys.aggregates&gt;</span></p>
+<p><span class="text--small">&lt;surveys.survey&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>3ec962fd-9acb-4c4d-8465-6f7041bc95ba</td>
+<td>survey id.<br><br>
+			This list contains all surveys filled after a stay</td>
+</tr>
+<tr>
+<th>file</th>
+<td>String</td>
+<td>SURVEY_AGG_20191104153209.zip</td>
+<td>the file sent by datalake to WCC where the survey comes from</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;surveys.survey.questionAnswers&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>117</td>
+<td>Code of the question in the survey referential managed by trust you and copied in WCC</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Did you experience any problem(s) during your stay?</td>
+<td>Label of the survey question in the desired language (default english)</td>
+</tr>
+<tr>
+<th>answer</th>
+<td>String</td>
+<td>NO</td>
+<td>answer of the customer - can be freetext,rating, date (20180518 07:42:30 = YYYYMMDD HH:MM:SS) or multiple choice.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/surveys.survey.questionAnswers&gt;</span></p>
+<p><span class="text--small">&lt;surveys.survey.aggregates&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>117</td>
+<td>Code of the aggregate in the survey referential managed by trust you and copied in WCC.<br><br>
+			the aggregate is the survey is a list of questions that summarizes the guest's experience by rating specific experiences<br><br>
+			examples : SATISF_BRKFAST_AGG, SATISF_CHECKOUT_AGG, SATISF_LUNCHDINNER_AGG...</td>
+</tr>
+<tr>
+<th>label</th>
+<td>String</td>
+<td>Stay Lunch &amp; Dinner Experience Satisfaction</td>
+<td>Label of the survey "aggregate" question in the desired language (default english)</td>
+</tr>
+<tr>
+<th>value</th>
+<td>String</td>
+<td>9</td>
+<td>answer of the customer - note out of 10 for the experience.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/surveys.survey.aggregates&gt;</span></p>
+<p><span class="text--small">&lt;surveys.survey.stayDetail&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>hotelCode</th>
+<td>String</td>
+<td>8606</td>
+<td>Hotel Code of the stay for which the customer filled in the survey.<br><br>
+			Extracted from survey answers for convenience</td>
+</tr>
+<tr>
+<th>checkInDate</th>
+<td>String</td>
+<td>2017-07-14</td>
+<td>checkInDate : YYYY-MM-DD.<br><br>
+			Extracted from survey answers for convenience</td>
+</tr>
+<tr>
+<th>checkOutDate</th>
+<td>String</td>
+<td>2017-07-15</td>
+<td>checkOutDate : YYYY-MM-DD.<br><br>
+			Extracted from survey answers for convenience</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/surveys.survey.stayDetail&gt;</span></p>
+<p><span class="text--small">&lt;/surveys.survey&gt;</span></p>
+<p><span class="text--small">&lt;/surveys&gt;</span></p>
+<p><span class="text--small">&lt;wallets&gt;</span></p>
+<p><span class="text--small">&lt;wallets.wallet&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>xxx_2-RT0D56</td>
+<td>id of the customer's wallet.<br><br>
+			Customers can add a payment card on AH.com that will be tokenized.<br><br>
+			This list contains only the wallets Ids and status information to allow consumers to know if the customer has a wallet.<br><br>
+			Information on the tokenized payment card(s) contained in the wallet can only be retrieved from the payment system (APSR), using the wallet's id</td>
+</tr>
+<tr>
+<th>status</th>
+<td>String</td>
+<td>Active</td>
+<td>Wallet's status</td>
+</tr>
+<tr>
+<th>startUse</th>
+<td>Date</td>
+<td>2020-02-01</td>
+<td>The day the wallet was activated</td>
+</tr>
+<tr>
+<th>endUse</th>
+<td>Date</td>
+<td>2020-02-11</td>
+<td>The day the wallet was deactivated</td>
+</tr>
+<tr>
+<th>creationDate</th>
+<td>DateTime</td>
+<td>2020-02-11T19:06:00Z</td>
+<td>UTC time of creation of the wallet</td>
+</tr>
+<tr>
+<th>updateDate</th>
+<td>DateTime</td>
+<td>2020-02-11T19:06:00Z</td>
+<td>UTC time of update of the wallet</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/wallets.wallet&gt;</span></p>
+<p><span class="text--small">&lt;/wallets&gt;</span></p>
+<p><span class="text--small">&lt;analytics&gt;</span></p>
+<p><span class="text--small">&lt;analytics.analytic&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>code</th>
+<td>String</td>
+<td>AGG_LASTSTAYBRAND</td>
+<td>Code of the analytics that will be represented below</td>
+</tr>
+<tr>
+<th>description</th>
+<td>String</td>
+<td>list of last stays in each brand where the traveler stayed. Model : key is the brand ; value is the checkInDate (YYYY-MM-DD)</td>
+<td>Explanation of the content in key/value</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;analytics.analytic.data&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>key</th>
+<td>String</td>
+<td>ADG</td>
+<td>key value pair, different for each analytic.code, explained in analytic.description</td>
+</tr>
+<tr>
+<th>value</th>
+<td>String</td>
+<td>2016-07-16</td>
+<td>key value pair, different for each analytic.code, explained in analytic.description</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/analytics.analytic.data&gt;</span></p>
+<p><span class="text--small">&lt;/analytics.analytic&gt;</span></p>
+<p><span class="text--small">&lt;/analytics&gt;</span></p>
+<p><span class="text--small">&lt;cookies&gt;</span></p>
+<p><span class="text--small">&lt;cookies.cookie&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>DateAcceptation</th>
+<td>Date</td>
+<td>2020-02-11</td>
+<td>The date the customer accepted the terms and conditions for having an Accor account</td>
+</tr>
+<tr>
+<th>TypeCookie</th>
+<td>String</td>
+<td>CGU / IB</td>
+<td>AH account T&amp;Cs or Ibis Business TOS</td>
+</tr>
+<tr>
+<th>Version</th>
+<td>DateTime</td>
+<td>CGU_AH_11 | CGU_AH_10 | IB_AH_PROPERSO_10</td>
+<td>The version of accepted T&amp;Cs or TOS</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/cookies.cookie&gt;</span></p>
+<p><span class="text--small">&lt;/cookies&gt;</span></p>
+<p><span class="text--small">&lt;experiencesTracking&gt;</span></p>
+<p><span class="text--small">&lt;experiencesTracking.experienceTracking&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>hotelCode</th>
+<td>String</td>
+<td>0785</td>
+<td>the list of experienceTracking contains 1 entry for each hotelCode where feedback was given on the customer by hotel staff through ACDC.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;experiencesTracking.experienceTracking.experienceTrackingContent&gt; &nbsp; &nbsp; &nbsp;&nbsp;- List</span></p>
+<table>
+<tbody>
+<tr>
+<th>id</th>
+<td>String</td>
+<td>45de81c1-4603-4ca0-a145-eab7a42042d1</td>
+<td>Technical Id : the list of experienceTrackingContent contains 1 entry for each feedback given on the customer by hotel staff through ACDC, for a given hotelCode</td>
+</tr>
+<tr>
+<th>categoryCode</th>
+<td>String</td>
+<td>BAR</td>
+<td>the category code for the experience tracking</td>
+</tr>
+<tr>
+<th>reasonCode</th>
+<td>String</td>
+<td>NEG</td>
+<td>the reason code for the experience tracking</td>
+</tr>
+<tr>
+<th>compensationCode</th>
+<td>String</td>
+<td>EXT</td>
+<td>the compensation code for the experience tracking</td>
+</tr>
+<tr>
+<th>courtesyPoints</th>
+<td>Int</td>
+<td>3000</td>
+<td>the courtesy points given to the member if there was a courtesy related to the issue beeing tracked</td>
+</tr>
+<tr>
+<th>satisfactionCode</th>
+<td>String</td>
+<td>I</td>
+<td>the satisfaction code for the experience tracking</td>
+</tr>
+<tr>
+<th>comment</th>
+<td>String</td>
+<td>comment</td>
+<td>the comment for the experience tracking</td>
+</tr>
+<tr>
+<th>visibility</th>
+<td>String</td>
+<td>A | 0</td>
+<td>A = visible; 0 = logical delete (not visible, deleted by hotel staff or admin)</td>
+</tr>
+<tr>
+<th>languageCode</th>
+<td>String</td>
+<td>fr</td>
+<td>the language code for the experience tracking</td>
+</tr>
+<tr>
+<th>login</th>
+<td>String</td>
+<td>login</td>
+<td>the login who entered the experience tracking</td>
+</tr>
+<tr>
+<th>eventDate</th>
+<td>Date</td>
+<td>2020-01-10</td>
+<td>the event Date when the experience occurred</td>
+</tr>
+<tr>
+<th>checkOutDate</th>
+<td>Date</td>
+<td>2020-01-10</td>
+<td>the checkOut Date when the experience occurred</td>
+</tr>
+<tr>
+<th>creationDate</th>
+<td>DateTime</td>
+<td>2020-05-17T19:44:14.718Z</td>
+<td>UTC creation date when the experience tracking was entered in the system</td>
+</tr>
+<tr>
+<th>updateDate</th>
+<td>DateTime</td>
+<td>2020-05-17T19:44:14.718Z</td>
+<td>UTC update date when the experience tracking was updated in the system for the last time</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/experiencesTracking.experienceTracking.experienceTrackingContent&gt;</span></p>
+<p><span class="text--small">&lt;/experiencesTracking.experienceTracking&gt;</span></p>
+<p><span class="text--small">&lt;/experiencesTracking&gt;</span></p>
+<p><span class="text--small">&lt;tokenConcur&gt;</span></p>
+<table>
+<tbody>
+<tr>
+<th>profilerUrl</th>
+<td>String</td>
+<td><a href="https://www.concursolutions.com/">https://www.concursolutions.com/</a></td>
+<td>the url to concur</td>
+</tr>
+<tr>
+<th>profilerToken</th>
+<td>String</td>
+<td>0_7jEGd8O+k1/6z+7DwLcGP6ecE=</td>
+<td>profiler Token</td>
+</tr>
+<tr>
+<th>profilerTokenExpirationDate</th>
+<td>DateTime</td>
+<td>2021-05-13T14:55:30Z</td>
+<td>profiler Token Expiration Date</td>
+</tr>
+<tr>
+<th>profilerRefreshToken</th>
+<td>String</td>
+<td>0_M1vY62bO298sIpVbctXMdQaGmuYqh</td>
+<td>profiler Refresh Token</td>
+</tr>
+</tbody>
+</table>
+<p><span class="text--small">&lt;/tokenConcur&gt;</span></p>
+<table>
+<thead>
+	</thead>
+<tbody>
+<tr>
+		</tr>
+<tr>
+		</tr>
+<tr>
+		</tr>
+<tr>
+		</tr>
+</tbody>
+</table>
+<table>
+<thead>
+	</thead>
+<tbody>
+<tr>
+		</tr>
+<tr>
+		</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+</div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+    </div>
+                </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/125","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ip_navigation":{"dom_element":""},"ajaxTrustedUrl":{"\/search\/node":true},"api_reference_version":{"options":{"122":"4.0.0"},"current_node":"125"},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_LCuqyF4wStC-2hMiCejRvDbX7giSmL9rgkgG1qsCz5k.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_o2Y2M-ZiVUv6qr9NLrzpTWBE7gWLCgFb5tILRKckbZ4.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9UNEOgzAI_CFdP4nQFjtiLQ1lZu7rp3HRLUt84e64gwQwBFGHW-2xhPsKmcvYOjwNiNxqxkBgyimRfswsiUs_ScS8dwArg9JASiWQ-1HQHr4FZU9HtoLHNpK5k1550DiSRwWTlDJ1YaTItqW3mchS3MFug0oxKrGLFV6kAklxZltcyuIx982W9c70Z3-LdbHxTLA_5Do5DPzsJjSZxO3wBuN5iRA"></script>
+
+  </body>
+</html>

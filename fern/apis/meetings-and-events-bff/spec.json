@@ -1,0 +1,369 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Meetings and Events BFF",
+    "version": "1.0.0",
+    "description": "Back for front of the Meetings & Events website (GraphQL + REST upload endpoints)",
+    "contact": {
+      "name": "Oner ASLAN",
+      "email": "oner.aslan@accor.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.accor.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "GraphQL",
+      "description": "GraphQL endpoint of the BFF"
+    },
+    {
+      "name": "Attachments",
+      "description": "Presigned S3 URLs for RFP attachments"
+    },
+    {
+      "name": "Geo",
+      "description": "Geolocation of the caller"
+    }
+  ],
+  "paths": {
+    "/bff/meeting-and-events/v1/graphql": {
+      "post": {
+        "summary": "GraphQL endpoint",
+        "operationId": "graphql",
+        "tags": [
+          "GraphQL"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  },
+                  "operationName": {
+                    "type": "string"
+                  },
+                  "variables": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "GraphQL response (errors are carried in the body)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bff/meeting-and-events/v1/rest/api/upload/presign": {
+      "post": {
+        "summary": "Get a presigned upload URL",
+        "operationId": "presignUpload",
+        "tags": [
+          "Attachments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TargetEnv"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "filename",
+                  "mimetype",
+                  "size"
+                ],
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  },
+                  "mimetype": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Presigned upload URL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid file"
+          }
+        }
+      }
+    },
+    "/bff/meeting-and-events/v1/rest/api/upload/presign/{fileId}": {
+      "delete": {
+        "summary": "Get a presigned delete URL",
+        "operationId": "presignDelete",
+        "tags": [
+          "Attachments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FileId"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "s3Key": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Presigned delete URL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "File not found"
+          }
+        }
+      }
+    },
+    "/bff/meeting-and-events/v1/rest/api/upload/presign/download/{fileId}": {
+      "get": {
+        "summary": "Get a presigned download URL",
+        "operationId": "presignDownload",
+        "tags": [
+          "Attachments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FileId"
+          },
+          {
+            "name": "s3Key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Presigned download URL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "File not found"
+          }
+        }
+      }
+    },
+    "/bff/meeting-and-events/v1/rest/api/s3-proxy/{s3Key}": {
+      "put": {
+        "summary": "Upload a file through the BFF S3 proxy",
+        "operationId": "s3ProxyUpload",
+        "tags": [
+          "Attachments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/S3Key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "*/*": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "File stored"
+          },
+          "403": {
+            "description": "Invalid or expired signature"
+          }
+        }
+      },
+      "get": {
+        "summary": "Download a file through the BFF S3 proxy",
+        "operationId": "s3ProxyDownload",
+        "tags": [
+          "Attachments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/S3Key"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File content",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid or expired signature"
+          },
+          "404": {
+            "description": "File not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a file through the BFF S3 proxy",
+        "operationId": "s3ProxyDelete",
+        "tags": [
+          "Attachments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/S3Key"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "File deleted"
+          },
+          "403": {
+            "description": "Invalid or expired signature"
+          }
+        }
+      }
+    },
+    "/bff/meeting-and-events/v1/rest/geo/me": {
+      "get": {
+        "summary": "Geolocation of the caller",
+        "operationId": "geoMe",
+        "tags": [
+          "Geo"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TargetEnv"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Country and city of the caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "TargetEnv": {
+        "name": "x-target-env",
+        "in": "header",
+        "required": false,
+        "description": "Sub-environment of the BFF (preproduction, preproduction2). Defaults to preproduction.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preproduction",
+            "preproduction2"
+          ]
+        }
+      },
+      "AcceptLanguage": {
+        "name": "Accept-Language",
+        "in": "header",
+        "required": false,
+        "description": "Locale of the response (en, fr, de, es, it, pl, pt). Defaults to fr.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "FileId": {
+        "name": "fileId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "S3Key": {
+        "name": "s3Key",
+        "in": "path",
+        "required": true,
+        "description": "Object key in the attachments bucket (file id + extension)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

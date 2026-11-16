@@ -1,0 +1,112 @@
+---
+title: "How to use it"
+---
+
+## How to use it?
+
+#### HTTP Methods
+
+The API is accessible only through the Https protocol and only accepts **HTTP POST** requests.  
+**It's made to retrieve information only** – and not to modify it in any way.
+
+UAT base URL:   
+"[https://rec-api.accor.com/catalog](https://rec-api.accor.com/catalog)"  
+PRO base URL:   
+"[https://api.accor.com/catalog/](https://api.accor.com/catalog/)"
+
+UAT Example: "[https://rec-api.accor.com/catalog/v1/hotels/3434/rates](https://rec-api.accor.com/catalog/v1/hotels/3434/surroundings)"
+
+#### **HTTP Response codes**
+
+We use conventional HTTP response codes to indicate the success or failure of an API request.
+
+- *Codes in the **2xx** range indicate success.*
+- *Codes in the **4xx** range indicate an error.*
+- *Codes in the **5xx** range indicate an server error.*
+
+Some **4xx** errors that could be handled programmatically include an error code that briefly explains the error reported.
+
+#### Squiggly Filter
+
+Our API supports Squiggly, the Squiggly Filter is a Jackson JSON PropertyFilter, which selects properties of an object/list/map using a subset of the Facebook Graph API filtering syntax.
+
+The easiest way to use this feature is to filter fields on the querystring like so:
+
+- ?fields=id,description
+
+Doc: [https://github.com/bohnman/squiggly](https://github.com/bohnman/squiggly)
+
+#### HTTP ACCEPT-LANGUAGE
+
+Our API supports, with certain qualifications, the ability to specify languages as part of an HTTP request, using the **ACCEPT-LANGUAGE HTTP header**. The Hotel rates API honors this header where possible, selecting a language from the ACCEPT-LANGUAGE header and returning messages in that language.
+
+When the ACCEPT-LANGUAGE header contains no language or a language that the API can't support, messages are returned in a default language, in this case it will be English.
+
+## Example
+
+#### Using CATALOG Hotel Options
+
+This service will provide you with the rates informations of a hotel .
+
+```json
+{
+    "rates": [
+        {
+            "id": "RA3CCW",
+            "status": "ACTIVE",
+            "codes": [
+                {
+                    "id": "RA3CCW",
+                    "source": "TARS"
+                }
+            ],
+            "name": [
+                {
+                    "label": "NOFLEX",
+                    "language": "fr"
+                },
+                {
+                    "label": "NOFLEX",
+                    "language": "en"
+                }
+            ],
+            "description": [
+                {
+                    "label": "TARIF PRÉPAYÉ",
+                    "language": "fr"
+                },
+                {
+                    "label": "ADVANCE SAVER",
+                    "language": "en"
+                }
+            ],
+            "longDescription": [
+                {
+                    "label": "Prépayez maintenant pour bénéficier d'un prix exceptionnel.",
+                    "language": "fr"
+                },
+                {
+                    "label": "Pre-pay now to benefit from an exceptional rate",
+                    "language": "en"
+                }
+            ],
+            "bookingMessage": [],
+            "period": {
+                "start": "2004-12-14T23:00:00Z",
+                "end": "2050-12-30T23:00:00Z"
+            }
+        }
+    ]
+}
+```
+
+Error example :
+
+```json
+{
+    "title": "HOTEL_NOT_FOUND",
+    "status": "404",
+    "detail": "The hotel does not exist",
+    "requestId": "dc33f7a3-6958-4b8b-907b-843cf61072fb"
+}
+```

@@ -1,0 +1,31 @@
+---
+title: "Changelog"
+---
+
+## Changelog
+
+## 1.1.0 — 2026-10-23
+
+Proxies `PATCH /bulk-order` on the existing CI-v2 publication. The payment
+provider reports the outcome of a bulk sale (`PAID`, `FAILED` or `EXPIRED`).
+Same BasePath, same backend route, no header propagation.
+
+### Endpoints covered
+
+- `PATCH /bulk-order`
+
+## 1.0.0 — 2026-10-13
+
+First publication on the APIM Control Plane (CI-v2) of the AAB bulk order
+journey, as an **independent** API from *Loyalty Subscription Plans Matrix*.
+
+### Endpoints covered
+
+- `POST /bulk-order`
+- `GET /bulk-order/{bulkOrderId}`
+
+### Gateway routing
+
+- Proxy BasePath (CI-v2): `/loyalty/v1/bulk-orders`
+- Backend route via basepath rewrite: `/loyal-ty/subscription/api/1.0/subscription`
+- Same backend host as *Loyalty Subscription Plans Matrix*, different BasePath.

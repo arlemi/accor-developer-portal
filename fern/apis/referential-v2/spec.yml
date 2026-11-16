@@ -1,0 +1,233 @@
+openapi: 3.0.0
+x-project-id: referential
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  version: 2.0.3
+  title: Referential V2
+  description: Retrieve referential information you need for Accor properties.
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+
+security:
+    - ApiKeyAuth: []
+################################################################################
+#                                           Paths                              #
+################################################################################
+paths:
+  /referentials/v2/lists:
+    get:
+      summary: Referential categories
+      tags:
+        - Referentials list
+      description: Listing of all (or subset) referentials
+      parameters:
+        - in: header
+          name: Accept-Language
+          schema:
+            type: string
+            default: en
+        - in: query
+          name: expand
+          description: list of referential to return.
+          required: true
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - all
+                - amenities
+      responses:
+        '200':
+          description: Listing of referential
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferentialMiddleware'
+        '206':
+          description: Listing of referential
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferentialMiddleware'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: HATEOAS link
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferentialMiddlewareHateoas'
+
+  /referentials/v2/amenities:
+      get:
+        summary: Referential amenity
+        tags:
+          - Referential amenities
+        description: Amenities referential
+        parameters:
+          - in: header
+            name: Accept-Language
+            schema:
+              type: string
+              default: en
+          - name: htmlOutput
+            in: query
+            description: Transform markdown description to html format. Currently only applicable for eco_certified amenity for its description only
+            required: false
+            schema:
+              type: boolean
+        responses:
+          '200':
+            description: Listing of referential
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ReferentialAmenity'
+          '400':
+            description: Bad request
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Error'
+          '500':
+            description: Internal error
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Error'
+          '503':
+            description: Service unavailable
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Error'
+
+
+
+################################################################################
+#                                 Components                                   #
+################################################################################
+components:
+## Security checks
+  securitySchemes:
+      ApiKeyAuth:
+        type: apiKey
+        name: apikey
+        in: header
+  schemas:
+    ExpandList:
+      type: object
+      description:
+        "all => Listing all referentials\n\n
+        amenities => Listing referential of amenities\n\n
+        "
+
+    Error:
+      type: object
+      properties:
+        title:
+          type: string
+        status:
+          type: string
+        detail:
+          type: string
+        requestId:
+          type: string
+    ReferentialAmenity:
+      type: array
+      items:
+        $ref: '#/components/schemas/Amenity'
+    Amenity:
+      type: object
+      properties:
+        code:
+          type: string
+          description: amenity code
+        label:
+          type: string
+          description: label translated
+        category:
+          $ref: '#/components/schemas/Category'
+        top:
+          $ref: '#/components/schemas/TopAmenity'
+        description :
+          type: string
+          description : Description of the amenity. This value is typed by default in markdown and used currently only for the ECO_CERTIFIED amenity. the format may be converted to HTML when query param htmlOutput is used
+    ## TopAmenity
+    Category:
+      allOf:
+        - $ref: '#/components/schemas/CodeLabel'
+        - type: object
+          properties:
+            order:
+              type: integer
+              description: order of the Category
+              minimum: 1
+              exclusiveMinimum: false
+    ## TopAmenity
+    TopAmenity:
+      allOf:
+        - $ref: '#/components/schemas/CodeLabel'
+        - type: object
+          properties:
+            order:
+              type: integer
+              description: order of the top service
+              minimum: 1
+              exclusiveMinimum: false
+    CodeLabel:
+      type: object
+      properties:
+        code:
+          type: string
+          description: code
+        label:
+          type: string
+          description: Translated label
+
+    ReferentialMiddlewareHateoas:
+      type: array
+      items:
+        $ref: '#/components/schemas/Hateoas'
+    Hateoas:
+      type: object
+      properties:
+        method:
+          type: string
+          description: GET
+        href:
+          type: string
+          description: 'URL to the service referential?expand=[name]'
+        rel:
+          type: string
+          description: >-
+            Name of the resource - match one of the value of the parameter
+            expand
+    ReferentialMiddleware:
+      type: object
+      properties:
+        amenities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amenity'

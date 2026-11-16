@@ -1,0 +1,234 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Brand Corner",
+    "description": "the app should be able to consume the content of a brand in a given language and brandCode",
+    "version": "1.0.0",
+    "contact": {
+      "name": "API Support",
+      "url": "https://developer.accor.com/contact",
+      "email": "accor.openapi.support@accor.com"
+    },
+    "license": {
+      "name": "Accor APIs",
+      "url": "https://developer.accor.com/"
+    }
+  },
+  "externalDocs": {
+    "description": "Find out more about ALL APIs",
+    "url": "https://developer.accor.com/"
+  },
+  "servers": [
+    {
+      "url": "https://dev-api.accor.com",
+      "description": "Development environment"
+    },
+    {
+      "url": "https://rec-api.accor.com",
+      "description": "Testing environment"
+    },
+    {
+      "url": "https://pre-api.accor.com",
+      "description": "Preproduction environment"
+    },
+    {
+      "url": "https://api.accor.com",
+      "description": "Production environment"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/ecom/v1/brand-corner/brand-details": {
+      "get": {
+        "summary": "Return the brand details",
+        "description": "The API must be able to retrieve the content of a brand in a given language and brandCode\n",
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "description": "the language code",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "en"
+            }
+          },
+          {
+            "name": "brandCode",
+            "in": "query",
+            "description": "the brand code to select the data",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "twf"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "400": {
+        "description": "Bad Request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Resource Not Found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "405": {
+        "description": "Method Not Allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "500": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "name": "apikey",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Heading": {
+        "type": "object",
+        "description": "the heading object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "25 hours"
+          },
+          "kicker": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      },
+      "Highlight": {
+        "type": "object",
+        "description": "the highlight object",
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      },
+      "BrandDetails": {
+        "type": "object",
+        "description": "the brand details object",
+        "properties": {
+          "heading": {
+            "$ref": "#/components/schemas/Heading"
+          },
+          "highlight": {
+            "$ref": "#/components/schemas/Highlight"
+          }
+        }
+      }
+    }
+  }
+}

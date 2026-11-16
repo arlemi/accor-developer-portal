@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="Guide for Partners wishing to connect to Accor APIs." />
+<link rel="canonical" href="https://developer.accor.com/blog/partner-guide" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/blog/partner-guide" />
+
+    <title>Partner Guide | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_G40Y5r_C9_PSgoaSgbI2FqoxOQIeQKQo4LU_H_HSKWk.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+
+    
+  </head>
+  <body class="path-node page-node-type-blog-post">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--title-only zg-page-header--min has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/bg_1.jpg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-accor-page-title--2" class="block block--page-title-block">
+  
+    
+      
+  <div class="zg-page-title">
+    <h1 class="h1--page-title"><span>Partner Guide</span>
+</h1>
+  </div>
+
+
+  </div>
+
+      </div>
+    </section>
+  
+        
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container layout-content">
+                        
+<div  class="grid has-sidebar grid--tablet--2">
+      <div class="col--tablet--4 col--desktop--3">
+                  <aside class="region region--sidebar-first">
+    
+<nav role="navigation" aria-labelledby="block-ipnavigationinpagenavigationblock-menu" class="block--in-page-navigation" id="block-ipnavigationinpagenavigationblock">
+            
+  <h2 class="block-title visually-hidden" id="block-ipnavigationinpagenavigationblock-menu">IP Navigation: In-page navigation block</h2>
+  
+</nav>
+  </aside>
+
+          </div>
+    <div class="col--tablet--8 col--desktop--9">
+              <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="blog-post full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--body field--label-hidden field__item"><h4><strong>OVERVIEW</strong></h4>
+<p>&nbsp;</p>
+<p><span>This post is here to support you through Accor API's implementation journey.</span></p>
+<p><span>If you need any additionnal information, please use the "</span><a href="https://developer.accor.com/contact" title="Contact"><span>Contact Us</span></a><span>" form to reach our API implementation experts.</span></p>
+<p>&nbsp;</p>
+<h4><strong>CREATING AN ACCOUNT</strong></h4>
+<p>&nbsp;</p>
+<p>As a <strong>Partner, </strong>you&nbsp;will need to create an account on the Portal by <a href="https://developer.accor.com/user/register" target="_blank"><u>clicking&nbsp;here</u></a>&nbsp;in order to access to our API catalog.</p>
+<p>As an <strong>Accor employee</strong>, you don't need to create an account.</p>
+<p>&nbsp;</p>
+<h4><strong>LOGIN TO THE PORTAL</strong></h4>
+<p>&nbsp;</p>
+<p>As a <strong>Partner, </strong>you&nbsp;will have to login to the Portal by clicking "<strong>Login for external users</strong>".</p>
+<p>As an <strong>Accor employee, </strong>you&nbsp;will have to login to the Portal by clicking "<strong>Login with IDP</strong>".</p>
+<p><img src="/sites/default/files/inline-images/login%20accor.png" data-entity-uuid="0612b07e-c1cf-4b83-9a60-404037506f85" data-entity-type="file" alt="accor" width="599" height="188"></p>
+<p>&nbsp;</p>
+<h4><strong>CREATE A TEAM</strong></h4>
+<p>&nbsp;</p>
+<p>You will need to create a team in order to create an app.&nbsp;</p>
+<p>&nbsp;</p>
+<p><u>Step 1 : Click on the Teams section</u></p>
+<p><strong><img src="/sites/default/files/inline-images/create%20App%201%20-%20team_2.png" data-entity-uuid="f62bb587-1a0b-433a-be61-fae51821a264" data-entity-type="file" alt="accor" width="1301" height="86"></strong></p>
+<p>&nbsp;</p>
+<p><u>Step 2 : Click on Add team</u></p>
+<p><img src="/sites/default/files/inline-images/image_7.png" data-entity-uuid="6aef361d-a681-4e3f-b437-e5d26f8a5be6" data-entity-type="file" alt="add team" width="974" height="372"></p>
+<p>Please choose a name that describes your team : ie : [Brand name] / [Company name] / [Agency name] / etc...</p>
+<p>&nbsp;</p>
+<p><u>Step 3 : Add your team members</u></p>
+<p>Once the team is created, select <strong>Members </strong>and <strong>Invite members</strong></p>
+<p><img src="/sites/default/files/inline-images/image_17.png" data-entity-uuid="70c4a436-5cd6-454d-a68d-b1f3d9a9940c" data-entity-type="file" alt="members" width="990" height="306"></p>
+<p>Please add the members of your team here. It is recommended to have more than one member in the Team in order to Go Live.</p>
+<p>&nbsp;</p>
+<h4><strong>CREATE AN APP (Team App) to retrieve an APIKEY</strong></h4>
+<p>&nbsp;</p>
+<p>You will need to create an app in order to retrieve an apikey.&nbsp;</p>
+<p><strong>Good to know</strong> <strong>:</strong> it is possible to create multiple Apps within a same team.</p>
+<p>&nbsp;</p>
+<p><u>Step 1 : Click on the Teams section</u></p>
+<p><img src="/sites/default/files/inline-images/create%20App%201%20-%20team_2.png" data-entity-uuid="f62bb587-1a0b-433a-be61-fae51821a264" data-entity-type="file" alt="accor" width="1301" height="86"></p>
+<p>&nbsp;</p>
+<p><u>Step 2 : Select your Team and click on Team Apps</u></p>
+<p><img src="/sites/default/files/inline-images/image_15.png" data-entity-uuid="fd6b12c8-65f6-4136-a65e-64e4880a30d6" data-entity-type="file" alt="team apps" width="783" height="303"></p>
+<p>&nbsp;</p>
+<p><u>Step 3 : Select + Add Sandbox app</u></p>
+<p><img src="/sites/default/files/inline-images/image_16.png" data-entity-uuid="b2a126e2-5c44-479b-a69b-34aa845240b3" data-entity-type="file" alt="sandbox name" width="1288" height="347"></p>
+<p>For the Sandbox App name : please choose a name following the recommendation :</p>
+<p>"CompanyName_NameOfTheProduct".</p>
+<p>Please do not use words referring to the environment such as "test"/"UAT"/... as the app name will remain the same when going Live.</p>
+<p>&nbsp;</p>
+<p><u>Step 4 : Tick the needed APIs in the list</u></p>
+<p><img src="/sites/default/files/inline-images/create%20App%202_0.png" data-entity-uuid="609918a0-cc30-42de-b0ad-e94bc9112d99" data-entity-type="file" alt="image" width="564" height="704"></p>
+<p><strong>Good to know : </strong>this list can be edited after the creation of the app.</p>
+<p>&nbsp;</p>
+<p><u>Step 5 : Select your app</u></p>
+<p><img data-entity-uuid="39ce246f-6d5e-40f3-b57d-1f6e5d5818c3" data-entity-type="file" src="/sites/default/files/inline-images/image_19.png" width="1162" height="487">
+</p><p>&nbsp;</p>
+<p><u>Step 6 : Retrieve your "API Key" for test environment</u></p>
+<p><img src="/sites/default/files/inline-images/create%20App%203_0.png" data-entity-uuid="d9ef04cd-5b2d-4fa8-8983-761e50ab92a0" data-entity-type="file" alt="create app 3" width="781" height="320"></p>
+<p>&nbsp;</p>
+<p><u>Step 7 : Access the API by using your API Key on test environment</u></p>
+<p><img src="/sites/default/files/inline-images/create%20App%204_1.png" data-entity-uuid="0c234625-6365-452b-8ffd-85ebbb926cd6" data-entity-type="file" alt="create app 4" width="836" height="148"></p>
+<p>&nbsp;</p>
+<h4><strong>MODIFY AN APP (Team App) to add/retrieve API products</strong></h4>
+<p>&nbsp;</p>
+<p>It is possible to modify an App if you need to add more APIs to your app.</p>
+<p>&nbsp;</p>
+<p><u>Step 1 : Click on the Teams section</u></p>
+<p><img src="/sites/default/files/inline-images/create%20App%201%20-%20team_2.png" data-entity-uuid="f62bb587-1a0b-433a-be61-fae51821a264" data-entity-type="file" alt="accor" width="1301" height="86"></p>
+<p>&nbsp;</p>
+<p><u>Step 2 : Select your Team and click on Team Apps</u></p>
+<p><img src="/sites/default/files/inline-images/image_15.png" data-entity-uuid="fd6b12c8-65f6-4136-a65e-64e4880a30d6" data-entity-type="file" alt="team apps" width="783" height="303"></p>
+<p>&nbsp;</p>
+<p><u>Step 3 : Select your Sandbox app and click on Edit</u></p>
+<p><img src="/sites/default/files/inline-images/image_18.png" data-entity-uuid="8dec7fbc-c991-4dc3-9d63-d9099c3ce89d" data-entity-type="file" alt="edit" width="920" height="490"></p>
+<p>&nbsp;</p>
+<p><u>Step 4 : Tick the needed APIs in the list</u></p>
+<p><img src="/sites/default/files/inline-images/create%20App%202_0.png" data-entity-uuid="609918a0-cc30-42de-b0ad-e94bc9112d99" data-entity-type="file" alt="image" width="564" height="704"></p>
+<p><strong>Good to know :</strong> the apikey remains unchanged when the app has been edited.</p>
+<p>&nbsp;</p>
+<h4>GOING LIVE</h4>
+<p>&nbsp;</p>
+<p><span class="color--brand-5">Only partners with a valid contract with Accor will be able to Go Live in production. If not, please refer to the "</span><a href="https://developer.accor.com/contact"><span class="color--brand-5">Contact</span></a><span class="color--brand-5">" form and select the subject : "</span><em><span class="color--brand-5"><strong>I'd like to discuss a potential integration with Accor APIs</strong></span></em><span class="color--brand-5">".</span></p>
+<p>All the APIs provided on this API Portal are within the&nbsp;<strong>Accor Test environment</strong>.</p>
+<p>It means that once you'll have finalized your development on Test environment, you'll need to validate your development with Accor team and define whether <strong>security tests must be performed on your platform</strong>. (security tests coud take up to 60 days to be performed)</p>
+<p>Then, if everything is validated on Test environment, you'll need to request a&nbsp;<u>Prod validation committee</u>&nbsp;(see section below) to use Accor APIs in production.</p>
+<p>&nbsp;</p>
+<ul class="list">
+<li>The <strong>Prod validation committee</strong> will occur in the next 7 days following your request.</li>
+<li>The <strong>Go live</strong> (production credentials,..)&nbsp;will occur 7 days after the Prod validation committee.</li>
+</ul>
+<p>&nbsp;</p>
+<p><img src="/sites/default/files/inline-images/partner%20go%20live%20flow%20v3.png" data-entity-uuid="6228c742-eaf3-45bf-8c88-df91e5959d4f" data-entity-type="file" alt="accor" width="3160" height="1359"></p>
+<p>&nbsp;</p>
+<p><u>Request a "Prod Validation Committee"</u></p>
+<p>&nbsp;</p>
+<p>You can use&nbsp;the "Go Live" button, attached to your Sandbox App, to submit your request.</p>
+<p><img src="/sites/default/files/inline-images/go%20live%20button.png" data-entity-uuid="6263a161-5cd1-4992-b143-70f2b0b99897" data-entity-type="file" alt="go live button" width="947" height="347"></p>
+<p>Then, we'll review your request and schedule a short committee review with you to go over the shared elements above.</p>
+<p><u>Reminder :</u> This committee is here to make sure that all Partners going live&nbsp;meet the Accor <strong>Requirements &amp; Rules.</strong></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+      </div>
+  </div>
+              </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/110","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ip_navigation":{"dom_element":"main .block--system-main-block h4","top_offset":-165},"ajaxTrustedUrl":{"\/search\/node":true},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_ZbQ67SnlW186zWzRoszD8h1EZfGKOQc76l5xf2klgl4.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9T9EOgzAI_KG6fhLBFhmxlqYlZu7rV-Myl5j4wsHdQQ4MQavHvQ6Yw7NDkjw3h6cAUVpJGAisCjPVr5iUJQ-LRkwHA1gKjNhmMn-2dxo0iTRiBVPmRC7MFMV2974TRbP_dY-pajbK0cUCb6oKXHEV2zwnHTENzbaenS_y_9APm6wEx5P3zmmSl5MMBZkgd5LR9kRXyi1ouqg_4APYXoa8"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9T9EOgzAI_KG6fhLBFhmxlqYlZu7rV-Myl5j4wsHdQQ4MQavHvQ6Yw7NDkjw3h6cAUVpJGAisCjPVr5iUJQ-LRkwHA1gKjNhmMn-2dxo0iTRiBVPmRC7MFMV2974TRbP_dY-pajbK0cUCb6oKXHEV2zwnHTENzbaenS_y_9APm6wEx5P3zmmSl5MMBZkgd5LR9kRXyi1ouqg_4APYXoa8"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_L-tR4BP8S2zSHk02GIIXjFNmU3sD8OWx6AvWzLjuGu8.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9T9EOgzAI_KG6fhLBFhmxlqYlZu7rV-Myl5j4wsHdQQ4MQavHvQ6Yw7NDkjw3h6cAUVpJGAisCjPVr5iUJQ-LRkwHA1gKjNhmMn-2dxo0iTRiBVPmRC7MFMV2974TRbP_dY-pajbK0cUCb6oKXHEV2zwnHTENzbaenS_y_9APm6wEx5P3zmmSl5MMBZkgd5LR9kRXyi1ouqg_4APYXoa8"></script>
+
+  </body>
+</html>

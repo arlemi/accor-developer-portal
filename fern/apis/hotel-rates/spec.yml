@@ -1,0 +1,268 @@
+openapi: 3.0.0
+x-project-id: content-catalog-rates
+################################################################################
+#                              API Information                                 #
+################################################################################
+info:
+  title: Hotel rates
+  description: Retrieve all descriptive information you need about rates for a given hotel.
+  version: 1.0.2
+################################################################################
+#                  Host, Base Path, Schemes and Content Types                  #
+################################################################################
+servers:
+  - url: https://rec-api.accor.com
+    description: Testing environment
+  - url: https://pre-api.accor.com
+    description: Preproduction environment
+  - url: https://api.accor.com
+    description: Production environment
+################################################################################
+#                                           Paths                              #
+################################################################################
+tags:
+  - name: Hotel's rates
+paths:
+  '/catalog/v1/hotels/{id}/rates':
+    post:
+      tags:
+        - Hotel's rates
+      description: Get rate-related information by hotel code
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Accor hotel identifier
+          schema:
+            type: string
+        - in: header
+          name: Accept-Language
+          description: List of languages (using Accor languages codes) in which to return label information, if not specified all languages are returned
+          schema:
+            type: array
+            items:
+              type: string
+              example: en
+        - name: clientId
+          in: header
+          description: clientId
+          required: false
+          schema:
+            type: string
+      requestBody:
+        description: Validate phone number
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RatesIn'
+
+      responses:
+        '200':
+          description: Returns events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rates'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+################################################################################
+#                                 Components                                   #
+################################################################################
+security:
+  - ApiKeyAuth: [ ]
+components:
+  ## Security checks
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: apikey
+      in: header
+  schemas:
+    RatesIn:
+      type: object
+      properties:
+        rates:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Rate id
+                example: RT1
+              type:
+                type: string
+                description: Rate type (Only for TARS)
+                example: RA
+              applicationDate:
+                type: string
+                description: Rate application date (only for TARS)
+                example: 2025-04-10
+                format: "yyyy-mm-dd"
+      required:
+        - rates
+    Rates:
+      type: object
+      properties:
+        rates:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Rate id
+                example: RT1
+              type:
+                type: string
+                description: Rate type (Only for TARS)
+                example: RA
+              status:
+                type: string
+                description: Rate status
+                example: ACTIVE
+              codes:
+                description: Codes of the rate in different Accor systems
+                type: array
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/Code'
+              name:
+                type: array
+                description: Translated rate name
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              description:
+                type: array
+                description: Translated rate description
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              longDescription:
+                type: array
+                description: Translated rate long description
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              bookingMessage:
+                type: array
+                description: Translated rate long description
+                minItems: 0
+                items:
+                  $ref: '#/components/schemas/TranslatedLabel'
+              checkInHour:
+                type: string
+                description: Check-in hour
+                example: '10:00'
+              checkOutHour:
+                type: string
+                description: Check-out hour
+                example: '12:00'
+              extraThreshold:
+                type: integer
+                description: The threshold after which is considered extra or not
+                example: 2
+            required:
+              - id
+      required:
+        - taxes
+    Code:
+      description: Code of the entity in a given system
+      properties:
+        id:
+          type: string
+          description: Id of the entity in a given system
+          example: '001'
+        source:
+          type: string
+          description: Source of which the entity is identified (CRS or PIM)
+          example: CRS
+      required:
+        - id
+        - source
+      type: object
+
+    TranslatedLabel:
+      description: A translated label in a given language
+      properties:
+        label:
+          description: Label translated in language given by language attribute
+          example: My translated label
+          type: string
+        language:
+          description: 'Language code supported by Accor websites
+
+            Reference : https://developer.accor.com/api-catalog/accor-referential'
+          example: en
+          type: string
+      required:
+        - language
+        - label
+      type: object
+
+    Period:
+      type: object
+      properties:
+        start:
+          type: string
+          format: date-time
+          example: "2024-11-02T15:01:14+00:00"
+        end:
+          type: string
+          format: date-time
+          example: "2024-12-02T15:01:14+00:00"
+
+    Error:
+      type: object
+      properties:
+        title:
+          type: string
+          description: The title of the error
+        status:
+          type: string
+          description: The status of the error
+        detail:
+          type: string
+          description: The error message
+        requestId:
+          type: string
+          format: UUID
+          description: The requestId of the error
+

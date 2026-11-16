@@ -1,0 +1,183 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Emailing",
+    "description": "Send email to your audience.",
+    "version": "2.0.0",
+    "contact": {
+      "name": "API Support",
+      "url": "https://developer.accor.com/contact",
+      "email": "accor.openapi.support@accor.com"
+    },
+    "license": {
+      "name": "Accor APIs",
+      "url": "https://developer.accor.com/"
+    }
+  },
+  "externalDocs": {
+    "description": "Find out more about ALL APIs",
+    "url": "https://developer.accor.com/"
+  },
+  "servers": [
+    {
+      "url": "https://rec-api.accor.com"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Standard error envelope returned by PROD (AM_Set_Response_* / RF_Error_* policies). The \"code\" field is always present in PROD responses (usually empty \"\"); it is not added by the CP errorOverrides.\n",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Service Not Found"
+          },
+          "status": {
+            "type": "string",
+            "example": "404"
+          },
+          "code": {
+            "type": "string",
+            "description": "Error code from the backend (WCC subSystemErrorCode or empty string). Present in PROD responses; may be absent in CP responses.\n",
+            "example": ""
+          },
+          "detail": {
+            "type": "string",
+            "example": "The request may have been sent to an invalid URL, or intended for an unsupported operation.\n"
+          }
+        },
+        "required": [
+          "title",
+          "status",
+          "detail"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/marketing/v1/emailing": {
+      "get": {
+        "summary": "Get portal message details",
+        "operationId": "getPortalMessageDetail",
+        "tags": [
+          "Messaging"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response from the backend.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication / access-control failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Service not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Send portal message",
+        "operationId": "sendPortalMessage",
+        "tags": [
+          "Messaging"
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response from the backend.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication / access-control failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

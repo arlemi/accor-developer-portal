@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+<script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://accor.matomo.cloud/" : "https://accor.matomo.cloud/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);_paq.push(["setCustomDimension", customDimensionId = 1, customDimensionValue = "anonymous"]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="Search and book Accor hotels using natural language, directly inside ChatGPT or Claude." />
+<link rel="canonical" href="https://developer.accor.com/blog/all-accor-mcp-connector" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/accor/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://developer.accor.com/blog/all-accor-mcp-connector" />
+
+    <title>ALL Accor MCP Connector | Accor</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_G40Y5r_C9_PSgoaSgbI2FqoxOQIeQKQo4LU_H_HSKWk.css?delta=0&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_1MwVJLwSH97PbVgc4dJ-A3bBBgWQgA_PYTs8xcD1Nwc.css?delta=1&amp;language=en&amp;theme=accor&amp;include=eJxljFEKAjEMRC_UtUcq2TQpwZpIEsR6emU_ZNG_mfeYAUTzyqa5MSBFgQOMaTvMLXJN0VHwSl3SvB22i2n9pgv7Z03aS7-3F7m14fCQXOfXXyVo-k_PpQGzPEusSLrVHYLeakpDcg" />
+
+    
+  </head>
+  <body class="path-node page-node-type-blog-post">
+        <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<div  id="site-content" class="site-content">
+                  <nav class="region region--navigation" data-offset-top>
+    <div id="navigation" class="container">
+      <div class="navigation">
+        <div class="navigation__buttons">
+                      <button type="button" class="navigation__toggle--search"><span class="navigation__toggle-icon--search"></span></button>
+                    <button type="button" class="navigation__toggle--nav"><span class="navigation__toggle-icon--nav"></span>
+          </button>
+        </div>
+        <div id="block-accor-branding" class="block block--system-branding-block">
+  
+    
+    <div class="site-branding">
+          <a class="site-branding__logo" href="/" title="Home" rel="home">
+        <img src="/themes/custom/accor/logo.svg" alt="Home"/>
+      </a>
+            <span class="site-branding__slogan"></span>
+  </div>
+</div>
+<nav role="navigation" aria-labelledby="block-accor-main-menu-menu" id="block-accor-main-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="menu menu--main">
+                    <li>
+        <a href="/api-portfolio" data-drupal-link-system-path="api-portfolio">API Portfolio</a>
+              </li>
+                <li>
+        <a href="/workflows" data-drupal-link-system-path="workflows">Workflows</a>
+              </li>
+                <li>
+        <a href="/blog" data-drupal-link-system-path="blog">Blog</a>
+              </li>
+                <li>
+        <a href="/status" data-drupal-link-system-path="status">Status</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-accor-account-menu-menu" id="block-accor-account-menu">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="menu menu--account">
+                    <li>
+        <a href="/basket/get-credentials" id="app-basket-menu-item"><span class="menu__item-icon feather-shopping-bag"></span><span class="menu__item-title">App Basket</span></a>
+              </li>
+                <li>
+        <a href="/search" data-tooltip="Search" data-route="search.view" class="has-tooltip"><span class="menu__item-icon feather-search"></span><span class="menu__item-title"><span class="menu__item-icon zg-icon--search"></span><span class="menu__item-title">Search</span></span></a>
+              </li>
+                <li>
+        <a href="/user/login" class="button button--primary" data-drupal-link-system-path="user/login">Log in</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div class="search-block-form form thin block block--search-form-block" data-drupal-selector="search-block-form" id="block-searchform" role="search">
+  
+    
+      <form action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="zg-search">
+  <div class="js-form-item form-item form-type--search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions has-border-radius js-form-wrapper form-wrapper" id="edit-actions"><div class="search-submit-wrapper">  <input class="zg-search__submit button js-form-submit form-submit button--primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" />
+
+</div></div>
+
+</form>
+
+  </div>
+
+      </div>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+
+<header class="zg-page-header zg-page-header--title-only zg-page-header--min has-background-image zg-page-header--overlay zg-page-header--nav-above" style="background-image: url(&quot;https://developer.accor.com/sites/default/files/header-images/bg_1.jpg&quot;);background-position: 50% 50%;">
+            <section class="zg-page-header__first region region--header-first">
+      <div class="container">
+        <div id="block-accor-page-title--2" class="block block--page-title-block">
+  
+    
+      
+  <div class="zg-page-title">
+    <h1 class="h1--page-title"><span>ALL Accor MCP Connector</span>
+</h1>
+  </div>
+
+
+  </div>
+
+      </div>
+    </section>
+  
+        
+  </header>      
+      
+  
+      
+  
+            <section class="region region--top-bar">
+      <div class="container">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+      </div>
+    </section>
+  
+  
+      
+  
+          <main class="js-quickedit-region has-bottom-margin">
+      
+<!-- OneTrust Cookies Consent Notice start for developer.accor.com -->
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="9e4c5e06-beff-4651-82e5-1840dad57334" ></script>
+<script type="text/javascript">
+  function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for developer.accor.com -->
+            <a class="visually-hidden" id="main-content" tabindex="-1"></a>
+      <div  class="container layout-content">
+                        
+<div  class="grid has-sidebar grid--tablet--2">
+      <div class="col--tablet--4 col--desktop--3">
+                  <aside class="region region--sidebar-first">
+    
+<nav role="navigation" aria-labelledby="block-ipnavigationinpagenavigationblock-menu" class="block--in-page-navigation" id="block-ipnavigationinpagenavigationblock">
+            
+  <h2 class="block-title visually-hidden" id="block-ipnavigationinpagenavigationblock-menu">IP Navigation: In-page navigation block</h2>
+  
+</nav>
+  </aside>
+
+          </div>
+    <div class="col--tablet--8 col--desktop--9">
+              <section class="region region--content">
+    <div id="block-accor-content" class="block block--system-main-block">
+  
+    
+      <article class="blog-post full">
+
+  
+    
+
+  
+  <div class="content">
+    
+            <div class="has-button has-list field field--body field--label-hidden field__item"><h1>About the ALL Accor connector</h1>
+<p><strong>Available on:</strong> ChatGPT · Claude</p>
+<p>Search and book Accor hotels using natural language, directly inside ChatGPT or Claude. Explore 5,700+ hotels and residences across 110+ countries, from smart economy to exceptional luxury.</p>
+<hr>
+<h2>Connector overview</h2>
+<p>The ALL Accor connector enables AI assistants to search for hotels across the entire Accor portfolio and return rich, interactive results directly in chat.</p>
+<p>From ibis and ibis Styles for practical city breaks, to Novotel and Mercure for comfortable stays, Mama Shelter and 25hours for lifestyle experiences, and Sofitel or Fairmont for luxury escapes, the connector covers every Accor brand for every journey.</p>
+<p>Ask naturally: <em>"romantic spa hotel in Paris under €200"</em>, <em>"family hotel in Barcelona with a pool"</em>, or <em>"business hotel near Gare de Lyon tonight"</em>. Results are shown inline; booking is completed on ALL.com.</p>
+<hr>
+<h2>Capabilities</h2>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Search hotels</strong></td>
+<td>By destination, travel dates, number of guests, and natural language preferences.</td>
+</tr>
+<tr>
+<td><strong>Filter results</strong></td>
+<td>By star rating, price range, Accor brand, review score, and hotel atmosphere.</td>
+</tr>
+<tr>
+<td><strong>Explore by map</strong></td>
+<td>View hotel locations on an interactive map, ideal for proximity-based searches.</td>
+</tr>
+<tr>
+<td><strong>Localised results</strong></td>
+<td>Results follow the assistant's language. Prices shown in the user's currency.</td>
+</tr>
+<tr>
+<td><strong>Member rates</strong></td>
+<td>Access ALL loyalty member rates when you choose to authenticate.</td>
+</tr>
+<tr>
+<td><strong>Book on ALL.com</strong></td>
+<td>Open any result directly on ALL.com to view full details and confirm your booking.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Limitations</h2>
+<p>The connector does <strong>not</strong> support:</p>
+<ul>
+<li>Completing bookings inside the AI assistant, all reservations are finalised on ALL.com.</li>
+<li>Managing or modifying existing reservations.</li>
+<li>Accessing your ALL account or loyalty points balance.</li>
+<li>Processing payments.</li>
+<li>Non-Accor properties.</li>
+</ul>
+<hr>
+<h2>Where the connector works</h2>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ChatGPT</strong></td>
+<td>Web · Desktop · Mobile</td>
+</tr>
+<tr>
+<td><strong>Claude</strong></td>
+<td>Web · Desktop · Mobile</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Setup</h2>
+<p>Estimated setup time: under 1 minute.</p>
+<h3>On Claude</h3>
+<p>Open <a href="https://claude.com/connectors">claude.com/connectors</a>, find <strong>ALL Accor</strong> and select <strong>Connect</strong>. Start asking travel questions in chat.</p>
+<h3>On ChatGPT</h3>
+<p>Open <a href="https://chatgpt.com/apps">chatgpt.com/apps</a>, find <strong>ALL Accor</strong> and enable it. You can then ask travel questions directly in any ChatGPT conversation by using <strong>@ALL Accor</strong>.</p>
+<hr>
+<h2>Authentication</h2>
+<p>Authentication is <strong>not required</strong> to search for hotels and view public rates. You can discover and compare options immediately without signing in.</p>
+<p>Sign in with your <strong>ALL Accor Live Limitless</strong> account to access your exclusive member rates.</p>
+<hr>
+<h2>Tool reference - search_best_hotel_rates</h2>
+<p>The connector exposes one tool that the AI assistant calls automatically when you ask about hotels.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>destination</td>
+<td>string</td>
+<td>required</td>
+<td>City and country (e.g. "Paris, France")</td>
+</tr>
+<tr>
+<td>destinationCoordinates</td>
+<td>array</td>
+<td>required</td>
+<td>Bounding box [min_lon, min_lat, max_lon, max_lat]</td>
+</tr>
+<tr>
+<td>checkIn / checkOut</td>
+<td>date</td>
+<td>required</td>
+<td>Stay dates in YYYY-MM-DD format</td>
+</tr>
+<tr>
+<td>adultsCount</td>
+<td>integer</td>
+<td>optional</td>
+<td>Number of adults (default: 1, max: 9)</td>
+</tr>
+<tr>
+<td>childrenAges</td>
+<td>array</td>
+<td>optional</td>
+<td>Age of each child (0–17). Only include when explicitly provided.</td>
+</tr>
+<tr>
+<td>currency</td>
+<td>string</td>
+<td>required</td>
+<td>ISO 4217 currency code (e.g. EUR, USD)</td>
+</tr>
+<tr>
+<td>offerType</td>
+<td>enum</td>
+<td>required</td>
+<td>PUBLIC for standard rates · MEMBER for ALL loyalty rates</td>
+</tr>
+<tr>
+<td>brands</td>
+<td>array</td>
+<td>optional</td>
+<td>Filter by Accor brand codes (e.g. NOV, MER, SOF, IBH)</td>
+</tr>
+<tr>
+<td>filters.stars</td>
+<td>object</td>
+<td>optional</td>
+<td>Min/max star rating, only when explicitly requested</td>
+</tr>
+<tr>
+<td>filters.stayPrice</td>
+<td>object</td>
+<td>optional</td>
+<td>Min/max total stay price, only when a budget is specified</td>
+</tr>
+<tr>
+<td>widgetView</td>
+<td>enum</td>
+<td>required</td>
+<td>list (default) · map for location-based searches</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Example questions you can ask</h2>
+<h3>Example 1 - Intent -driven search</h3>
+<blockquote>
+<p><em>"Find me a romantic spa hotel in Paris for this weekend for 2 adults."</em></p>
+</blockquote>
+<ul>
+<li>The assistant identifies destination, dates, and guest count from context.</li>
+<li>Returns a curated shortlist of matching Accor properties.</li>
+<li>Each result includes price, star rating, review score, and a link to ALL.com.</li>
+</ul>
+<p><strong>Follow-up questions:</strong> "Show only 5-star options" · "Which one is closest to the Eiffel Tower?"</p>
+<hr>
+<h3>Example 2 - Budget search</h3>
+<blockquote>
+<p><em>"Budget stay tonight in Lyon under €100 for 1 person."</em></p>
+</blockquote>
+<ul>
+<li>The assistant applies a price filter based on the stated budget.</li>
+<li>Returns affordable options from ibis, ibis Styles, and similar brands.</li>
+</ul>
+<hr>
+<h3>Example 3 - Brand or experience preference</h3>
+<blockquote>
+<p><em>"I want a Novotel or Mercure in Amsterdam for 3 nights in July for a family of 4."</em></p>
+</blockquote>
+<ul>
+<li>The assistant filters results to the requested Accor brands.</li>
+<li>Guest count (2 adults + 2 children) is confirmed before searching.</li>
+<li>Results can be refined by proximity, price, or review score.</li>
+</ul>
+<p><strong>Follow-up questions:</strong> "Compare the first two hotels" · "Show these on a map"</p>
+<hr>
+<h2>Data &amp; privacy</h2>
+<p>When you search for hotels, the assistant sends only the information needed to perform the search: destination, dates, guest count, filters, and language preference. Accor does not receive your chat history.</p>
+<p><a href="https://all.accor.com/a/en/information/data-protection.html">Accor data protection policy</a></p>
+<p>Hotel availability and pricing can change quickly. Always confirm final pricing and availability on ALL.com before completing a booking.</p>
+<hr>
+<h2>Support</h2>
+<p>For questions about your reservation or assistance with a booking, contact the Accor reservation team:</p>
+<p><a href="https://help.accor.com/s/article/Reservation-office">Help.accor.com - Reservation office</a></p>
+<hr>
+<p><em>ALL Accor Live Limitless - MCP Connector v1.0</em></p></div>
+      
+  </div>
+
+</article>
+
+  </div>
+
+  </section>
+
+      </div>
+  </div>
+              </div>
+    </main>
+  
+      <div class="divider"></div>
+    
+  
+            <section class="region region--bottom-navigation">
+      <div class="container">
+        <div id="block-aboutus" class="block block--dp-blocks-about-us-block">
+  
+      <h2 class="block-title">About us</h2>
+    
+        <div  class="zg-about-us">
+    <div  class="zg-about-us__text"><p>We are far more than a worldwide leader. We are 300,000 hospitality experts placing people at the heart of what we do, and nurturing real passion for service and achievement beyond limits. We take care of millions of guests in our 5,000 addresses.</p>
+</div>
+    <div  class="zg-about-us__logo" title="About us logo" alt="About us logo"></div>
+  </div>
+
+  </div>
+
+      </div>
+    </section>
+  
+  
+          <footer class="region region--footer">
+    <div class="container">
+            <div id="block-copyright" class="zg-copyright block block--dp-blocks-copyright-block">
+  
+    
+      © Copyright Accor 2026. All rights reserved.
+  </div>
+<nav role="navigation" aria-labelledby="block-accor-footer-menu" id="block-accor-footer">
+            
+  <h2 class="block-title visually-hidden" id="block-accor-footer-menu">Footer menu</h2>
+  
+
+        
+              <ul class="menu menu--footer">
+                    <li>
+        <a href="/legal_notice" title="Legal notice" data-drupal-link-system-path="node/513">Legal notice</a>
+              </li>
+                <li>
+        <a href="/terms_of_service" title="Terms of service" data-drupal-link-system-path="node/511">Terms of service</a>
+              </li>
+                <li>
+        <a href="/terms_of_use" title="Terms of use" data-drupal-link-system-path="node/512">Terms of use</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+    </div>
+  </footer>
+
+            
+  <div  class="lm__wrapper">
+    <div  class="lm zg-panel has-shadow has-border-radius">
+      <div  class="lm__header">
+        <span  class="lm__close-button feather-x"></span>
+      </div>
+      <div  class="lm__body">
+        <div  class="lm__internal-login">
+          <h4>Are you an Accor employee?</h4>
+          <a href="/saml/login" class="button button--primary">Login with IDP</a>
+        </div>
+        <div  class="lm__external-login">
+          <h4>Coming from outside of Accor?</h4>
+          <a href="/user/login" class="button button--primary">Login for external users</a>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+  </div>
+
+    
+    <div id="app-basket-sidebar" class="app-basket-sidebar-container">
+      <div id="app-basket-sidebar"></div>
+    </div>
+    <div id="sidebar-overlay" class="app-basket-sidebar-overlay"></div>
+  
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/12438","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackMailto":true},"ckeditorAccordion":{"accordionStyle":{"collapseAll":true,"keepRowsOpen":true,"animateAccordionOpenAndClose":true,"openTabsWithHash":false,"allowHtmlInTitles":0}},"sticky_navigation":null,"nav_search_block":".search-block-form","affix_node":[["#block-ipnavigationinpagenavigationblock","#toolbar-item-administration, #toolbar-item-administration-tray, .region--navigation",".region--footer, .divider",".ip-navigation-item a",false]],"ip_navigation":{"dom_element":"main .block--system-main-block h2","top_offset":-165},"ajaxTrustedUrl":{"\/search\/node":true},"langCode":"en","user":{"uid":0,"permissionsHash":"dbcab71a50d9c4848e6c0a6fc522585b0a25b8cc444b52b8f0a0c46217d6dc98"}}</script>
+<script src="/sites/default/files/js/js_ZbQ67SnlW186zWzRoszD8h1EZfGKOQc76l5xf2klgl4.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=accor&amp;include=eJx9T9EOgzAI_KG6fhLBFhmxlqYlZu7rV-Myl5j4wsHdQQ4MQavHvQ6Yw7NDkjw3h6cAUVpJGAisCjPVr5iUJQ-LRkwHA1gKjNhmMn-2dxo0iTRiBVPmRC7MFMV2974TRbP_dY-pajbK0cUCb6oKXHEV2zwnHTENzbaenS_y_9APm6wEx5P3zmmSl5MMBZkgd5LR9kRXyi1ouqg_4APYXoa8"></script>
+<script src="/modules/contrib/ckeditor_accordion/js/accordion.frontend.min.js?to10c2"></script>
+<script src="/sites/default/files/js/js_hiu0nryyUlbB91v_T1HgFaffvg2WRpd4ZhrWxfTrAmg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=accor&amp;include=eJx9T9EOgzAI_KG6fhLBFhmxlqYlZu7rV-Myl5j4wsHdQQ4MQavHvQ6Yw7NDkjw3h6cAUVpJGAisCjPVr5iUJQ-LRkwHA1gKjNhmMn-2dxo0iTRiBVPmRC7MFMV2974TRbP_dY-pajbK0cUCb6oKXHEV2zwnHTENzbaenS_y_9APm6wEx5P3zmmSl5MMBZkgd5LR9kRXyi1ouqg_4APYXoa8"></script>
+<script src="/themes/custom/accor/frontend/dist/js/accor_active_links.js?to10c2"></script>
+<script src="/sites/default/files/js/js_L-tR4BP8S2zSHk02GIIXjFNmU3sD8OWx6AvWzLjuGu8.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=accor&amp;include=eJx9T9EOgzAI_KG6fhLBFhmxlqYlZu7rV-Myl5j4wsHdQQ4MQavHvQ6Yw7NDkjw3h6cAUVpJGAisCjPVr5iUJQ-LRkwHA1gKjNhmMn-2dxo0iTRiBVPmRC7MFMV2974TRbP_dY-pajbK0cUCb6oKXHEV2zwnHTENzbaenS_y_9APm6wEx5P3zmmSl5MMBZkgd5LR9kRXyi1ouqg_4APYXoa8"></script>
+
+  </body>
+</html>
