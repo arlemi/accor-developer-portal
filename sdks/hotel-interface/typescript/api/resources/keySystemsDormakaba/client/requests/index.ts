@@ -1,0 +1,2 @@
+export type { GetHotelInterfaceV1KeySystemsHotelsHotelCodeDormakabaRequest } from "./GetHotelInterfaceV1KeySystemsHotelsHotelCodeDormakabaRequest.js";
+export type { PostHotelInterfaceV1KeySystemsHotelsHotelCodeDormakabaRequest } from "./PostHotelInterfaceV1KeySystemsHotelsHotelCodeDormakabaRequest.js";

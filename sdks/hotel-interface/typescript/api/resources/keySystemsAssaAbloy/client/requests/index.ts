@@ -1,0 +1,3 @@
+export type { DeleteHotelInterfaceV1KeySystemsHotelsHotelCodeAssaAbloyRequest } from "./DeleteHotelInterfaceV1KeySystemsHotelsHotelCodeAssaAbloyRequest.js";
+export type { GetHotelInterfaceV1KeySystemsHotelsHotelCodeAssaAbloyRequest } from "./GetHotelInterfaceV1KeySystemsHotelsHotelCodeAssaAbloyRequest.js";
+export type { PostHotelInterfaceV1KeySystemsHotelsHotelCodeAssaAbloyRequest } from "./PostHotelInterfaceV1KeySystemsHotelsHotelCodeAssaAbloyRequest.js";

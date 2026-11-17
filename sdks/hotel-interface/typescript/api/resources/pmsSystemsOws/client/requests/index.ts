@@ -1,0 +1,2 @@
+export type { GetHotelInterfaceV1PmsSystemsHotelsHotelCodeOperaOwsRequest } from "./GetHotelInterfaceV1PmsSystemsHotelsHotelCodeOperaOwsRequest.js";
+export type { PostHotelInterfaceV1PmsSystemsHotelsHotelCodeOperaOwsRequest } from "./PostHotelInterfaceV1PmsSystemsHotelsHotelCodeOperaOwsRequest.js";

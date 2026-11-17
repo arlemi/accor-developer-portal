@@ -1,0 +1,1 @@
+export type { PostHotelInterfaceV1PmsSystemsHotelsHotelCodeOperaHtngExtendedRequest } from "./PostHotelInterfaceV1PmsSystemsHotelsHotelCodeOperaHtngExtendedRequest.js";

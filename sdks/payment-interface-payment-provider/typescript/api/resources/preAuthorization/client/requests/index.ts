@@ -1,0 +1,1 @@
+export type { PostPaymentV1InterfaceTerminalproviderPreauthorizationRequest } from "./PostPaymentV1InterfaceTerminalproviderPreauthorizationRequest.js";

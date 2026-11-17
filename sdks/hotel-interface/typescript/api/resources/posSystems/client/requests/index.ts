@@ -1,0 +1,1 @@
+export type { PostHotelInterfaceV1PosSystemsHotelHotelCodeSimphonyRequest } from "./PostHotelInterfaceV1PosSystemsHotelHotelCodeSimphonyRequest.js";

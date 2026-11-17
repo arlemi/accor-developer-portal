@@ -1,61 +1,49 @@
 openapi: 3.0.0
 x-project-id: content-catalog-rates
-################################################################################
-#                              API Information                                 #
-################################################################################
 info:
   title: Hotel rates
   description: Retrieve all descriptive information you need about rates for a given hotel.
   version: 1.0.2
-################################################################################
-#                  Host, Base Path, Schemes and Content Types                  #
-################################################################################
 servers:
-  - url: https://rec-api.accor.com
-    description: Testing environment
-  - url: https://pre-api.accor.com
-    description: Preproduction environment
-  - url: https://api.accor.com
-    description: Production environment
-################################################################################
-#                                           Paths                              #
-################################################################################
+- url: https://rec-api.accor.com
+  description: Testing environment
+- url: https://pre-api.accor.com
+  description: Preproduction environment
+- url: https://api.accor.com
+  description: Production environment
 tags:
-  - name: Hotel's rates
+- name: Hotel's rates
 paths:
-  '/catalog/v1/hotels/{id}/rates':
+  /catalog/v1/hotels/{id}/rates:
     post:
       tags:
-        - Hotel's rates
+      - Hotel's rates
       description: Get rate-related information by hotel code
       parameters:
-        - in: path
-          name: id
-          required: true
-          description: Accor hotel identifier
-          schema:
-            type: string
-        - in: header
-          name: Accept-Language
-          description: List of languages (using Accor languages codes) in which to return label information, if not specified all languages are returned
-          schema:
-            type: array
-            items:
-              type: string
-              example: en
-        - name: clientId
-          in: header
-          description: clientId
-          required: false
-          schema:
-            type: string
+      - in: path
+        name: id
+        required: true
+        description: Accor hotel identifier
+        schema:
+          type: string
+      - in: header
+        name: Accept-Language
+        description: List of languages (using Accor languages codes) in which to return label information, if not specified all languages are returned (comma-separated list)
+        schema:
+          type: string
+          example: en
+      - name: clientId
+        in: header
+        description: clientId
+        required: false
+        schema:
+          type: string
       requestBody:
         description: Validate phone number
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/RatesIn'
-
       responses:
         '200':
           description: Returns events
@@ -99,13 +87,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-################################################################################
-#                                 Components                                   #
-################################################################################
 security:
-  - ApiKeyAuth: [ ]
+- ApiKeyAuth: []
 components:
-  ## Security checks
   securitySchemes:
     ApiKeyAuth:
       type: apiKey
@@ -133,9 +117,9 @@ components:
                 type: string
                 description: Rate application date (only for TARS)
                 example: 2025-04-10
-                format: "yyyy-mm-dd"
+                format: yyyy-mm-dd
       required:
-        - rates
+      - rates
     Rates:
       type: object
       properties:
@@ -200,9 +184,9 @@ components:
                 description: The threshold after which is considered extra or not
                 example: 2
             required:
-              - id
+            - id
       required:
-        - taxes
+      - taxes
     Code:
       description: Code of the entity in a given system
       properties:
@@ -215,10 +199,9 @@ components:
           description: Source of which the entity is identified (CRS or PIM)
           example: CRS
       required:
-        - id
-        - source
+      - id
+      - source
       type: object
-
     TranslatedLabel:
       description: A translated label in a given language
       properties:
@@ -233,22 +216,20 @@ components:
           example: en
           type: string
       required:
-        - language
-        - label
+      - language
+      - label
       type: object
-
     Period:
       type: object
       properties:
         start:
           type: string
           format: date-time
-          example: "2024-11-02T15:01:14+00:00"
+          example: '2024-11-02T15:01:14+00:00'
         end:
           type: string
           format: date-time
-          example: "2024-12-02T15:01:14+00:00"
-
+          example: '2024-12-02T15:01:14+00:00'
     Error:
       type: object
       properties:
@@ -265,4 +246,3 @@ components:
           type: string
           format: UUID
           description: The requestId of the error
-
